@@ -56,3 +56,5 @@ Test skladni, bez testu w grze.
 1.2.21: Settings category headers, independent option backgrounds and top tabs.
 
 1.2.22: Configuration — dark unhighlighted option rows and transparent category label backgrounds.
+
+1.2.23: settings navigation — restore visual row detection; dark options and single header surface.
