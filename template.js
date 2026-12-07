@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.3
+// @version      1.2.4
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -17,14 +17,14 @@ const ASSETS = /* ASSETS */;
 const CSS = /* CSS */;
 const root = document.documentElement;
 const defaults = {enabled:true, inventory:true, tips:true, chat:true, hud:true, map:true, cursor:false, glow:true, accent:'#9ab6ff'};
-let cfg = {...defaults, ...GM_getValue('galaxy-v123', GM_getValue('galaxy-v123', GM_getValue('galaxy-v123', GM_getValue('galaxy-v04', {}))))};
+let cfg = {...defaults, ...GM_getValue('galaxy-v124', GM_getValue('galaxy-v124', GM_getValue('galaxy-v124', GM_getValue('galaxy-v04', {}))))};
 const sections = {inventory:'Ekwipunek',tips:'Podpowiedzi',chat:'Czat',hud:'Dolny HUD',map:'Minimapa',cursor:'Kursor PNG',glow:'Poswiata'};
 let active = false;
-const style = document.createElement('style'); style.id='tg-v123-style';
+const style = document.createElement('style'); style.id='tg-v124-style';
 style.textContent=CSS+'\nhtml.tg-v2{'+Object.entries(ASSETS).map(([k,v])=>`--tg-${k}:url("${v}");`).join('')+'}';
 function apply(){root.classList.toggle('tg-v2',active && cfg.enabled); for(const k of Object.keys(sections))root.classList.toggle('tg-'+k,active && cfg.enabled && !!cfg[k]);root.classList.toggle('tg-no-glow',!cfg.glow); root.style.setProperty('--tg-accent',/^#[0-9a-f]{6}$/i.test(cfg.accent)?cfg.accent:defaults.accent);}
-function save(){GM_setValue('galaxy-v123',cfg);apply();}
-function panel(){if(!active)return;const old=document.getElementById('tg-v123-panel');if(old){old.remove();return;}const p=document.createElement('section');p.id='tg-v123-panel';p.style.cssText='position:fixed;top:80px;left:25px;z-index:2147483640;width:260px;max-width:90vw;max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;background:#111a2e;color:#e2eaff;border:1px solid #7187bc;border-radius:8px;font:13px Arial,sans-serif;box-shadow:0 10px 35px #0009';
+function save(){GM_setValue('galaxy-v124',cfg);apply();}
+function panel(){if(!active)return;const old=document.getElementById('tg-v124-panel');if(old){old.remove();return;}const p=document.createElement('section');p.id='tg-v124-panel';p.style.cssText='position:fixed;top:80px;left:25px;z-index:2147483640;width:260px;max-width:90vw;max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;background:#111a2e;color:#e2eaff;border:1px solid #7187bc;border-radius:8px;font:13px Arial,sans-serif;box-shadow:0 10px 35px #0009';
 const title=document.createElement('strong');title.textContent='TA | Galaxy 2.0';p.append(title);
 function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='margin:5px;padding:5px 8px;background:#26375a;color:#e2eaff;border:1px solid #7187bc;border-radius:4px;cursor:pointer';b.addEventListener('click',fn);p.append(b);}
 button('Zamknij',()=>p.remove());
@@ -128,7 +128,7 @@ function fixSearchFields(){
  const wrappers='.search-component,.search-wrapper,.search-input-wrapper,.search-panel,.find-input';
  const fields='input:not([type]),input[type="text"],input[type="search"],textarea,[contenteditable="true"]';
  for(const el of document.querySelectorAll(fields)){
-  if(el.closest('#tg-v123-panel'))continue;
+  if(el.closest('#tg-v124-panel'))continue;
   const hint=['placeholder','aria-label','name','data-placeholder','title'].map(k=>el.getAttribute(k)||'').join(' ')+' '+(typeof el.className==='string'?el.className:'');
   const box=el.closest(wrappers);
   const search=el.matches('input[type="search"]')||/szukaj|wyszuk|search|filtruj|filter-input/i.test(hint)||!!box;
@@ -184,7 +184,7 @@ function fixWidgetWindows(){
 
 
 function fixSpecialWidgets(){
- const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik)(?:\s|$)/i;
+ const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie)(?:\s|$)/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   if(!names.test(text))continue;
@@ -192,7 +192,7 @@ function fixSpecialWidgets(){
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
   if(!win)continue;
   win.classList.add('tg-special-window');
-  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
+  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
   if(/^Podręczna mapa(?:\s|$)/i.test(text))win.classList.add('tg-map-window');
   if(/^Minutnik(?:\s|$)/i.test(text))win.classList.add('tg-minutnik-window');
   const wr=win.getBoundingClientRect();
@@ -244,6 +244,20 @@ function lootDecision(text){
  if(/^(chcę|chce)$/.test(t))return 'want';
  return '';
 }
+function setLootChoice(card,choice,remember=true){
+ if(!card)return;
+ const controls=[...card.querySelectorAll('[data-tg-loot-choice]')];
+ if(remember){
+  if(choice) card.dataset.tgManualChoice=choice;
+  else delete card.dataset.tgManualChoice;
+ }
+ if(choice) card.dataset.tgCurrentLootChoice=choice;
+ else delete card.dataset.tgCurrentLootChoice;
+ for(const e of controls){
+  const state=!choice?'unknown':e.dataset.tgLootChoice===choice?'on':'off';
+  if(e.dataset.tgFilterState!==state)e.dataset.tgFilterState=state;
+ }
+}
 function syncLootFilter(){
  for(const card of document.querySelectorAll('.loot-window .loot-item-wrapper')){
   const controls=[...card.querySelectorAll('[data-tg-loot-choice]')];
@@ -251,11 +265,22 @@ function syncLootFilter(){
   const labels=[...card.querySelectorAll('div,span,label,p,.info')].filter(e=>!e.closest('[data-tg-loot-choice],button,[role=button],.button,.widget-button')&&!e.querySelector('[data-tg-loot-choice]')&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
   const decisions=[...new Set(labels.map(e=>lootDecision(e.textContent)).filter(Boolean))];
   let choice=decisions.length===1?decisions[0]:'';
-  if(!choice){const native=controls.filter(e=>e.matches('.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed=true],[aria-checked=true],[data-selected=true],:has(input:checked)'));if(native.length===1)choice=native[0].dataset.tgLootChoice;}
-  for(const e of controls){const state=!choice?'unknown':e.dataset.tgLootChoice===choice?'on':'off';if(e.dataset.tgFilterState!==state)e.dataset.tgFilterState=state;}
+  if(!choice){
+   const native=controls.filter(e=>e.matches('.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed=true],[aria-checked=true],[data-selected=true],:has(input:checked)'));
+   if(native.length===1)choice=native[0].dataset.tgLootChoice;
+  }
+  if(!choice) choice=card.dataset.tgManualChoice || card.dataset.tgCurrentLootChoice || '';
+  setLootChoice(card,choice,false);
  }
 }
-// Check the native labels even when the game updates only text or attributes.
+root.addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-tg-loot-choice]');
+ if(!btn || !root.contains(btn)) return;
+ const card=btn.closest('.loot-item-wrapper');
+ if(!card) return;
+ setLootChoice(card,btn.dataset.tgLootChoice||'',true);
+ requestAnimationFrame(()=>{if(active&&cfg.enabled)syncLootFilter();});
+});
 const lootStateObserver=new MutationObserver(()=>{if(active&&cfg.enabled)syncLootFilter();});
 lootStateObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','data-selected','checked']});
 function fixHudBackdrop(){
@@ -263,7 +288,7 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v123-panel')?.remove();}}
+function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v124-panel')?.remove();}}
 (document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
 })();

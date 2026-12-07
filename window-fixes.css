@@ -163,3 +163,6 @@ html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:is(.active,.selec
   opacity:1!important;
   filter:none!important;
 }
+
+
+/* 1.2.4: Wykrywanie na mapie joins the special small-window styling; loot selection can update from manual choice changes. */

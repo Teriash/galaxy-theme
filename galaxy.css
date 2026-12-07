@@ -1518,3 +1518,6 @@ html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .hp-indicator-wrapper 
   position:relative!important;
   z-index:1!important;
 }
+
+
+/* 1.2.4: Wykrywanie na mapie joins the special small-window styling; loot selection can update from manual choice changes. */
