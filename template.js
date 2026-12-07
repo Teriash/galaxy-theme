@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.29
+// @version      1.2.31
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -258,6 +258,23 @@ root.addEventListener('click',ev=>{
 });
 const lootStateObserver=new MutationObserver(()=>{if(active&&cfg.enabled)syncLootFilter();});
 lootStateObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','data-selected','checked']});
+function styleMessageInset(win){
+ const wr=win.getBoundingClientRect();
+ if(!wr.width||!wr.height)return;
+ const controls='button,.button,.widget-button,[role="button"]';
+ const candidates=[...win.querySelectorAll('div,section')].filter(e=>{
+  if(e.closest('.header-label-positioner,.header-label,'+controls)||!e.querySelector(controls))return false;
+  if(!e.textContent.trim())return false;
+  const r=e.getBoundingClientRect();
+  return r.width>=wr.width*.70&&r.width<=wr.width-8&&r.height>=45&&r.height<=wr.height-12&&r.top>=wr.top+15&&r.bottom<=wr.bottom+1;
+ });
+ // Prefer the inset containing the message and controls, not the controls alone.
+ const score=e=>{const r=e.getBoundingClientRect();return (e.textContent.trim().length>35?100:0)-Math.abs((wr.width-r.width)-44)-Math.abs((r.top-wr.top)-34);};
+ candidates.sort((a,b)=>score(b)-score(a));
+ const target=candidates[0]||win.querySelector('.content');
+ for(const e of win.querySelectorAll('.tg-message-inset-surface'))if(e!==target)e.classList.remove('tg-message-inset-surface');
+ if(target)target.classList.add('tg-message-inset-surface');
+}
 function markCleanFooterWindows(){
  const names=/^(Dziennik zadań|Świat|Społeczność|Umiejętności|Konfiguracja|Rzemiosło|Premium)$/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
@@ -265,7 +282,7 @@ function markCleanFooterWindows(){
   const dialog=/^(Wiadomość|Wylogowywanie|Przelogowywanie)$/i.test(text);
   if(!names.test(text)&&!dialog)continue;
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
-  if(win&&dialog){win.classList.add('tg-clean-dialog-inset');win.classList.toggle('tg-message-dialog',/^Wiadomość$/i.test(text));continue;}
+  if(win&&dialog){win.classList.add('tg-clean-dialog-inset');win.classList.toggle('tg-message-dialog',/^Wiadomość$/i.test(text));if(/^Wiadomość$/i.test(text))styleMessageInset(win);continue;}
   if(win)win.classList.add('tg-clean-footer-window');
  }
 }

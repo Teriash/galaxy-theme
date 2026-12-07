@@ -70,3 +70,5 @@ Test skladni, bez testu w grze.
 1.2.28: Deposit payment and footer outlines; message and relog confirmation inset cleanup.
 
 1.2.29: Message dialog uses a dark inset with soft blue inner glow, matching logout.
+
+1.2.30: Message inset glow on the actual inner panel.
