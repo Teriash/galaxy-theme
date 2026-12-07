@@ -1849,3 +1849,9 @@ html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="locatio
 /* 1.2.58: standalone location labels, including nested native text. */
 html.tg-v2.tg-chat body .new-chat-window [data-tg-location-label][data-tg-location-label],
 html.tg-v2.tg-chat body .new-chat-window [data-tg-location-label][data-tg-location-label] :is(span,div,p,font,b,strong,i,em) {--tg-chat-tone:#aeb5c0!important;color:#aeb5c0!important;-webkit-text-fill-color:#aeb5c0!important;}
+
+/* 1.2.59: map separators override local palette, including pseudo-elements. */
+html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label][data-tg-location-label],
+html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label][data-tg-location-label] *,
+html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label]::before,
+html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label]::after {color:#aeb5c0!important;-webkit-text-fill-color:#aeb5c0!important;--tg-chat-tone:#aeb5c0!important;}

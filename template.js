@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.58
+// @version      1.2.59
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -387,21 +387,30 @@ const tgChatTypes = [
 const tgChatClass={clan:'clan|guild|klan',private:'private|whisper|priv',group:'party|group|grup',system:'system',trade:'trade|handl',global:'global|world|public',local:'local|lokal',friends:'friend',alliance:'alliance|ally|sojusz',ad:'advert|reklama'};
 function tgIsLocationLabel(el){
  const text=el.textContent.replace(/[\u200b-\u200f\ufeff]/g,'').replace(/\s+/g,' ').trim();
- if(!text||text.length>220||/^\s*\[/.test(text)||tgChatTypes.some(([,re])=>re.test(text)))return false;
- return /^[-–—−]\s*[^-–—−].*?\s*[-–—−]$/u.test(text);
+ if(!text||text.length>220||/^\s*\[|\b\d{1,2}:\d{2}:\d{2}\b/.test(text)||tgChatTypes.some(([,re])=>re.test(text)))return false;
+ if(/^[-–—−]\s*[^-–—−].*?\s*[-–—−]$/u.test(text))return true;
+ const cls=String(el.className||'');
+ if(/(?:map|location|loc)[_-]?(?:change|name|separator|label)|(?:change|separator)[_-]?(?:map|location)/i.test(cls))return true;
+ const st=getComputedStyle(el);
+ const centered=st.textAlign==='center'||getComputedStyle(el.parentElement||el).textAlign==='center';
+ const italic=/italic|oblique/.test(st.fontStyle)||el.matches('i,em')||!!el.querySelector('i,em');
+ const pseudo=['::before','::after'].map(p=>getComputedStyle(el,p).content||'');
+ const dashed=pseudo.every(c=>/[-–—−]/.test(c));
+ return centered&&(italic||dashed)&&!el.querySelector('a,button,input,[contenteditable=true]');
 }
 function tgMarkLocationLabels(){
- for(const pane of document.querySelectorAll('.new-chat-window')){
+ for(const pane of document.querySelectorAll('.new-chat-window,.chat-message-wrapper')){
   const found=new Set();
-  for(const el of pane.querySelectorAll('.chat-message-wrapper div,.chat-message-wrapper span,.chat-message-wrapper p,.new-chat-message,.chat-message-wrapper i,.chat-message-wrapper em')){
-   if(el.closest('.chat-input-wrapper, a, button, input')||!tgIsLocationLabel(el))continue;
+  for(const el of pane.querySelectorAll('div,span,p,i,em,font,b,strong,li')){
+   if(el.closest('.chat-input-wrapper, a, button, input,[contenteditable=true]')||!tgIsLocationLabel(el))continue;
+   if(el.children.length>8)continue;
    const row=el.closest('.new-chat-message');
-   if(row&&!tgIsLocationLabel(row))continue;
-   if(!row&&!el.closest('.chat-message-wrapper'))continue;
-   found.add(row||el);
+   if(row&&/\b\d{1,2}:\d{2}:\d{2}\b|^\s*\[/.test(row.textContent.trim()))continue;
+   const target=row||el;
+   if(target.textContent.trim().length>220)continue;
+   found.add(target);
   }
-  for(const el of pane.querySelectorAll('[data-tg-location-label]'))if(!found.has(el))el.removeAttribute('data-tg-location-label');
-  for(const el of found){el.setAttribute('data-tg-location-label','');if(el.matches('.new-chat-message'))el.dataset.tgChatKind='location';}
+  for(const el of found){if(!el.hasAttribute('data-tg-location-label'))el.setAttribute('data-tg-location-label','');if(el.matches('.new-chat-message')&&el.dataset.tgChatKind!=='location')el.dataset.tgChatKind='location';}
  }
 }
 function tgChatPaint(row){
@@ -436,6 +445,7 @@ let tgChatFrame=0;const tgChatPending=new Set();
 function tgChatQueue(node){if(!(node instanceof Element))return;const row=node.closest(tgChatRows);if(row)tgChatPending.add(row);for(const r of node.querySelectorAll(tgChatRows))tgChatPending.add(r);if(!tgChatFrame&&(tgChatPending.size||node.closest('.new-chat-window')||node.querySelector('.new-chat-window')))tgChatFrame=requestAnimationFrame(()=>{tgChatFrame=0;for(const r of tgChatPending)if(r.isConnected)tgChatPaint(r);tgChatPending.clear();tgMarkLocationLabels();});}
 const tgChatObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){tgChatQueue(r.target.parentElement);continue;}for(const n of r.addedNodes)tgChatQueue(n.nodeType===1?n:n.parentElement);if(r.target instanceof Element&&r.target.closest(tgChatRows))tgChatQueue(r.target);}});
 tgChatObserver.observe(root,{subtree:true,childList:true,characterData:true});tgChatQueue(root);
+setInterval(()=>{if(active&&cfg.enabled&&cfg.chat)tgMarkLocationLabels();},1200);
 
 
 // 1.2.53: use the same palette for the native channel picker and composer.
