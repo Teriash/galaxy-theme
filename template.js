@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.0.9
+// @version      1.1.0
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -123,6 +123,15 @@ function fixSettingsMenu(){
  }
 }
 
+function fixSearchFields(){
+ for(const el of document.querySelectorAll('input:not([type]),input[type="text"],input[type="search"]')){
+  if(el.closest('.search-component,#tg-v104-panel'))continue;
+  const hint=[el.getAttribute('placeholder'),el.getAttribute('aria-label'),el.getAttribute('name'),el.className].filter(x=>typeof x==='string').join(' ');
+  const isSearch=el.type==='search'||/szukaj|wyszuk|search|filtruj|filter-input/i.test(hint)||!!el.closest('.search-wrapper,.search-input-wrapper,.search-panel,.find-input');
+  el.classList.toggle('tg-search-field',isSearch);
+ }
+}
+
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v104-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();}});}});observer.observe(root,{childList:true,subtree:true});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();}});}});observer.observe(root,{childList:true,subtree:true});
 })();

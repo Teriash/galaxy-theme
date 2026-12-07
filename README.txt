@@ -8,3 +8,5 @@ Test skladni, bez testu w grze.
 1.0.8: ciemne podopcje, przezroczyste kategorie, korekta skarbca.
 
 1.0.8: rozpoznawanie wierszy ustawien; skarbiec bez zmian.
+
+1.1.0: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.

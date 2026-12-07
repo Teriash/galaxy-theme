@@ -1202,3 +1202,31 @@ html.tg-v2 body .drop-down-menu-section .type-header.type-header .tg-category-pa
 }
 html.tg-v2 body .tg-settings-category.tg-settings-category .tg-category-paint::before,
 html.tg-v2 body .tg-settings-category.tg-settings-category .tg-category-paint::after {background:none!important;box-shadow:none!important;border-image:none!important;}
+
+/* 1.1.0 — common NI search component, paint only; preserve native geometry. */
+html.tg-v2 body .search-component.search-component,
+html.tg-v2 body .tg-search-field.tg-search-field {
+ background:linear-gradient(180deg,#121d33,#0a1121) border-box!important;
+ border-image:none!important; border-color:transparent!important;
+ box-shadow:inset 0 0 0 1px #465b83,inset 0 2px 6px #0005!important;
+ border-radius:4px!important; color:#dce7fc!important;
+}
+html.tg-v2 body .search-component.search-component {
+ background:var(--tg-search-icon) 9px center / 15px 15px no-repeat,linear-gradient(180deg,#121d33,#0a1121) border-box!important;
+}
+html.tg-v2 body .search-component.search-component :is(input,.search,.ni-input,.magic-input-wrapper,.default),
+html.tg-v2 body .search-component.search-component .ni-input input.default {
+ background:transparent!important; border-color:transparent!important; border-image:none!important;
+ box-shadow:none!important; color:#e4edff!important; caret-color:var(--tg-accent)!important;
+}
+html.tg-v2 body .search-component.search-component :is(input,.search)::placeholder,
+html.tg-v2 body input.tg-search-field::placeholder {color:#879ab9!important;opacity:1!important;}
+html.tg-v2 body .search-component.search-component:focus-within,
+html.tg-v2 body .tg-search-field.tg-search-field:focus {
+ box-shadow:inset 0 0 0 1px var(--tg-accent),0 0 5px #789cff44!important;
+}
+html.tg-v2 body .search-component.search-component :is(.search-x,.clear-cross){filter:brightness(1.2) drop-shadow(0 0 2px #809bdc)!important;}
+html.tg-v2 body .search-component.search-component :is(input,.search):disabled,
+html.tg-v2 body input.tg-search-field:disabled {color:#77839a!important;}
+
+html.tg-v2{--tg-search-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%239db5e6' stroke-width='2'/%3E%3Cpath d='M12 12l5 5' stroke='%239db5e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");}
