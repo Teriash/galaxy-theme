@@ -34,3 +34,5 @@ Test skladni, bez testu w grze.
 1.2.10: synchronous mutation delivery for notification color; no delayed scan throttle.
 
 1.2.11: Scoped native notification styling and wider independent HP warning detection, including CSS pseudo-elements.
+
+1.2.12: Dedicated notification canvas color matrix; targeted native canvas text recoloring. Experimental, requires live game test.

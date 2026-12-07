@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.11
+// @version      1.2.12
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
 // @exclude      https://forum.margonem.pl/*
 // @run-at       document-idle
+// @grant        unsafeWindow
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
@@ -306,30 +307,30 @@ function fixGalaxyNotices(scope=document.body){
   el.classList.add('tg-notice-text');
  }
 }
-const hpHint=/(?:low[-_ ]?(?:hp|health|life)|(?:hp|health|life)[-_ ]?(?:warning|alert|low|critical|effect|overlay)|(?:death|dead|damage)[-_ ]?(?:overlay|effect|screen|warning)|vignette|red[-_ ]?(?:screen|overlay|flash)|(?:warning|alert)[-_ ]?(?:hp|health|life))/i;
-const redPaint=v=>Array.from((v||'').matchAll(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/gi)).some(m=>+m[1]>45&&+m[1]>+m[2]*1.55&&+m[1]>+m[3]*1.35);
-function edgePaint(c){return (c.boxShadow.includes('inset')&&redPaint(c.boxShadow))||(/gradient/i.test(c.backgroundImage)&&redPaint(c.backgroundImage));}
-function fixLowHpWarning(){
- if(!active||!cfg.enabled)return;
- for(const el of document.querySelectorAll('div,span,img')){
-  if(el.closest('.border-window,.bottom-panel-of-bottom-positioner,.new-chat-window,.inventory_wrapper,.tg-special-window'))continue;
-  const r=el.getBoundingClientRect();
-  if(r.width<innerWidth*.35||r.height<innerHeight*.25)continue;
-  const c=getComputedStyle(el), name=[el.id,el.className,el.getAttribute('src')||'',c.backgroundImage].join(' ');
-  const hinted=hpHint.test(name);
-  // Pseudo-elements can paint the warning on a map container; filter only the pseudo-element.
-  for(const pseudo of ['before','after']){
-   const pc=getComputedStyle(el,'::'+pseudo);
-   if(pc.content!=='none'&&pc.content!=='normal'&&edgePaint(pc))el.classList.add('tg-hp-warning-'+pseudo);
-  }
-  // Only filter an independent visual layer, never a container of map graphics.
-  if(el.childElementCount||el.querySelector('canvas')||el.matches('canvas')||!['absolute','fixed'].includes(c.position))continue;
-  if(edgePaint(c)||(hinted&&(c.backgroundImage!=='none'||el.tagName==='IMG')))el.classList.add('tg-hp-warning-overlay');
+// Dedicated canvas effects, without filtering the game map.
+function installGalaxyCanvasText(){
+ const page=typeof unsafeWindow!=="undefined"?unsafeWindow:window;
+ const proto=page.CanvasRenderingContext2D?.prototype;
+ if(!proto)return;
+ for(const name of ['fillText','strokeText']){
+  const original=proto[name];
+  if(typeof original!=='function'||original.tgGalaxyCanvasText)continue;
+  const prop=name==='fillText'?'fillStyle':'strokeStyle';
+  const wrapped=function(...args){
+   if(!root.classList.contains('tg-v2')||this.canvas?.id!=='GAME_CANVAS')return original.apply(this,args);
+   const old=this[prop];
+   const rgb=typeof old==='string'&&old.match(/^#([0-9a-f]{6})$/i);
+   const size=parseFloat((this.font.match(/([\d.]+)px/)||[])[1]);
+   if(!rgb||!(size>=18))return original.apply(this,args);
+   const n=parseInt(rgb[1],16),r=n>>16,g=(n>>8)&255,b=n&255;
+   if(r<160||g<115||b>=120||Math.abs(r-g)>110)return original.apply(this,args);
+   try{this[prop]='#b9caff';return original.apply(this,args);}finally{this[prop]=old;}
+  };
+  wrapped.tgGalaxyCanvasText=true;
+  try{proto[name]=wrapped;}catch(_){/* CSS overlay remains available. */}
  }
 }
-let hpScanQueued=false;
-function queueHpScan(){if(hpScanQueued)return;hpScanQueued=true;requestAnimationFrame(()=>{hpScanQueued=false;fixLowHpWarning();});}
-setInterval(queueHpScan,250);
+installGalaxyCanvasText();
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
 (document.head||root).append(style);detect();fixGalaxyNotices();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 const noticeObserver=new MutationObserver(records=>{
@@ -341,7 +342,7 @@ const noticeObserver=new MutationObserver(records=>{
   else if(r.target instanceof Element&&!r.target.closest(noticeExcluded))scopes.add(r.target);
  }
  for(const n of scopes)if(n.isConnected)fixGalaxyNotices(n);
- queueHpScan();
+
 });
 noticeObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','class']});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});

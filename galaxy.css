@@ -1471,3 +1471,8 @@ html.tg-v2 body .tg-notice-text.tg-notice-text :is(span,b,strong,font){
 html.tg-v2 body .tg-notice-text.tg-notice-text {transition-property:none!important; color:#b9caff!important;-webkit-text-fill-color:#b9caff!important;}
 html.tg-v2 body .tg-hp-warning-before::before,html.tg-v2 body .tg-hp-warning-after::after {filter:hue-rotate(235deg) saturate(.85)!important;}
 html.tg-v2 body .tg-hp-warning-overlay.tg-hp-warning-overlay {filter:hue-rotate(235deg) saturate(.85)!important;}
+
+/* 1.2.12: only the identified notification canvas. Red becomes violet; yellow becomes pale blue. */
+html.tg-v2 body canvas#color-interface-notification.color-interface-notification {
+ filter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='galaxy' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='.40 .32 .28 0 0 .30 .49 .21 0 0 .85 .15 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#galaxy")!important;
+}
