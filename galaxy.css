@@ -1584,3 +1584,25 @@ html.tg-v2 body .settings-window .drop-down-menu-section .drop-down-menu-item.dr
 html.tg-v2 body .settings-window .card-button-test.card-button-test,
 html.tg-v2 body .settings-window .tg-settings-tab.tg-settings-tab {background:var(--tg-button) center/100% 100% no-repeat!important;border-image:none!important;border-color:#536991!important;box-shadow:inset 0 0 0 1px #536991!important;color:#e2eaff!important;}
 html.tg-v2 body .settings-window :is(.card-button-test,.tg-settings-tab):is(.active,.selected,.current) {box-shadow:inset 0 0 0 2px #9ab6ff!important;}
+
+/* 1.2.22: configuration navigation uses one header surface and dark option rows. */
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .type-header.type-header.type-header {
+ background:var(--tg-header) center/100% 100% no-repeat!important;
+ color:#e2eaff!important; border-image:none!important;
+ box-shadow:inset 0 0 0 1px #536991!important;
+}
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .type-header.type-header.type-header :is(.text,.label,.name,.title,.type-name,.type-label,.header-text,span,div):not(:has(.drop-down-menu-item)):not(.drop-down-menu-item):not(.drop-down-menu-item *) {
+ background-color:transparent!important; box-shadow:none!important; border-color:transparent!important; border-image:none!important;
+}
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .type-header.type-header.type-header :is(.text,.label,.name,.title,.type-name,.type-label,.header-text,span) {
+ background-image:none!important; color:#e2eaff!important;
+}
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section :is(.content-wrapper,.item-category-wrapper):not(.type-header) {
+ background:#10182a!important; box-shadow:none!important; border-image:none!important; border-color:#26344c!important;
+}
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .drop-down-menu-item.drop-down-menu-item.drop-down-menu-item,
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .drop-down-menu-item.drop-down-menu-item.drop-down-menu-item :is(.text,.label,.name,.background,.tg-settings-layer,.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-background-color-3,.interface-element-background-color-4) {
+ background:#10182a!important; border-image:none!important; border-color:#26344c!important; box-shadow:none!important; color:#bac9e0!important;
+}
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .drop-down-menu-item.drop-down-menu-item.drop-down-menu-item {box-shadow:inset 0 -1px #26344c!important;}
+html.tg-v2 body .settings-window.settings-window .drop-down-menu-section .drop-down-menu-item.drop-down-menu-item.drop-down-menu-item :is(.text,.label,.name) {background:transparent!important;}

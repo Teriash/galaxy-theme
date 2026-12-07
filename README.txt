@@ -54,3 +54,5 @@ Test skladni, bez testu w grze.
 1.2.20: Removed inner footer outlines in seven requested windows; preserved controls and backgrounds.
 
 1.2.21: Settings category headers, independent option backgrounds and top tabs.
+
+1.2.22: Configuration — dark unhighlighted option rows and transparent category label backgrounds.
