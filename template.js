@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.42
+// @version      1.2.43
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -298,13 +298,13 @@ function alignGalaxyTopHud(){
   for(const e of hud.querySelectorAll('[data-tg41-role]'))e.removeAttribute('data-tg41-role');
   if(!cfg.hud)continue;
   const b=hud.getBoundingClientRect(); if(b.width<200||b.height<28)continue;
-  const W=Math.min(b.width*1.10,window.innerWidth*.82), H=Math.max(b.height*1.36,80), L=(b.width-W)/2, T=-Math.max(0,b.top);
+  const W=Math.min(b.width*1.045,window.innerWidth*.82), H=Math.max(b.height*1.28,76), L=(b.width-W)/2, T=-Math.max(0,b.top);
   const norm=e=>{const r=e.getBoundingClientRect();return {x:(r.left+r.width/2-b.left)/b.width,y:(r.top+r.height/2-b.top)/b.height,w:r.width,h:r.height};};
   const all=[...hud.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect(),st=getComputedStyle(e);return r.width>2&&r.height>2&&r.width<b.width*.96&&r.height<b.height*.85&&st.display!=='none'&&st.visibility!=='hidden';});
   const leaves=all.filter(e=>e.textContent.trim()&&!Array.from(e.children).some(c=>c.textContent.trim()));
   const used=new Set();
   const choose=(arr,x,y)=>arr.filter(e=>!used.has(e)&&![...used].some(u=>u.contains(e)||e.contains(u))).sort((a,c)=>{const d=e=>{const p=norm(e);return Math.abs(p.x-x)+1.4*Math.abs(p.y-y);};return d(a)-d(c);})[0];
-  const put=(e,role,x,y)=>{if(!e)return;const r=e.getBoundingClientRect();used.add(e);e.style.setProperty('--tg41-x',`${b.left+L+W*x-r.left-r.width/2}px`);e.style.setProperty('--tg41-y',`${b.top+T+H*y-r.top-r.height/2}px`);e.dataset.tg41Role=role;};
+  const put=(e,role,x,y)=>{if(!e)return;e.style.setProperty('--tg41-x','0px');e.style.setProperty('--tg41-y','0px');e.dataset.tg41Role=role;const r=e.getBoundingClientRect();used.add(e);e.style.setProperty('--tg41-x',`${b.left+L+W*x-r.left-r.width/2}px`);e.style.setProperty('--tg41-y',`${b.top+T+H*y-r.top-r.height/2}px`);e.dataset.tg41Role=role;};
   const text=e=>e.textContent.trim();
   const numeric=e=>/^\d[\d\s.,]*$/.test(text(e));
   const coords=leaves.find(e=>/^\(\s*\d+\s*,\s*\d+\s*\)$/.test(text(e)));
@@ -321,9 +321,10 @@ function alignGalaxyTopHud(){
   const dot=choose(dots,.10,.53);
   // Do not display baked icons or move controls unless every live field was identified.
   if(!plus1||!plus2||!dot)continue;
-  hud.style.setProperty('--tg41-width',W+'px');hud.style.setProperty('--tg41-height',H+'px');hud.style.setProperty('--tg41-left',L+'px');hud.style.setProperty('--tg41-top',T+'px');hud.style.setProperty('--tg41-map-width',Math.round(W*.25)+'px');
+  hud.style.setProperty('--tg41-width',W+'px');hud.style.setProperty('--tg41-height',H+'px');hud.style.setProperty('--tg41-left',L+'px');hud.style.setProperty('--tg41-top',T+'px');hud.style.setProperty('--tg41-map-width',Math.round(W*.245)+'px');
   const isStatic=getComputedStyle(hud).position==='static';
-  put(nick,'nick',.50,.175);put(map,'map',.273,.435);put(coords,'coords',.505,.44);put(world,'world',.75,.435);
+  hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
+  put(nick,'nick',.50,.175);put(map,'map',.278,.435);put(coords,'coords',.505,.44);put(world,'world',.75,.435);
   put(gold,'gold',.328,.67);put(credits,'credits',.754,.67);put(plus1,'plus1',.169,.665);put(plus2,'plus2',.598,.665);put(dot,'dot',.123,.435);
   hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
  }

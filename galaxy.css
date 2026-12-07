@@ -1710,3 +1710,7 @@ html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="nick"] {color:#ffe28a!important;tex
 html.tg-v2.tg-hud .tg-hud41 :is([data-tg41-role="map"],[data-tg41-role="coords"],[data-tg41-role="world"],[data-tg41-role="gold"],[data-tg41-role="credits"]) {color:#e5eeff!important;text-shadow:0 1px 3px #000!important;}
 html.tg-v2.tg-hud .tg-hud41 :is(.herogold,.herocredits) {background:transparent!important;box-shadow:none!important;}
 html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {max-width:var(--tg41-map-width,130px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* 1.2.43: fit live location and coordinates inside the artwork. */
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {width:var(--tg41-map-width,100px)!important;box-sizing:border-box!important;text-align:center!important;min-width:0!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="coords"] {font-size:11px!important;line-height:14px!important;white-space:nowrap!important;}
