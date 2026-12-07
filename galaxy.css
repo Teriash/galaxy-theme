@@ -1512,3 +1512,22 @@ html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.input-wrapper .default
 html.tg-v2 body .matchmaking-panel.matchmaking-panel .tg-search-field {background-color:#0c1426!important;}
 html.tg-v2 body .matchmaking-progress-stage.matchmaking-progress-stage .bar-and-item-side .items-wrapper .measure {background-color:#233456!important;border-color:#526b97!important;}
 html.tg-v2 body .matchmaking-summary.matchmaking-summary :is(.summary-content,.wood-bar) {background-color:#111a30!important;border-color:#425779!important;}
+
+/* 1.2.16: Abyss main menu — remove redundant surfaces, keep native controls. */
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu.matchmaking-menu,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu :not(.matchmaking-tile):has(.matchmaking-tile),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.all-pages,.main-wnd,.section,.content,.background-wrapper,.border-image):has(.matchmaking-menu) {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu :is(.matchmaking-menu-bottom-panel,.bottom-bar-wrapper,.bottom-bar):not(.warning-points) {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu :is(.matchmaking-menu-bottom-panel,.bottom-bar-wrapper,.bottom-bar) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background-wrapper,.background,.left-cap,.right-cap) {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel {
+ box-sizing:border-box!important; max-width:100%!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel .warning-points {
+ margin-right:12px!important; max-width:calc(100% - 24px)!important; box-sizing:border-box!important;
+}

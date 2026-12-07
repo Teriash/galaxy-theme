@@ -42,3 +42,5 @@ Test skladni, bez testu w grze.
 1.2.14: Native .message > .inner CSS; removed notification scanning and canvas text hooks; HP filter unchanged.
 
 1.2.15: Otchlan — menu tiles, inner surfaces, footer and matchmaking subpages.
+
+1.2.16: Removed redundant Abyss menu and footer backplates; kept warning badge and tiles.
