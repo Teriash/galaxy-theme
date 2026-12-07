@@ -1370,3 +1370,48 @@ html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:hover:not(.disabl
 /* New small windows share the single translucent surface used by the accepted widgets. */
 html.tg-v2 body .tg-special-window.tg-new-small-window .tg-search-strip:not(.tg-search-field),
 html.tg-v2 body .tg-special-window.tg-new-small-window .tg-search-host:not(.tg-search-field){background:transparent!important;box-shadow:none!important;}
+
+
+/* 1.1.8 — handheld map + timer as special windows; loot choices dim when inactive */
+html.tg-v2 body .tg-special-window.tg-map-window.tg-map-window,
+html.tg-v2 body .tg-special-window.tg-minutnik-window.tg-minutnik-window{
+  background:linear-gradient(155deg,rgba(24,35,60,.88),rgba(10,17,32,.82)) border-box!important;
+  border-image:none!important;border-color:transparent!important;border-radius:6px!important;
+  box-shadow:inset 0 0 0 1px #526b9a88,0 5px 16px #0005!important;
+}
+html.tg-v2 body .tg-special-window.tg-map-window :is(.tg-special-surface,.content,.border-image,.interface-element-box-shadow-transparent-window,.background-wrapper,.paper-background,.content-background,.scroll-wrapper,.scroll-pane),
+html.tg-v2 body .tg-special-window.tg-minutnik-window :is(.tg-special-surface,.content,.border-image,.interface-element-box-shadow-transparent-window,.background-wrapper,.paper-background,.content-background,.scroll-wrapper,.scroll-pane){
+  background:transparent!important;
+  border-image:none!important;border-color:transparent!important;box-shadow:none!important;outline:none!important;
+}
+html.tg-v2 body .tg-special-window.tg-map-window > .content,
+html.tg-v2 body .tg-special-window.tg-minutnik-window > .content,
+html.tg-v2 body .tg-special-window.tg-map-window .tg-special-surface,
+html.tg-v2 body .tg-special-window.tg-minutnik-window .tg-special-surface{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(122,146,212,.10), transparent 60%),
+    linear-gradient(180deg, rgba(13,22,40,.58), rgba(9,15,27,.52))!important;
+}
+/* keep map image itself untouched */
+html.tg-v2 body .tg-special-window.tg-map-window canvas,
+html.tg-v2 body .tg-special-window.tg-map-window img,
+html.tg-v2 body .tg-special-window.tg-map-window .map,
+html.tg-v2 body .tg-special-window.tg-map-window .mini-map,
+html.tg-v2 body .tg-special-window.tg-map-window .handheld-map,
+html.tg-v2 body .tg-special-window.tg-map-window [class*="map"]{
+  background-color:transparent!important;
+}
+/* loot choices: all dimmed by default, selected one fully visible */
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-loot-choice]{
+  opacity:.38!important;
+  filter:saturate(.65) brightness(.88)!important;
+  transition:opacity .12s ease, filter .12s ease, box-shadow .12s ease!important;
+}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:hover:not(.disabled):not(.disable):not(:disabled){
+  opacity:.62!important;
+  filter:saturate(.9) brightness(.98)!important;
+}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:is(.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed="true"],[aria-checked="true"],[data-selected="true"],:has(input:checked)){
+  opacity:1!important;
+  filter:none!important;
+}

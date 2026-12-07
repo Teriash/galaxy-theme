@@ -9,14 +9,14 @@ Test skladni, bez testu w grze.
 
 1.0.8: rozpoznawanie wierszy ustawien; skarbiec bez zmian.
 
-1.1.5: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
+1.1.8: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
 
-1.1.5: Dopasowanie lupy do rzeczywistego polozenia pola wyszukiwania.
+1.1.8: Dopasowanie lupy do rzeczywistego polozenia pola wyszukiwania.
 
-1.1.5: Lupa wewnatrz pola wyszukiwania; zachowane wymiary kontenerow i natywna obsluga wyszukiwania.
+1.1.8: Lupa wewnatrz pola wyszukiwania; zachowane wymiary kontenerow i natywna obsluga wyszukiwania.
 
-1.1.5: ciemne tlo zewnetrznej belki wyszukiwania, takze po aktywacji; pole i lupa bez zmian.
+1.1.8: ciemne tlo zewnetrznej belki wyszukiwania, takze po aktywacji; pole i lupa bez zmian.
 
-1.1.7: poprawka przezroczystych widgetow i dolnej belki lupow.
+1.1.8: poprawka przezroczystych widgetow i dolnej belki lupow.
 
-1.1.7: Loot footer, native choice indicators, four additional widget surfaces.
+1.1.8: Loot footer, native choice indicators, four additional widget surfaces.
