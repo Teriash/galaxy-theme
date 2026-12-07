@@ -24,3 +24,5 @@ Test skladni, bez testu w grze.
 1.2.5: Lower HUD decorative background by 18px; recolor HP texture.
 
 1.2.6: HP orb CSS restored from 1.2.1; later widget and loot logic retained.
+
+1.2.7: HP wrapper background only; native geometry unchanged.

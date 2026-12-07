@@ -1439,3 +1439,13 @@ html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .hp-indicator-wrapper 
 }
 
 html.tg-v2.tg-hud body .bottom-panel-graphic.tg-hud-relative {position:relative!important;}
+
+/* 1.2.7: opaque galaxy backdrop; no layout or stacking changes. */
+html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .hp-indicator-wrapper {
+  background-color:#090e20!important;
+  background-image:radial-gradient(ellipse at 34% 25%,#555b9140,transparent 58%),var(--tg-nebula)!important;
+  background-size:100% 100%,cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-clip:padding-box!important;
+}
