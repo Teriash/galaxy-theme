@@ -78,3 +78,5 @@ Test skladni, bez testu w grze.
 1.2.34: rollback to 1.2.32; top HUD background and shadow only.
 
 1.2.37: Astral HUD artwork; no layout changes.
+
+1.2.38: New Galaxy HUD background, no baked text or controls; native layout preserved.
