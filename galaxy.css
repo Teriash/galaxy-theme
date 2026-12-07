@@ -1797,7 +1797,7 @@ html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="group"]
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="system"] { --tg-chat-tone:#9aaac3; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="trade"] { --tg-chat-tone:#e6c27e; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="global"] { --tg-chat-tone:#ffffff; color:var(--tg-chat-tone)!important; }
-html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="local"] { --tg-chat-tone:#f1a9c5; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="local"]:not([data-tg-location-label]) { --tg-chat-tone:#f1a9c5; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="friends"] { --tg-chat-tone:#9fdfad; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="alliance"] { --tg-chat-tone:#b8a4ed; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="ad"] { --tg-chat-tone:#ff3333; color:var(--tg-chat-tone)!important; }
@@ -1855,3 +1855,7 @@ html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-loc
 html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label][data-tg-location-label] *,
 html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label]::before,
 html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-location-label][data-tg-location-label]::after {color:#aeb5c0!important;-webkit-text-fill-color:#aeb5c0!important;--tg-chat-tone:#aeb5c0!important;}
+
+/* 1.2.60: independent map separator palette, including nested text. */
+html.tg-v2.tg-chat body .new-chat-window :is([data-tg-location-label][data-tg-location-label],[data-tg-chat-kind="location"][data-tg-chat-kind="location"]),
+html.tg-v2.tg-chat body .new-chat-window :is([data-tg-location-label][data-tg-location-label],[data-tg-chat-kind="location"][data-tg-chat-kind="location"]) * {--tg-chat-tone:#aeb5c0!important;color:#aeb5c0!important;-webkit-text-fill-color:#aeb5c0!important;}

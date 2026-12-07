@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.59
+// @version      1.2.60
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -385,8 +385,9 @@ const tgChatTypes = [
  ['alliance',/\[(?:sojuszniczy|sojusz)\]/i], ['ad',/\[(?:reklama|ogłoszenie)\]/i]
 ];
 const tgChatClass={clan:'clan|guild|klan',private:'private|whisper|priv',group:'party|group|grup',system:'system',trade:'trade|handl',global:'global|world|public',local:'local|lokal',friends:'friend',alliance:'alliance|ally|sojusz',ad:'advert|reklama'};
+function tgVisibleChatText(el){return (el.innerText||el.textContent||'').replace(/[\u200b-\u200f\ufeff]/g,'').replace(/\s+/g,' ').trim();}
 function tgIsLocationLabel(el){
- const text=el.textContent.replace(/[\u200b-\u200f\ufeff]/g,'').replace(/\s+/g,' ').trim();
+ const text=tgVisibleChatText(el);
  if(!text||text.length>220||/^\s*\[|\b\d{1,2}:\d{2}:\d{2}\b/.test(text)||tgChatTypes.some(([,re])=>re.test(text)))return false;
  if(/^[-–—−]\s*[^-–—−].*?\s*[-–—−]$/u.test(text))return true;
  const cls=String(el.className||'');
@@ -394,23 +395,26 @@ function tgIsLocationLabel(el){
  const st=getComputedStyle(el);
  const centered=st.textAlign==='center'||getComputedStyle(el.parentElement||el).textAlign==='center';
  const italic=/italic|oblique/.test(st.fontStyle)||el.matches('i,em')||!!el.querySelector('i,em');
- const pseudo=['::before','::after'].map(p=>getComputedStyle(el,p).content||'');
- const dashed=pseudo.every(c=>/[-–—−]/.test(c));
- return centered&&(italic||dashed)&&!el.querySelector('a,button,input,[contenteditable=true]');
+ return centered&&italic&&!el.querySelector('a,button,input,[contenteditable=true]');
+}
+function tgLocationRow(row){
+ if(tgIsLocationLabel(row))return true;
+ const text=tgVisibleChatText(row);
+ if(tgChatTypes.some(([,re])=>re.test(text))||/^\s*\[?\d{1,2}:\d{2}:\d{2}/.test(text))return false;
+ return [...row.querySelectorAll('div,span,p,i,em,font,b,strong,li')].some(el=>tgVisibleChatText(el)===text&&tgIsLocationLabel(el));
 }
 function tgMarkLocationLabels(){
- for(const pane of document.querySelectorAll('.new-chat-window,.chat-message-wrapper')){
-  const found=new Set();
-  for(const el of pane.querySelectorAll('div,span,p,i,em,font,b,strong,li')){
-   if(el.closest('.chat-input-wrapper, a, button, input,[contenteditable=true]')||!tgIsLocationLabel(el))continue;
-   if(el.children.length>8)continue;
-   const row=el.closest('.new-chat-message');
-   if(row&&/\b\d{1,2}:\d{2}:\d{2}\b|^\s*\[/.test(row.textContent.trim()))continue;
-   const target=row||el;
-   if(target.textContent.trim().length>220)continue;
-   found.add(target);
+ for(const pane of document.querySelectorAll('.new-chat-window')){
+  for(const row of pane.querySelectorAll('.new-chat-message')){
+   if(tgLocationRow(row)){
+    row.setAttribute('data-tg-location-label','');row.dataset.tgChatKind='location';
+   }else if(row.hasAttribute('data-tg-location-label')){row.removeAttribute('data-tg-location-label');tgChatPaint(row);}
   }
-  for(const el of found){if(!el.hasAttribute('data-tg-location-label'))el.setAttribute('data-tg-location-label','');if(el.matches('.new-chat-message')&&el.dataset.tgChatKind!=='location')el.dataset.tgChatKind='location';}
+  for(const el of pane.querySelectorAll('.chat-message-wrapper div,.chat-message-wrapper span,.chat-message-wrapper p,.chat-message-wrapper i,.chat-message-wrapper em')){
+   if(el.closest('.new-chat-message,.chat-input-wrapper,a,button,input,[contenteditable=true]'))continue;
+   if(tgIsLocationLabel(el)&&!el.querySelector('.new-chat-message'))el.setAttribute('data-tg-location-label','');
+   else el.removeAttribute('data-tg-location-label');
+  }
  }
 }
 function tgChatPaint(row){
@@ -420,13 +424,14 @@ function tgChatPaint(row){
  row.removeAttribute('data-tg-chat-kind');
  const old=row.querySelectorAll('[data-tg-chat-tone]');for(const el of old)el.removeAttribute('data-tg-chat-tone');
  // Location separators can contain nonbreaking spaces or no spaces around dashes.
- if(tgIsLocationLabel(row)) {
+ if(tgLocationRow(row)) {
   row.dataset.tgChatKind='location';
   row.setAttribute('data-tg-location-label','');
   return;
  }
  row.removeAttribute('data-tg-location-label');
  if(!type||type==='ad')return;
+ if(type==='local'&&!/\[(?:lokalny|lokalnie)\]|\b\d{1,2}:\d{2}:\d{2}\b|:\s*\S/i.test(tgVisibleChatText(row)))return;
  // Read native colours before applying ours. Keep red enemy names, links and special highlights.
  const base=getComputedStyle(row).color;
  const list=[];
