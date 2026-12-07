@@ -1531,3 +1531,19 @@ html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmak
 html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel .warning-points {
  margin-right:12px!important; max-width:calc(100% - 24px)!important; box-sizing:border-box!important;
 }
+
+
+/* 1.2.17: Abyss menu — remove the final redundant inner outline in the bottom footer bar. */
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel > :not(.warning-points),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel > :not(.warning-points)::before,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel > :not(.warning-points)::after,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :is(.bottom-bar,.bottom-bar-wrapper,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background,.background-wrapper,.left-cap,.right-cap,.panel-bg,.panel-background):not(.warning-points),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :is(.bottom-bar,.bottom-bar-wrapper,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background,.background-wrapper,.left-cap,.right-cap,.panel-bg,.panel-background):not(.warning-points)::before,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :is(.bottom-bar,.bottom-bar-wrapper,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background,.background-wrapper,.left-cap,.right-cap,.panel-bg,.panel-background):not(.warning-points)::after{
+  background:transparent!important;
+  border:none!important;
+  border-color:transparent!important;
+  border-image:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+}

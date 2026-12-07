@@ -43,4 +43,6 @@ Test skladni, bez testu w grze.
 
 1.2.15: Otchlan — menu tiles, inner surfaces, footer and matchmaking subpages.
 
-1.2.16: Removed redundant Abyss menu and footer backplates; kept warning badge and tiles.
+1.2.17: Removed redundant Abyss menu and footer backplates; kept warning badge and tiles.
+
+1.2.17: Otchlan — removed the last redundant inner outline from the footer bar.
