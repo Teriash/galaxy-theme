@@ -1797,7 +1797,7 @@ html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="group"]
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="system"] { --tg-chat-tone:#9aaac3; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="trade"] { --tg-chat-tone:#e6c27e; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="global"] { --tg-chat-tone:#ffffff; color:var(--tg-chat-tone)!important; }
-html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="local"] { --tg-chat-tone:#dce4f2; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="local"] { --tg-chat-tone:#f1a9c5; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="friends"] { --tg-chat-tone:#9fdfad; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="alliance"] { --tg-chat-tone:#b8a4ed; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="ad"] { --tg-chat-tone:#ff3333; color:var(--tg-chat-tone)!important; }
@@ -1810,7 +1810,7 @@ html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="group"],html.tg-v2
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="system"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="system"]{--tg-composer-ink:#9aaac3;}
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="trade"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="trade"]{--tg-composer-ink:#e6c27e;}
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="global"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="global"]{--tg-composer-ink:#ffffff;}
-html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="local"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="local"]{--tg-composer-ink:#dce4f2;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="local"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="local"]{--tg-composer-ink:#f1a9c5;}
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="friends"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="friends"]{--tg-composer-ink:#9fdfad;}
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="alliance"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="alliance"]{--tg-composer-ink:#b8a4ed;}
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="ad"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="ad"]{--tg-composer-ink:#ff3333;}
