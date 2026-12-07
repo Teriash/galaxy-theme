@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.41
+// @version      1.2.42
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -298,7 +298,7 @@ function alignGalaxyTopHud(){
   for(const e of hud.querySelectorAll('[data-tg41-role]'))e.removeAttribute('data-tg41-role');
   if(!cfg.hud)continue;
   const b=hud.getBoundingClientRect(); if(b.width<200||b.height<28)continue;
-  const W=Math.min(b.width*1.16,window.innerWidth*.82), H=Math.max(b.height*1.48,88), L=(b.width-W)/2, T=-Math.max(0,b.top);
+  const W=Math.min(b.width*1.10,window.innerWidth*.82), H=Math.max(b.height*1.36,80), L=(b.width-W)/2, T=-Math.max(0,b.top);
   const norm=e=>{const r=e.getBoundingClientRect();return {x:(r.left+r.width/2-b.left)/b.width,y:(r.top+r.height/2-b.top)/b.height,w:r.width,h:r.height};};
   const all=[...hud.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect(),st=getComputedStyle(e);return r.width>2&&r.height>2&&r.width<b.width*.96&&r.height<b.height*.85&&st.display!=='none'&&st.visibility!=='hidden';});
   const leaves=all.filter(e=>e.textContent.trim()&&!Array.from(e.children).some(c=>c.textContent.trim()));
