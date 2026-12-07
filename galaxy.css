@@ -1789,3 +1789,16 @@ html.tg-v2.tg-tips [data-tg-tip-tone="lore"]{--tg-tip-ink:#c4b5ef;}
 html.tg-v2.tg-tips [data-tg-tip-tone="danger"]{--tg-tip-ink:#ff829c;}
 html.tg-v2.tg-tips [data-tg-tip-tone="blue"]{--tg-tip-ink:#92baff;}
 html.tg-v2.tg-tips [data-tg-tip-tone="purple"]{--tg-tip-ink:#c6a5ff;}
+
+/* 1.2.52: channel-specific Galaxy chat colours */
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="clan"] { --tg-chat-tone:#a9b9ff; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="private"] { --tg-chat-tone:#d6a8f4; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="group"] { --tg-chat-tone:#83d9cd; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="system"] { --tg-chat-tone:#9aaac3; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="trade"] { --tg-chat-tone:#e6c27e; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="global"] { --tg-chat-tone:#8fc9fa; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="local"] { --tg-chat-tone:#dce4f2; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="friends"] { --tg-chat-tone:#9fdfad; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="alliance"] { --tg-chat-tone:#b8a4ed; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="ad"] { --tg-chat-tone:#f0ab83; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind] [data-tg-chat-tone="channel"]:not(a):not(button) {color:var(--tg-chat-tone)!important;}

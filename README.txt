@@ -98,3 +98,5 @@ Test skladni, bez testu w grze.
 1.2.49: Chlodna paleta tekstow tooltipow; zachowane kolory rzadkosci i geometria.
 
 1.2.51: tooltip contrast: neutral silver base text, native numeric highlight colours, muted Galaxy lore and distinct green special effects.
+
+1.2.52: Galaxy chat channel palette, no message content changes.

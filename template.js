@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.51
+// @version      1.2.52
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -374,6 +374,42 @@ const tgTipObserver=new MutationObserver(records=>{
 tgTipObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','data-type','data-item-type','color']});
 document.addEventListener('pointerover',e=>{if(active&&cfg.enabled&&cfg.tips)queueTgTipPalette();},{passive:true});
 queueTgTipPalette();
+
+
+// Galaxy chat palette: classify native message rows without modifying their contents.
+const tgChatTypes = [
+ ['clan',/\[(?:klanowy|klan)\]/i], ['private',/\[(?:prywatny|prywatna|szept)\]/i],
+ ['group',/\[(?:grupowy|grupa)\]/i], ['system',/\[(?:systemowy|system)\]/i],
+ ['trade',/\[(?:handlowy|handel)\]/i], ['global',/\[(?:globalny|światowy|ogólny)\]/i],
+ ['local',/\[(?:lokalny|lokalnie)\]/i], ['friends',/\[(?:przyjaciele|przyjacielski)\]/i],
+ ['alliance',/\[(?:sojuszniczy|sojusz)\]/i], ['ad',/\[(?:reklama|ogłoszenie)\]/i]
+];
+const tgChatClass={clan:'clan|guild|klan',private:'private|whisper|priv',group:'party|group|grup',system:'system',trade:'trade|handl',global:'global|world|public',local:'local|lokal',friends:'friend',alliance:'alliance|ally|sojusz',ad:'advert|reklama'};
+function tgChatPaint(row){
+ const text=row.textContent.trim().slice(0,130);
+ let type=tgChatTypes.find(([k,re])=>re.test(text))?.[0];
+ if(!type){const hint=[row.className,row.getAttribute('data-channel'),row.getAttribute('data-type')].join(' ');type=Object.keys(tgChatClass).find(k=>new RegExp('(?:^|[\\s_-])(?:'+tgChatClass[k]+')(?:$|[\\s_-])','i').test(hint));}
+ row.removeAttribute('data-tg-chat-kind');
+ const old=row.querySelectorAll('[data-tg-chat-tone]');for(const el of old)el.removeAttribute('data-tg-chat-tone');
+ if(!type)return;
+ // Read native colours before applying ours. Keep red enemy names, links and special highlights.
+ const base=getComputedStyle(row).color;
+ const list=[];
+ for(const el of row.querySelectorAll('*')){
+  if(!(el instanceof HTMLElement)||el.closest('a,button,input,[role=button],.item-link')||!el.textContent.trim())continue;
+  const c=getComputedStyle(el).color; const m=c.match(/rgba?\(\s*(\d+)[, ]+\s*(\d+)[, ]+\s*(\d+)/);if(!m)continue;
+  const [r,g,b]=m.slice(1).map(Number);
+  if((r>g+55&&r>b+40)||(r>170&&g>110&&b<90&&type!=='trade'&&type!=='ad')){list.push([el,'native']);continue;}
+  if(c===base||type==='clan'&&(g>r&&g>b)||el.matches('span,font,b,strong,div'))list.push([el,'channel']);
+ }
+ row.dataset.tgChatKind=type;
+ for(const [el,tone] of list)el.dataset.tgChatTone=tone;
+}
+const tgChatRows='.new-chat-window .new-chat-message';
+let tgChatFrame=0;const tgChatPending=new Set();
+function tgChatQueue(node){if(!(node instanceof Element))return;const row=node.closest(tgChatRows);if(row)tgChatPending.add(row);for(const r of node.querySelectorAll(tgChatRows))tgChatPending.add(r);if(!tgChatFrame&&tgChatPending.size)tgChatFrame=requestAnimationFrame(()=>{tgChatFrame=0;for(const r of tgChatPending)if(r.isConnected)tgChatPaint(r);tgChatPending.clear();});}
+const tgChatObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){tgChatQueue(r.target.parentElement);continue;}for(const n of r.addedNodes)tgChatQueue(n.nodeType===1?n:n.parentElement);if(r.target instanceof Element&&r.target.closest(tgChatRows))tgChatQueue(r.target);}});
+tgChatObserver.observe(root,{subtree:true,childList:true,characterData:true});tgChatQueue(root);
 
 let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
