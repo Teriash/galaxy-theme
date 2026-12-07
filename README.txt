@@ -4,3 +4,5 @@ Poprawki: kompaktowe tytuly, spojne naglowki klanu, scena stroju z oswietleniem 
 Test skladni, bez testu w grze.
 
 1.0.6: Tlo tytulu jest malowane na elemencie tekstowym, nie na calej belce.
+
+1.0.6: ciemne podopcje, przezroczyste kategorie, korekta skarbca.

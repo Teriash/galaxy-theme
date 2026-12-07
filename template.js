@@ -17,13 +17,13 @@ const ASSETS = /* ASSETS */;
 const CSS = /* CSS */;
 const root = document.documentElement;
 const defaults = {enabled:true, inventory:true, tips:true, chat:true, hud:true, map:true, cursor:false, glow:true, accent:'#9ab6ff'};
-let cfg = {...defaults, ...GM_getValue('galaxy-v10661', GM_getValue('galaxy-v10665', GM_getValue('galaxy-v106', GM_getValue('galaxy-v106', {}))))};
+let cfg = {...defaults, ...GM_getValue('galaxy-v1051', GM_getValue('galaxy-v1055', GM_getValue('galaxy-v07', GM_getValue('galaxy-v04', {}))))};
 const sections = {inventory:'Ekwipunek',tips:'Podpowiedzi',chat:'Czat',hud:'Dolny HUD',map:'Minimapa',cursor:'Kursor PNG',glow:'Poswiata'};
 let active = false;
 const style = document.createElement('style'); style.id='tg-v104-style';
 style.textContent=CSS+'\nhtml.tg-v2{'+Object.entries(ASSETS).map(([k,v])=>`--tg-${k}:url("${v}");`).join('')+'}';
 function apply(){root.classList.toggle('tg-v2',active && cfg.enabled); for(const k of Object.keys(sections))root.classList.toggle('tg-'+k,active && cfg.enabled && !!cfg[k]);root.classList.toggle('tg-no-glow',!cfg.glow); root.style.setProperty('--tg-accent',/^#[0-9a-f]{6}$/i.test(cfg.accent)?cfg.accent:defaults.accent);}
-function save(){GM_setValue('galaxy-v10661',cfg);apply();}
+function save(){GM_setValue('galaxy-v1051',cfg);apply();}
 function panel(){if(!active)return;const old=document.getElementById('tg-v104-panel');if(old){old.remove();return;}const p=document.createElement('section');p.id='tg-v104-panel';p.style.cssText='position:fixed;top:80px;left:25px;z-index:2147483640;width:260px;max-width:90vw;max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;background:#111a2e;color:#e2eaff;border:1px solid #7187bc;border-radius:8px;font:13px Arial,sans-serif;box-shadow:0 10px 35px #0009';
 const title=document.createElement('strong');title.textContent='TA | Galaxy 2.0';p.append(title);
 function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='margin:5px;padding:5px 8px;background:#26375a;color:#e2eaff;border:1px solid #7187bc;border-radius:4px;cursor:pointer';b.addEventListener('click',fn);p.append(b);}
@@ -53,6 +53,28 @@ function fixClanStage(){
  }
 }
 
+function fixTreasuryLabels(){
+ for(const pane of document.querySelectorAll('.clan-treasury-content')){
+  const leaves=[...pane.querySelectorAll('div,span,label')].filter(e=>e.childElementCount===0);
+  for(const el of leaves){
+   const t=el.textContent.trim(); if(!/^(Złoto|Smocze Łuski|Strój klanowy)$/i.test(t))continue;
+   const r=el.getBoundingClientRect(); if(!r.width||!r.height)continue;
+   let bar=null;
+   for(let p=el.parentElement;p&&p!==pane;p=p.parentElement){const b=p.getBoundingClientRect();if(b.height>=18&&b.height<=44&&b.width>=100&&b.width>=r.width)bar=p;else if(b.height>44)break;}
+   if(!bar)continue;
+   bar.classList.add('tg-treasury-bar');
+   if(/Strój klanowy/i.test(t)){
+    el.classList.add('tg-outfit-title');
+    // Center text only; do not resize the decorative header or its parent.
+    if(el.getBoundingClientRect().width>=bar.getBoundingClientRect().width*.8)el.style.setProperty('text-align','center');
+    else if(getComputedStyle(el).position==='absolute'){el.style.setProperty('left','50%');el.style.setProperty('transform','translateX(-50%)');}
+   }else{
+    el.classList.add('tg-treasury-title');
+    for(const v of leaves){if(v!==el&&bar.contains(v)&&/^\d[\d\s.,]*$/.test(v.textContent.trim()))v.classList.add('tg-treasury-value');}
+   }
+  }
+ }
+}
 function fixClanHeaders(){
  const sel='.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-table-header-1-background,.interface-element-table-header-3-background,.header-background,.header-wrapper,.table-header,.content-header';
  for(const pane of document.querySelectorAll('.clan')){
@@ -65,5 +87,5 @@ function fixClanHeaders(){
  }
 }
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v104-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();}});}});observer.observe(root,{childList:true,subtree:true});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();}});}});observer.observe(root,{childList:true,subtree:true});
 })();
