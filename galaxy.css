@@ -795,3 +795,116 @@ html.tg-v2 body :is(.white-background,.beige-background,.light-background,.paper
 
 /* Restore native-aligned inventory grid from 0.3. */
 html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
+
+
+/* Galaxy 0.6 — background fit fix pass */
+/* Prevent nebula textures from tiling on window/panel surfaces that should be one-piece */
+html.tg-v2 body :is(
+  .border-window:not(.transparent),
+  .interface-element-border-window-frame,
+  .battle-controller .graphics .battle-border,
+  .additional-skill-panel .graphics .additional-skill-panel-border,
+  .interface-element-background-color-1,
+  .interface-element-background-color-2,
+  .interface-element-middle-1-background,
+  .interface-element-middle-1-background-stretch,
+  .interface-element-middle-2-background,
+  .interface-element-middle-2-background-stretch,
+  .interface-element-wood-box-background,
+  .interface-element-green-box-background,
+  .interface-element-green-box-background-stretch,
+  .layer.interface-layer .main-column,
+  .layer.interface-layer .positioner.top .bg,
+  .layer.interface-layer .positioner.bottom .bg,
+  .game-window-positioner .inventory_wrapper .bags-navigation-bg,
+  .new-chat-window,
+  .chat-input-wrapper,
+  .chat-input-wrapper .control-wrapper .menu-card .card-list,
+  .clan .left-column,
+  .clan .right-column,
+  .clan .clan-info,
+  .clan .card-content,
+  .clan-official-page-content,
+  .clan-priv-page-content,
+  .shop-wrapper .shop-background .paper-1,
+  .shop-wrapper .shop-background .paper-2,
+  .shop-wrapper .shop-content .for-you-plug-disabled,
+  .shop-wrapper .shop-content .items-grid .label,
+  .settings-window .left-column,
+  .settings-window .right-column,
+  .settings-window .content,
+  .mails-window .content,
+  .trade-window .content,
+  .auction-window .main-column-auction,
+  .depo-window .content,
+  .window-list-edit .con,
+  .all-pages .main-wnd,
+  .matchmaking-panel .all-pages .main-wnd,
+  .skills-window .left-column,
+  .skills-window .right-column
+){
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+
+/* inner paper/list backgrounds should not tile either */
+html.tg-v2 body :is(
+  .paper-background,
+  .background-wrapper,
+  .content-background,
+  .header-background,
+  .scroll-wrapper,
+  .scroll-pane,
+  .table-wrapper,
+  .section,
+  .section-content,
+  .inner-background,
+  .inner-content,
+  .wrapper-bg,
+  .content-wrapper
+):not(.inventory-grid-bg):not(.interface-element-item-slot-grid-stretch):not(.interface-element-one-item-slot-background-to-repeat){
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+
+/* keep inventory grid repeating, but only there */
+html.tg-v2.tg-inventory body :is(
+  .interface-element-item-slot-grid-stretch,
+  .interface-element-one-item-slot-background-to-repeat,
+  .game-window-positioner .inventory_wrapper .inventory-grid-bg,
+  .shop-wrapper .shop-content .shop-items.scrollable .scroll-pane
+){
+  background-repeat:repeat!important;
+  background-position:0 0!important;
+  background-size:33px 33px!important;
+}
+
+/* avoid accidental texture repeating on HUD pieces */
+html.tg-v2.tg-hud body :is(
+  .layer.interface-layer .positioner.top .hud-container,
+  .bottom-panel-of-bottom-positioner .bottom-panel-graphic,
+  .bottom-panel-pointer-bg .pointer-exp,
+  .bottom-panel-pointer-bg .pointer-ttl,
+  .game-window-positioner .character_wrapper .stats-wrapper .header-title-wrapper .header-title
+){
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+}
+
+/* text areas / chat internals should stay solid, not inherit tiled images */
+html.tg-v2 body :is(
+  .new-chat-window .chat-message-wrapper,
+  .new-chat-message,
+  .magic-input-wrapper,
+  .normal-tr > div,
+  .thin-tr > div,
+  .row,
+  .option,
+  .option-row,
+  .list-row
+){
+  background-image:none!important;
+}
