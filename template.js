@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.0.8
+// @version      1.0.9
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -100,10 +100,24 @@ function fixSettingsMenu(){
    const r=leaf.getBoundingClientRect(); if(!r.width||!r.height||r.left>wr.left+wr.width*.55)continue;
    let row=leaf;
    for(let a=leaf.parentElement;a&&a!==win;a=a.parentElement){const b=a.getBoundingClientRect();if(b.height>40||b.width>wr.width*.6)break;if(b.height>=12&&b.width>=r.width)row=a;}
-   row.classList.add(cat?'tg-settings-category':'tg-settings-option');
-   for(const node of row.querySelectorAll('div,span,label')){
-    const b=node.getBoundingClientRect(), rr=row.getBoundingClientRect();
-    if(b.width>=rr.width*.65&&b.height>=rr.height*.55)node.classList.add('tg-settings-layer');
+   if(cat){
+    const native=leaf.closest('.type-header');
+    if(native && win.contains(native))row=native;
+    row.classList.remove('tg-settings-option');
+    row.classList.add('tg-settings-category');
+    leaf.classList.add('tg-category-paint');
+    const rr=row.getBoundingClientRect();
+    for(const node of row.querySelectorAll('div,span,label')){
+     const b=node.getBoundingClientRect();
+     if(node.contains(leaf)||b.width>=rr.width*.55||node===leaf)node.classList.add('tg-category-paint');
+    }
+   }else{
+    if(row.closest('.type-header,.tg-settings-category'))continue;
+    row.classList.add('tg-settings-option');
+    for(const node of row.querySelectorAll('div,span,label')){
+     const b=node.getBoundingClientRect(), rr=row.getBoundingClientRect();
+     if(b.width>=rr.width*.65&&b.height>=rr.height*.55)node.classList.add('tg-settings-layer');
+    }
    }
   }
  }

@@ -1152,42 +1152,12 @@ html.tg-v2 body .settings-window :is(.left-column .disabled,.left-column .option
 }
 
 /* search field — unify icon strip + input field */
-html.tg-v2 body .settings-window :is(.search-component,.search-wrapper,.search-input-wrapper,.search-panel){
-  background:linear-gradient(180deg,#111c31,#0b1426)!important;
-  border:1px solid #4e6896!important;
-  border-radius:6px!important;
-  box-shadow:inset 0 0 0 1px #1e2d48,0 0 10px #0005!important;
-  overflow:hidden!important;
-}
-html.tg-v2 body .settings-window :is(.search-component .default,.search-component input,.search-wrapper input,.search-input-wrapper input,.search-component .magic-input-wrapper){
-  background:transparent!important;
-  background-color:transparent!important;
-  border:none!important;
-  color:#e8efff!important;
-  box-shadow:none!important;
-  text-align:center!important;
-  padding-left:30px!important;
-  padding-right:12px!important;
-  line-height:28px!important;
-  height:28px!important;
-}
-html.tg-v2 body .settings-window :is(.search-component .default::placeholder,.search-component input::placeholder,.search-wrapper input::placeholder,.search-input-wrapper input::placeholder){
-  color:#b4c6ea!important;
-  opacity:1!important;
-  text-align:center!important;
-}
-html.tg-v2 body .settings-window :is(.search-component .search-x,.search-component .ni-input .clear-cross,.search-component .search-clear,.search-component .clear-cross){
-  background-color:transparent!important;
-}
-html.tg-v2 body .settings-window :is(.search-component .search-icon,.search-component .icon,.search-wrapper .icon,.search-input-wrapper .icon,.search-component .loupe,.search-component .magnifier){
-  background-color:#16223b!important;
-  border-right:1px solid #31486e!important;
-  box-shadow:inset -1px 0 0 #0c1424!important;
-}
-html.tg-v2 body .settings-window :is(.search-component:focus-within,.search-wrapper:focus-within,.search-input-wrapper:focus-within){
-  border-color:#88a5df!important;
-  box-shadow:0 0 0 1px #88a5df, inset 0 0 0 1px #223453, 0 0 12px #6f8eff44!important;
-}
+
+
+
+
+
+
 
 
 /* 1.0.6: settings menu and treasury */
@@ -1222,113 +1192,13 @@ html.tg-v2 body :is(.tg-settings-category,.tg-settings-option).tg-settings-categ
 html.tg-v2 body .tg-settings-option.tg-settings-option :is(.text,.label,.name){color:#c5d1e6!important;}
 
 
-/* Galaxy 1.0.8 — settings headers and search restoration */
-/* transparent-looking section headers (Akcje / Wygląd / Dźwięki) */
-html.tg-v2 body .settings-window .left-column :is(
-  .group-name,.section-name,.sub-header,.content-header,.list-label,.list-label-wrapper,
-  .interface-element-table-header-1-background,.interface-element-table-header-3-background,
-  .interface-element-header-1-background,.interface-element-header-1-background-stretch,
-  .interface-element-header-2-background,.interface-element-header-2-background-stretch,
-  th
-){
-  background:transparent!important;
-  background-image:none!important;
-  border:none!important;
-  box-shadow:none!important;
-  color:#eef4ff!important;
-}
-html.tg-v2 body .settings-window .left-column :is(
-  .group-name,.section-name,.sub-header,.content-header,.list-label,.list-label-wrapper,
-  .interface-element-table-header-1-background,.interface-element-table-header-3-background,
-  .interface-element-header-1-background,.interface-element-header-1-background-stretch,
-  .interface-element-header-2-background,.interface-element-header-2-background-stretch,
-  th
-){
-  display:flex!important;
-  align-items:center!important;
-  min-height:24px!important;
-}
-/* kill extra dark blocks sitting behind header labels */
-html.tg-v2 body .settings-window .left-column :is(
-  .header-background,.header-wrapper,.background-wrapper,.paper-background,.content-background,
-  [class*="header-left"],[class*="header-right"],[class*="header-middle"],
-  [class*="table-header-left"],[class*="table-header-right"],[class*="table-header-middle"],
-  [class*="left-cap"],[class*="right-cap"]
-){
-  background:transparent!important;
-  background-image:none!important;
-  border-image:none!important;
-  box-shadow:none!important;
-}
-/* subtle underline only for section separators */
-html.tg-v2 body .settings-window .left-column :is(.group-name,.section-name,.sub-header,.content-header,.list-label){
-  border-bottom:1px solid #5e79ab55!important;
-  padding:2px 0!important;
-}
-/* keep category text/counter readable but not too bright */
-html.tg-v2 body .settings-window .left-column :is(.group-name,.section-name,.sub-header,.content-header,.list-label,th),
-html.tg-v2 body .settings-window .left-column :is(.group-name,.section-name,.sub-header,.content-header,.list-label,th) *{
-  color:#dfe8ff!important;
-  text-shadow:0 1px 2px #0009!important;
-}
 
-/* restore visible search field */
-html.tg-v2 body .settings-window :is(.search-component,.search-wrapper,.search-input-wrapper,.search-panel){
-  display:flex!important;
-  align-items:center!important;
-  height:30px!important;
-  min-height:30px!important;
-  background:linear-gradient(180deg,#121d34,#0b1427)!important;
-  background-image:none!important;
-  border:1px solid #4e6999!important;
-  border-radius:6px!important;
-  box-shadow:inset 0 0 0 1px #1b2a45, 0 0 0 1px #0a1120!important;
-  overflow:hidden!important;
+/* 1.0.9: only paint category rows, never alter their geometry. */
+html.tg-v2 body .drop-down-menu-section .type-header.type-header.type-header,
+html.tg-v2 body .tg-settings-category.tg-settings-category.tg-settings-category,
+html.tg-v2 body .tg-settings-category.tg-settings-category.tg-settings-category .tg-category-paint,
+html.tg-v2 body .drop-down-menu-section .type-header.type-header .tg-category-paint {
+ background:transparent!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important; color:#dce7ff!important;
 }
-html.tg-v2 body .settings-window :is(.search-component .search-icon,.search-component .icon,.search-wrapper .icon,.search-input-wrapper .icon,.search-component .loupe,.search-component .magnifier){
-  flex:0 0 30px!important;
-  width:30px!important;
-  height:100%!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  background:#15233d!important;
-  border-right:1px solid #32496f!important;
-  box-shadow:inset -1px 0 0 #09111f!important;
-}
-html.tg-v2 body .settings-window :is(.search-component input,.search-wrapper input,.search-input-wrapper input,.search-component .default,.search-component .magic-input-wrapper){
-  display:block!important;
-  flex:1 1 auto!important;
-  width:auto!important;
-  min-width:0!important;
-  height:28px!important;
-  line-height:28px!important;
-  margin:0!important;
-  padding:0 10px!important;
-  background:transparent!important;
-  background-image:none!important;
-  color:#edf3ff!important;
-  border:none!important;
-  box-shadow:none!important;
-  text-align:left!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-html.tg-v2 body .settings-window :is(.search-component input::placeholder,.search-wrapper input::placeholder,.search-input-wrapper input::placeholder,.search-component .default::placeholder){
-  color:#b7caef!important;
-  opacity:1!important;
-  text-align:left!important;
-}
-html.tg-v2 body .settings-window :is(.search-component .search-x,.search-component .ni-input .clear-cross,.search-component .search-clear,.search-component .clear-cross){
-  flex:0 0 24px!important;
-  width:24px!important;
-  height:100%!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  background:transparent!important;
-}
-html.tg-v2 body .settings-window :is(.search-component:focus-within,.search-wrapper:focus-within,.search-input-wrapper:focus-within){
-  border-color:#88a5df!important;
-  box-shadow:0 0 0 1px #88a5df, inset 0 0 0 1px #223453, 0 0 10px #6f8eff33!important;
-}
+html.tg-v2 body .tg-settings-category.tg-settings-category .tg-category-paint::before,
+html.tg-v2 body .tg-settings-category.tg-settings-category .tg-category-paint::after {background:none!important;box-shadow:none!important;border-image:none!important;}
