@@ -21,4 +21,4 @@ Test skladni, bez testu w grze.
 
 1.1.8: Loot footer, native choice indicators, four additional widget surfaces.
 
-1.2.1: Lower HUD decorative background by 18px; recolor HP texture.
+1.2.2: Lower HUD decorative background by 18px; recolor HP texture.
