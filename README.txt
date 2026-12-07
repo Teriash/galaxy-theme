@@ -36,3 +36,5 @@ Test skladni, bez testu w grze.
 1.2.11: Scoped native notification styling and wider independent HP warning detection, including CSS pseudo-elements.
 
 1.2.12: Dedicated notification canvas color matrix; targeted native canvas text recoloring. Experimental, requires live game test.
+
+1.2.13: Install scoped text drawing hooks at document-start, including detached and OffscreenCanvas text textures; HP overlay unchanged.

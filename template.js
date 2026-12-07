@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.12
+// @version      1.2.13
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
 // @exclude      https://forum.margonem.pl/*
-// @run-at       document-idle
+// @run-at       document-start
 // @grant        unsafeWindow
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -14,6 +14,37 @@
 // ==/UserScript==
 (() => {
 'use strict';
+// Install before the game caches text textures or drawing methods.
+const earlyEnabled = GM_getValue('galaxy-v125', GM_getValue('galaxy-v04', {})).enabled !== false;
+let themeReady = false;
+function installGalaxyCanvasText(){
+ const page=typeof unsafeWindow!=='undefined'?unsafeWindow:window;
+ const isEnabled=()=>themeReady?!!document.documentElement?.classList.contains('tg-v2'):earlyEnabled;
+ function yellow(v){
+  if(typeof v!=='string')return false;
+  let rgb; const hex=v.match(/^#([0-9a-f]{6})$/i);
+  if(hex){const n=parseInt(hex[1],16);rgb=[n>>16,(n>>8)&255,n&255];}
+  else {const m=v.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);if(m)rgb=m.slice(1,4).map(Number);}
+  return !!rgb&&rgb[0]>=180&&rgb[1]>=145&&rgb[2]<=90&&rgb[0]-rgb[2]>=120&&rgb[1]-rgb[2]>=100;
+ }
+ for(const proto of [page.CanvasRenderingContext2D?.prototype,page.OffscreenCanvasRenderingContext2D?.prototype]){
+  if(!proto)continue;
+  for(const name of ['fillText','strokeText']){
+   const original=proto[name];if(typeof original!=='function'||original.tgGalaxyCanvasText)continue;
+   const prop=name==='fillText'?'fillStyle':'strokeStyle';
+   const wrapped=function(...args){
+    const c=this.canvas, size=Number((String(this.font).match(/([\d.]+)px/)||[])[1]);
+    const allowed=c&&(c.id==='GAME_CANVAS'||c.id==='color-interface-notification'||!c.isConnected||(!c.id&&c.width>=240&&c.height>=45&&!c.classList?.contains('canvas-icon')&&!c.classList?.contains('canvas-notice')));
+    if(!isEnabled()||!allowed||!(size>=18)||!yellow(this[prop]))return original.apply(this,args);
+    const old=this[prop];try{this[prop]='#b9caff';return original.apply(this,args);}finally{this[prop]=old;}
+   };
+   wrapped.tgGalaxyCanvasText=true;
+   try{proto[name]=wrapped;}catch(_){}
+  }
+ }
+}
+installGalaxyCanvasText();
+function initGalaxy(){
 const ASSETS = /* ASSETS */;
 const CSS = /* CSS */;
 const root = document.documentElement;
@@ -307,32 +338,8 @@ function fixGalaxyNotices(scope=document.body){
   el.classList.add('tg-notice-text');
  }
 }
-// Dedicated canvas effects, without filtering the game map.
-function installGalaxyCanvasText(){
- const page=typeof unsafeWindow!=="undefined"?unsafeWindow:window;
- const proto=page.CanvasRenderingContext2D?.prototype;
- if(!proto)return;
- for(const name of ['fillText','strokeText']){
-  const original=proto[name];
-  if(typeof original!=='function'||original.tgGalaxyCanvasText)continue;
-  const prop=name==='fillText'?'fillStyle':'strokeStyle';
-  const wrapped=function(...args){
-   if(!root.classList.contains('tg-v2')||this.canvas?.id!=='GAME_CANVAS')return original.apply(this,args);
-   const old=this[prop];
-   const rgb=typeof old==='string'&&old.match(/^#([0-9a-f]{6})$/i);
-   const size=parseFloat((this.font.match(/([\d.]+)px/)||[])[1]);
-   if(!rgb||!(size>=18))return original.apply(this,args);
-   const n=parseInt(rgb[1],16),r=n>>16,g=(n>>8)&255,b=n&255;
-   if(r<160||g<115||b>=120||Math.abs(r-g)>110)return original.apply(this,args);
-   try{this[prop]='#b9caff';return original.apply(this,args);}finally{this[prop]=old;}
-  };
-  wrapped.tgGalaxyCanvasText=true;
-  try{proto[name]=wrapped;}catch(_){/* CSS overlay remains available. */}
- }
-}
-installGalaxyCanvasText();
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
-(document.head||root).append(style);detect();fixGalaxyNotices();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
+(document.head||root).append(style);detect();themeReady=true;fixGalaxyNotices();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 const noticeObserver=new MutationObserver(records=>{
  if(!active||!cfg.enabled)return;
  const scopes=new Set();
@@ -346,4 +353,6 @@ const noticeObserver=new MutationObserver(records=>{
 });
 noticeObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','class']});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGalaxy,{once:true});else initGalaxy();
 })();
