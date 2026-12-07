@@ -88,3 +88,5 @@ Test skladni, bez testu w grze.
 1.2.44: Smaller top HUD; live information aligned proportionally to the same artwork.
 
 1.2.45: Top HUD currency values centered in artwork; legacy currency backgrounds and outlines removed.
+
+1.2.46: Galaxy tooltips - native layout, cosmic header, cool text palette, hidden section separators.
