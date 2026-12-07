@@ -1659,3 +1659,9 @@ html.tg-v2 body .auction-window.auction-window :is(.interface-element-bottom-bar
 html.tg-v2 body .auction-window.auction-window :is(.bottom-bar,.bottom-bar-wrapper,.bottom-row-panel,.auction-bottom-panel,.footer,.footer-panel) {
  border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
 }
+
+/* 1.2.32: message inset glow; paint over the existing surface without geometry changes. */
+html.tg-v2 body .tg-message-dialog.tg-message-dialog.tg-clean-dialog-inset .tg-message-inset-surface.tg-message-inset-surface.tg-message-inset-surface {
+ background:linear-gradient(180deg,#26354e 0%,transparent 8px,transparent calc(100% - 8px),#26354e 100%),linear-gradient(90deg,#26354e 0%,#10182a 8px,#10182a calc(100% - 8px),#26354e 100%)!important;
+ box-shadow:inset 0 0 7px 3px #35486ab0!important;
+}

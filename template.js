@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.31
+// @version      1.2.32
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -144,7 +144,7 @@ function fixWidgetWindows(){
   const isCandidate=r.width>=150 && r.width<=420 && r.height>=70 && r.height<=430;
   const excluded=win.matches(exclude) || !!win.querySelector(exclude);
   const header=(win.querySelector('.header-label-positioner')?.textContent||'').trim();
-  const likelyWidget=isCandidate && !excluded && header.length>0;
+  const likelyWidget=isCandidate && !excluded && header.length>0 && !/^Wiadomość$/i.test(header) && !win.classList.contains('tg-message-dialog');
   win.classList.toggle('tg-widget-window', likelyWidget);
   if(!likelyWidget) continue;
   const c=win.querySelector(':scope > .content') || win.querySelector('.content');
@@ -261,15 +261,20 @@ lootStateObserver.observe(root,{subtree:true,childList:true,characterData:true,a
 function styleMessageInset(win){
  const wr=win.getBoundingClientRect();
  if(!wr.width||!wr.height)return;
- const controls='button,.button,.widget-button,[role="button"]';
- const candidates=[...win.querySelectorAll('div,section')].filter(e=>{
-  if(e.closest('.header-label-positioner,.header-label,'+controls)||!e.querySelector(controls))return false;
-  if(!e.textContent.trim())return false;
+ const control='.button,.widget-button,button,[role="button"],.btn';
+ const header='.header-label-positioner,.header-label,.close-button';
+ const nodes=[...win.querySelectorAll('div,section')];
+ const candidates=nodes.filter(e=>{
+  if(e.closest(header)||e.closest(control)||e.querySelector(header))return false;
   const r=e.getBoundingClientRect();
   return r.width>=wr.width*.70&&r.width<=wr.width-8&&r.height>=45&&r.height<=wr.height-12&&r.top>=wr.top+15&&r.bottom<=wr.bottom+1;
  });
- // Prefer the inset containing the message and controls, not the controls alone.
- const score=e=>{const r=e.getBoundingClientRect();return (e.textContent.trim().length>35?100:0)-Math.abs((wr.width-r.width)-44)-Math.abs((r.top-wr.top)-34);};
+ // Prefer the visible dark rectangle itself; it may be a decorative sibling.
+ const score=e=>{const r=e.getBoundingClientRect(), st=getComputedStyle(e);
+  const dark=st.backgroundColor.match(/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/);
+  const painted=dark&&+dark[1]<40&&+dark[2]<55&&+dark[3]<80;
+  return (painted?90:0)+(e.querySelector(control)?20:0)+(e.textContent.trim().length>35?15:0)-Math.abs(wr.width-r.width-44)-Math.abs(r.top-wr.top-34);
+ };
  candidates.sort((a,b)=>score(b)-score(a));
  const target=candidates[0]||win.querySelector('.content');
  for(const e of win.querySelectorAll('.tg-message-inset-surface'))if(e!==target)e.classList.remove('tg-message-inset-surface');
@@ -282,7 +287,7 @@ function markCleanFooterWindows(){
   const dialog=/^(Wiadomość|Wylogowywanie|Przelogowywanie)$/i.test(text);
   if(!names.test(text)&&!dialog)continue;
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
-  if(win&&dialog){win.classList.add('tg-clean-dialog-inset');win.classList.toggle('tg-message-dialog',/^Wiadomość$/i.test(text));if(/^Wiadomość$/i.test(text))styleMessageInset(win);continue;}
+  if(win&&dialog){win.classList.add('tg-clean-dialog-inset');win.classList.toggle('tg-message-dialog',/^Wiadomość$/i.test(text));if(/^Wiadomość$/i.test(text)){win.classList.remove('tg-widget-window');styleMessageInset(win);}continue;}
   if(win)win.classList.add('tg-clean-footer-window');
  }
 }
