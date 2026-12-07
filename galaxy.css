@@ -598,3 +598,252 @@ html.tg-v2 body :is(.checkbox-custom [type=checkbox]+label::before,.radio-custom
 html.tg-v2 body :is(.checkbox-custom [type=checkbox]:checked+label::before,.check-box.active){background:#637cc0!important;}
 html.tg-v2 body .border-window :is(input,textarea,select){accent-color:#829de0;}
 html.tg-v2 body .game-window-positioner ::-webkit-scrollbar-thumb{background:#536fa9;border-radius:4px;}
+
+
+/* Galaxy 0.4 — completeness pass and modern top HUD */
+html.tg-v2 {
+  --tg-deep:#0b1120;
+  --tg-surface:#10192d;
+  --tg-surface-2:#14213a;
+  --tg-surface-3:#1a2a49;
+  --tg-line:#4e6691;
+  --tg-line-soft:#7c96cf55;
+  --tg-soft-glow:0 10px 28px #000a, 0 0 18px #6f8eff33;
+}
+
+/* generic inner backgrounds that often remain unstyled */
+html.tg-v2 body :is(
+  .background,.background-wrapper,.background-image,.paper-background,.paper-1,.paper-2,
+  .content-background,.header-background,.inner-content,.inner-background,.list-background,
+  .table-background,.table-content,.section,.section-content,.wrapper-bg,.frame-bg,
+  .left-column,.middle-column,.right-column
+):not(.mini-map):not(.item-icon):not(.icon):not(.npc):not(.map-layer){
+  border-image:none!important;
+}
+
+html.tg-v2 body :is(
+  .border-window > .content,
+  .border-window > .content > .scroll-wrapper,
+  .border-window > .content > .scroll-wrapper > .scroll-pane,
+  .border-window > .content > .wrapper,
+  .border-window > .content > .container,
+  .border-window > .content > .section,
+  .border-window > .content > .section-content,
+  .border-window > .content > .content,
+  .settings-window .left-column,
+  .settings-window .right-column,
+  .settings-window .content,
+  .settings-window .content > .scroll-wrapper,
+  .settings-window .content > .scroll-wrapper > .scroll-pane,
+  .scroll-wrapper > .scroll-pane,
+  .scroll-pane,
+  .clan .right-column,
+  .clan .left-column,
+  .clan .clan-info,
+  .trade-window .content,
+  .auction-window .content,
+  .depo-window .content,
+  .mails-window .content,
+  .market-window .content,
+  .shop-wrapper .shop-content,
+  .one-clan-quest,
+  .one-addon-on-list,
+  .one-build,
+  .one-handheld-build,
+  .matchmaking-tile,
+  .wanted-player,
+  .skills-window .right-column .scroll-wrapper .scroll-pane,
+  .skills-window .left-column,
+  .tasks-window .scroll-pane,
+  .window-list-edit .con,
+  .all-pages .main-wnd,
+  .ranking .section,
+  .stats-and-history .section
+){
+  background:#0f1830!important;
+  color:#e2eaff!important;
+}
+
+/* fix mismatched alternating blocks and separators */
+html.tg-v2 body :is(
+  .normal-tr > div,
+  .thin-tr > div,
+  .row,
+  .list-row,
+  .option,
+  .option-row,
+  .label-background,
+  .val-background,
+  .showcase .card-content,
+  .settings-window .normal-tr > div,
+  .players-online__item,
+  .server-parameters__item,
+  .location-parameters__item,
+  .buy-offers__item,
+  .offer,
+  .offer-item,
+  .premium-panel .table-wrapper .row,
+  .trade-window .content .sell,
+  .trade-window .content .buy,
+  .trade-window .content .show,
+  .trade-window .content .watch,
+  .trade-window .content .prize .hero-prize,
+  .trade-window .content .prize .other-prize,
+  .trade-window .content .hero-credits,
+  .trade-window .content .other-credits,
+  .trade-window .content .gold-left,
+  .trade-window .content .gold-right,
+  .trade-window .content .credits-left,
+  .trade-window .content .credits-right
+){
+  background:#13213d!important;
+  border-color:#4b6290!important;
+  box-shadow:inset 0 0 0 1px #203250!important;
+}
+
+html.tg-v2 body :is(
+  .normal-tr:nth-child(even) > div,
+  .thin-tr:nth-child(even) > div,
+  .row:nth-child(even),
+  .list-row:nth-child(even),
+  .option:nth-child(even),
+  .option-row:nth-child(even)
+){background:#162744!important;}
+
+/* controls */
+html.tg-v2 body :is(input[type="text"],input[type="number"],input[type="password"],textarea,select,.default,.magic-input-wrapper,.search-component input,.search-component .default){
+  background:#0b152b!important;
+  color:#e6eeff!important;
+  border:1px solid #5f79ab!important;
+  box-shadow:inset 0 0 0 1px #1a2946!important;
+}
+html.tg-v2 body :is(input[type="text"],input[type="number"],input[type="password"],textarea,select,.default,.magic-input-wrapper,.search-component input,.search-component .default):focus,
+html.tg-v2 body :is(.magic-input-wrapper:focus-within,.search-component:focus-within){
+  outline:none!important;
+  border-color:#8ba7e3!important;
+  box-shadow:0 0 0 1px #8ba7e3,inset 0 0 0 1px #1a2946,0 0 12px #6f8eff44!important;
+}
+html.tg-v2 body :is(.search-component,.search-wrapper,.input-wrapper){background:transparent!important;}
+
+/* checkbox / toggle pass */
+html.tg-v2 body :is(.check-box,.checkbox-custom [type=checkbox]+label::before,.radio-custom [type=radio]+label::before,.switch,.toggle,.toggle-button){
+  border-image:none!important;
+  border:1px solid #7892c7!important;
+  background:linear-gradient(180deg,#12203b,#0b1327)!important;
+  box-shadow:inset 0 0 0 1px #1f3252!important;
+}
+html.tg-v2 body :is(.check-box.active,.checkbox-custom [type=checkbox]:checked+label::before,.radio-custom [type=radio]:checked+label::before,.switch.active,.toggle.active,.toggle-button.active){
+  background:linear-gradient(180deg,#6b86d4,#3d4f92)!important;
+  border-color:#9db9ff!important;
+  box-shadow:0 0 0 1px #9db9ff,inset 0 1px 0 #d9e4ff66!important;
+}
+
+/* settings / config window polish */
+html.tg-v2 body .settings-window{
+  color:#e5ecff!important;
+}
+html.tg-v2 body .settings-window :is(.left-column,.left-column .scroll-pane,.right-column,.right-column .scroll-pane,.content,.content .scroll-pane){
+  background:#0f1830!important;
+}
+html.tg-v2 body .settings-window :is(.left-column .category,.left-column .option,.left-column .row,.left-column .label,.left-column .normal-tr > div){
+  background:#11203c!important;
+  color:#dce7ff!important;
+  border-color:#48618e!important;
+}
+html.tg-v2 body .settings-window :is(.left-column .active,.left-column .selected,.left-column .current,.left-column .option.active,.left-column .row.active){
+  background:linear-gradient(90deg,#365388,#182848)!important;
+  box-shadow:inset 3px 0 0 var(--tg-accent), inset 0 0 0 1px #87a4e0!important;
+}
+html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header){
+  background:linear-gradient(180deg,#2d4374,#172746)!important;
+  color:#eff4ff!important;
+  box-shadow:inset 0 0 0 1px #7b95c9!important;
+}
+
+/* clan / list / paper bug fixes */
+html.tg-v2 body :is(.paper-background,.header-background,.content-background,.content-paper,.official-page,.description-wrapper,.announcement-wrapper){
+  background:#10192f!important;
+  background-image:none!important;
+}
+html.tg-v2 body .clan :is(.left-column .scroll-pane,.right-column .scroll-pane,.content,.description,.official-page){
+  background:#10192f!important;
+}
+
+/* top center HUD redesign */
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .bg{background:transparent!important;}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container{
+  position:relative!important;
+  overflow:visible!important;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(165,196,255,.22),transparent 38%),
+    linear-gradient(180deg,rgba(30,45,79,.98),rgba(16,24,43,.98))!important;
+  border-image:none!important;
+  border:1px solid #6f89be!important;
+  border-radius:16px!important;
+  box-shadow:0 14px 32px #000a,inset 0 1px 0 #cfdcff22,0 0 0 1px #1c2d4d!important;
+  backdrop-filter:blur(5px);
+  padding-top:2px!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:14px;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 32%);
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container::after{
+  content:"";
+  position:absolute;
+  left:18px; right:18px; top:-1px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(167,192,255,.9),transparent);
+  pointer-events:none;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.main-column,.center-column,.left-column,.right-column){
+  background:transparent!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is([class*="nick"],[class*="hero-name"],[class*="name"]){
+  color:#fff3a8!important;
+  text-shadow:0 1px 4px #000,0 0 10px #d0c06b33!important;
+  font-weight:700!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is([class*="map"],[class*="coord"],[class*="location"],[class*="world"],[class*="server"]){
+  color:#d8e6ff!important;
+  text-shadow:0 1px 3px #000!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.herogold,.herocredits,[class*="gold"],[class*="credit"],[class*="currency"]){
+  background:linear-gradient(180deg,#0c162c,#111d36)!important;
+  border-image:none!important;
+  border:1px solid #5b76a8!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 1px 0 #dfe9ff14, 0 4px 10px #0007!important;
+  color:#edf3ff!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.add-btn,.plus,.increase,.decrease,[class*="plus"],[class*="minus"]){
+  background:linear-gradient(180deg,#4066a4,#22355c)!important;
+  border-image:none!important;
+  border:1px solid #8caae4!important;
+  border-radius:8px!important;
+  box-shadow:0 2px 8px #0007,inset 0 1px 0 #dce8ff33!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.add-btn,.plus,.increase,.decrease,[class*="plus"],[class*="minus"]):hover{filter:brightness(1.15)!important;}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.separator,.divider,.diamond,.ornament,[class*="separator"],[class*="decor"]){
+  filter:drop-shadow(0 0 6px #9eb7ff55)!important;
+}
+
+/* top buttons and icon wrappers */
+html.tg-v2 body :is(.main-buttons-container,.main-buttons-container > div,.top-buttons,.right-buttons,.left-buttons){background:transparent!important;}
+html.tg-v2 body :is(.main-buttons-container .widget-button,.top-buttons .widget-button,.right-buttons .widget-button){
+  border-radius:10px!important;
+  box-shadow:inset 0 0 0 1px #728dc1,0 6px 14px #0008!important;
+}
+
+/* bottom slots and timers polish */
+html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner :is(.slots .usable-slot,.skill-usable-slots .skill-usable-slot,.usable-item-container){
+  border-radius:6px!important;
+  overflow:hidden!important;
+}
+html.tg-v2 body :is(.interface-element-item-slot-grid-stretch,.inventory-grid-bg,.bags-navigation-bg){background-size:33px 33px!important;}
+
+/* make stray old light backgrounds disappear */
+html.tg-v2 body :is(.white-background,.beige-background,.light-background,.paper,.sheet){background:#10192f!important;color:#e6edff!important;}
