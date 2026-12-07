@@ -1818,3 +1818,21 @@ html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind][data-tg-composer-
 html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind][data-tg-composer-kind] :is(span,label,font,b,strong):not(a) {color:var(--tg-composer-ink)!important;}
 html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind] :is(.magic-input-wrapper,.magic-input-wrapper *,input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable="true"]) {color:var(--tg-composer-ink)!important;caret-color:var(--tg-composer-ink)!important;}
 html.tg-v2.tg-chat .chat-input-wrapper :is(input,textarea)::placeholder {color:#8290a9!important;opacity:1;}
+
+/* 1.2.54: NPC shop — keep native footer visible, remove overlapping opaque surfaces. */
+html.tg-v2 body .shop-wrapper.shop-wrapper .shop-content,
+html.tg-v2 body .border-window:has(.shop-wrapper) > .content,
+html.tg-v2 body .shop-wrapper.border-window > .content {
+ background:transparent!important; box-shadow:none!important;
+}
+html.tg-v2 body .shop-wrapper.shop-wrapper .shop-background :is(.paper-1,.paper-2) {
+ background:transparent!important; box-shadow:none!important; border-color:transparent!important;
+}
+html.tg-v2 body :is(.shop-wrapper.shop-wrapper,.border-window:has(.shop-wrapper)) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch),
+html.tg-v2 body :is(.shop-wrapper.shop-wrapper,.border-window:has(.shop-wrapper)) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::before,
+html.tg-v2 body :is(.shop-wrapper.shop-wrapper,.border-window:has(.shop-wrapper)) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::after {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body :is(.shop-wrapper.shop-wrapper,.border-window:has(.shop-wrapper)) :is(.bottom-bar-wrapper,.bottom-bar,.shop-footer,.shop-bottom-panel,.bottom-row-panel) {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important; overflow:visible!important; z-index:5!important;
+}

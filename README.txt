@@ -102,3 +102,5 @@ Test skladni, bez testu w grze.
 1.2.52: Galaxy chat channel palette, no message content changes.
 
 1.2.53: Global chat white, advertisements native red; synchronize channel selector and composer text colours.
+
+1.2.54: Shop footer — transparent overlapping shop content surfaces, clean footer outline.
