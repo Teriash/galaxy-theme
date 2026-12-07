@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.20
+// @version      1.2.21
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -91,36 +91,18 @@ function fixClanHeaders(){
 
 // Local visual detection, restricted to the settings navigation. No input values read.
 function fixSettingsMenu(){
- const categories=/^(Akcje|Wygląd|Dźwięki|Sterowanie|Inne)(?:\s*\d+)?$/i;
- const options=/^(Interakcje z Graczami|Walka|Leczenie|Poruszanie się|Przedmioty|Filtr łupów|Minutnik|Interfejs|Łupy|Powiadomienia|Obszar rozgrywki|Ekwipunek|Podręczna mapa i widoczność|Czat)$/i;
- for(const win of document.querySelectorAll('.settings-window,.border-window')){
-  const wr=win.getBoundingClientRect(); if(wr.width<250||wr.height<120)continue;
-  if(!win.matches('.settings-window')&&!/Konfiguracja|Ustawienia Gry/.test(win.querySelector('.header-label-positioner')?.textContent||'')&&!win.textContent.includes('Interakcje z Graczami'))continue;
-  for(const leaf of win.querySelectorAll('div,span,label,a,li')){
-   if(leaf.childElementCount)continue;
-   const t=leaf.textContent.trim(), cat=categories.test(t); if(!cat&&!options.test(t))continue;
-   const r=leaf.getBoundingClientRect(); if(!r.width||!r.height||r.left>wr.left+wr.width*.55)continue;
-   let row=leaf;
-   for(let a=leaf.parentElement;a&&a!==win;a=a.parentElement){const b=a.getBoundingClientRect();if(b.height>40||b.width>wr.width*.6)break;if(b.height>=12&&b.width>=r.width)row=a;}
-   if(cat){
-    const native=leaf.closest('.type-header');
-    if(native && win.contains(native))row=native;
-    row.classList.remove('tg-settings-option');
-    row.classList.add('tg-settings-category');
-    leaf.classList.add('tg-category-paint');
-    const rr=row.getBoundingClientRect();
-    for(const node of row.querySelectorAll('div,span,label')){
-     const b=node.getBoundingClientRect();
-     if(node.contains(leaf)||b.width>=rr.width*.55||node===leaf)node.classList.add('tg-category-paint');
-    }
-   }else{
-    if(row.closest('.type-header,.tg-settings-category'))continue;
-    row.classList.add('tg-settings-option');
-    for(const node of row.querySelectorAll('div,span,label')){
-     const b=node.getBoundingClientRect(), rr=row.getBoundingClientRect();
-     if(b.width>=rr.width*.65&&b.height>=rr.height*.55)node.classList.add('tg-settings-layer');
-    }
-   }
+ for(const win of document.querySelectorAll('.settings-window')){
+  // Use native header and item nodes, never their shared category wrapper.
+  for(const el of win.querySelectorAll('.tg-settings-category,.tg-category-paint,.tg-settings-option,.tg-settings-layer')){
+   if(el.classList.contains('tg-settings-category')&&!el.matches('.type-header'))el.classList.remove('tg-settings-category');
+   if(el.classList.contains('tg-category-paint')&&!el.closest('.type-header'))el.classList.remove('tg-category-paint');
+   if(el.classList.contains('tg-settings-option')&&!el.matches('.drop-down-menu-item'))el.classList.remove('tg-settings-option');
+   if(el.classList.contains('tg-settings-layer')&&!el.closest('.drop-down-menu-item'))el.classList.remove('tg-settings-layer');
+  }
+  for(const el of win.querySelectorAll('.drop-down-menu-section .type-header'))el.classList.add('tg-settings-category');
+  for(const el of win.querySelectorAll('.drop-down-menu-section .drop-down-menu-item'))el.classList.add('tg-settings-option');
+  for(const el of win.querySelectorAll('.card-button-test,.card-button-container-test > *')){
+   if(/^(Ustawienia Gry|Sterowanie)$/i.test(el.textContent.trim()))el.classList.add('tg-settings-tab');
   }
  }
 }

@@ -1568,3 +1568,19 @@ html.tg-v2 body :is(.tg-clean-footer-window.tg-clean-footer-window,.settings-win
 html.tg-v2 body .tg-clean-footer-window.tg-clean-footer-window :is(.bottom-bar,.bottom-bar-wrapper,.bottom-part,.premium-bottom-panel,.premium-footer) {
  border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
 }
+
+/* 1.2.21: native settings rows; independent category and option surfaces. */
+html.tg-v2 body .settings-window .drop-down-menu-section .type-header.type-header.type-header.tg-settings-category {
+ background:var(--tg-header) center/100% 100% no-repeat!important;
+ border-image:none!important;border-color:#536991!important;
+ box-shadow:inset 0 0 0 1px #536991!important;color:#e2eaff!important;
+}
+html.tg-v2 body .settings-window .drop-down-menu-section .type-header.type-header :is(.interface-element-header-3,.interface-element-header-1-background,.interface-element-header-2-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background-stretch,.background,.header-background,.tg-category-paint) {
+ background:transparent!important;box-shadow:none!important;border-color:transparent!important;border-image:none!important;
+}
+html.tg-v2 body .settings-window .drop-down-menu-section .item-category-wrapper.item-category-wrapper {background:#0d1424!important;box-shadow:none!important;border-image:none!important;}
+html.tg-v2 body .settings-window .drop-down-menu-section .drop-down-menu-item.drop-down-menu-item.tg-settings-option {background:#0d1424!important;color:#c5d1e6!important;border-color:#263249!important;box-shadow:inset 0 -1px #263249!important;}
+html.tg-v2 body .settings-window .drop-down-menu-section .drop-down-menu-item.drop-down-menu-item.tg-settings-option:is(.selected,.active,.current,:hover) {background:#18243b!important;color:#eef4ff!important;}
+html.tg-v2 body .settings-window .card-button-test.card-button-test,
+html.tg-v2 body .settings-window .tg-settings-tab.tg-settings-tab {background:var(--tg-button) center/100% 100% no-repeat!important;border-image:none!important;border-color:#536991!important;box-shadow:inset 0 0 0 1px #536991!important;color:#e2eaff!important;}
+html.tg-v2 body .settings-window :is(.card-button-test,.tg-settings-tab):is(.active,.selected,.current) {box-shadow:inset 0 0 0 2px #9ab6ff!important;}
