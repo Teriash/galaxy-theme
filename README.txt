@@ -47,4 +47,6 @@ Test skladni, bez testu w grze.
 
 1.2.17: Otchlan — removed the last redundant inner outline from the footer bar.
 
-1.2.18: Remove footer outline while preserving the gradient and warning badge.
+1.2.19: Remove footer outline while preserving the gradient and warning badge.
+
+1.2.19: Otchlan ranking — removed the same redundant inner rectangle from the bottom bar.

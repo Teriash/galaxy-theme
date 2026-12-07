@@ -238,3 +238,16 @@ html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmak
   box-shadow:none!important;
   outline:none!important;
 }
+
+
+/* 1.2.19: Abyss ranking — remove the same redundant inner rectangle from the bottom bar. */
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-ranking .ranking-bottom-panel,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-ranking .ranking-bottom-panel > :not(button):not(.button):not(.default):not(input):not(.page-info),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-ranking .ranking-bottom-panel > :not(button):not(.button):not(.default):not(input):not(.page-info)::before,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-ranking .ranking-bottom-panel > :not(button):not(.button):not(.default):not(input):not(.page-info)::after,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-ranking .ranking-bottom-panel :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background-wrapper,.background,.left-cap,.right-cap,.panel-bg,.panel-background,.bottom-bar,.bottom-bar-wrapper) {
+  border-color:transparent!important;
+  border-image:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
