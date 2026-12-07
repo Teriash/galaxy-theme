@@ -50,3 +50,5 @@ Test skladni, bez testu w grze.
 1.2.19: Remove footer outline while preserving the gradient and warning badge.
 
 1.2.19: Otchlan ranking — removed the same redundant inner rectangle from the bottom bar.
+
+1.2.20: Removed inner footer outlines in seven requested windows; preserved controls and backgrounds.

@@ -1560,3 +1560,11 @@ html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-ranking .ranki
   box-shadow:none!important;
   outline:none!important;
 }
+
+/* 1.2.20: remove only the inner outline on the seven requested window footers. */
+html.tg-v2 body :is(.tg-clean-footer-window.tg-clean-footer-window,.settings-window.settings-window,.skills-window.skills-window,.world-window.world-window,.premium-panel.premium-panel) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch),
+html.tg-v2 body :is(.tg-clean-footer-window.tg-clean-footer-window,.settings-window.settings-window,.skills-window.skills-window,.world-window.world-window,.premium-panel.premium-panel) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::before,
+html.tg-v2 body :is(.tg-clean-footer-window.tg-clean-footer-window,.settings-window.settings-window,.skills-window.skills-window,.world-window.world-window,.premium-panel.premium-panel) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::after,
+html.tg-v2 body .tg-clean-footer-window.tg-clean-footer-window :is(.bottom-bar,.bottom-bar-wrapper,.bottom-part,.premium-bottom-panel,.premium-footer) {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
