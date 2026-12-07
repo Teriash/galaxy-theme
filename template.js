@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.46
+// @version      1.2.47
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -159,7 +159,7 @@ function fixWidgetWindows(){
 
 
 function fixSpecialWidgets(){
- const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze)(?:\s|$)/i;
+ const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze|Zagadka)(?:\s|$)/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   if(!names.test(text))continue;
@@ -167,7 +167,8 @@ function fixSpecialWidgets(){
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
   if(!win)continue;
   win.classList.add('tg-special-window');
-  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
+  if(/^Zagadka$/i.test(text))win.classList.add('tg-riddle-window');
+  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze|Zagadka)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
   if(/^Podręczna mapa(?:\s|$)/i.test(text))win.classList.add('tg-map-window');
   if(/^Minutnik(?:\s|$)/i.test(text))win.classList.add('tg-minutnik-window');
   const wr=win.getBoundingClientRect();

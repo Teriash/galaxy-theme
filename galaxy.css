@@ -1733,27 +1733,39 @@ html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-
 
 
 /* 1.2.46: Galaxy tooltips; native layout and semantic rarity colours retained. */
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) .content {
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) .content {
  background:linear-gradient(145deg,#17223b 0%,#10182b 42%,#0d1426 100%)!important;
  color:#d5e0f7!important;
  box-shadow:inset 0 0 0 1px var(--tg-rarity,#53688e), inset 0 0 12px #080c1a55!important;
 }
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) .item-head {
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) .item-head {
  background:linear-gradient(90deg,#0c142b30,#11182d88),var(--tg-nebula) center 42% / cover no-repeat!important;
  border-color:transparent!important;
  border-radius:4px 4px 0 0;
  box-shadow:inset 0 0 9px #88a6fa33!important;
  text-shadow:0 1px 2px #050817;
 }
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) .item-tip-section,
-html.tg-v2.tg-tips :is(.tip-wrapper[data-type=t_item],.t_item) hr {
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) .item-tip-section,
+html.tg-v2.tg-tips :is(.tip-wrapper[data-type=t_item],.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) hr {
  border-color:transparent!important;
  border-image:none!important;
  box-shadow:none!important;
 }
-html.tg-v2.tg-tips :is(.tip-wrapper[data-type=t_item],.t_item) hr {background:none!important;}
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) .item-tip-section {padding-block:3px;}
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) :is(.item-tip-section,.item-head) :is([style*="color: white"],[style*="color: rgb(255, 255, 255)"],[style*="color: #fff"],[color="white"],[color="#ffffff" i],[color="#fff" i]) {color:#d5e0f7!important;}
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) :is(.item-tip-section,.item-head) :is([style*="color: gray"],[style*="color: grey"],[style*="color: rgb(128, 128, 128)"],[color="gray"],[color="grey"]) {color:#a7b6d4!important;}
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) :is(.item-description,.item-lore,.flavor-text,.flavour-text) {color:#c3b9df!important;}
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) :is(.item-tip-section) :is(.stat-value,.bonus-value,.attribute-value):not([style*="color"]) {color:#a8c9ff;}
+html.tg-v2.tg-tips :is(.tip-wrapper[data-type=t_item],.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) hr {background:none!important;}
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) .item-tip-section {/* native section spacing */}
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-tip-section,.item-head) :is([style*="color: white"],[style*="color: rgb(255, 255, 255)"],[style*="color: #fff"],[color="white"],[color="#ffffff" i],[color="#fff" i]) {color:#d5e0f7!important;}
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-tip-section,.item-head) :is([style*="color: gray"],[style*="color: grey"],[style*="color: rgb(128, 128, 128)"],[color="gray"],[color="grey"]) {color:#a7b6d4!important;}
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-description,.item-lore,.flavor-text,.flavour-text) {color:#c3b9df!important;}
+html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-tip-section) :is(.stat-value,.bonus-value,.attribute-value):not([style*="color"]) {color:#a8c9ff;}
+
+/* 1.2.47: riddle widget appearance only; native answer state and validation untouched. */
+html.tg-v2 body .tg-riddle-window.tg-riddle-window.tg-riddle-window {
+ background:linear-gradient(155deg,#18233cf5,#0b1223f0)!important;
+ border-color:transparent!important; border-image:none!important; border-radius:6px!important;
+ box-shadow:inset 0 0 0 1px #526b9a99,0 5px 16px #0006!important;
+}
+html.tg-v2 body .tg-riddle-window.tg-riddle-window :is(button,.button,.widget-button,[role="button"]):is(.active,.selected,.checked,.pressed,.chosen,.is-selected,.is-active,[aria-pressed="true"],[aria-checked="true"],[data-selected="true"],:has(input:checked)):not(.disabled):not(.disable) {
+ background:linear-gradient(180deg,#39558b,#203656)!important;
+ color:#eff6ff!important; box-shadow:inset 0 0 0 2px #a5cbff,0 0 8px #78a8ff88!important;
+ outline:1px solid #a5cbff!important; outline-offset:-2px;
+}

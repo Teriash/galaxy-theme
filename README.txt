@@ -90,3 +90,5 @@ Test skladni, bez testu w grze.
 1.2.45: Top HUD currency values centered in artwork; legacy currency backgrounds and outlines removed.
 
 1.2.46: Galaxy tooltips - native layout, cosmic header, cool text palette, hidden section separators.
+
+1.2.47: Zagadka — styl widgetu i natywnych stanów zaznaczenia. Legendy — wyłączenie nowych reguł tooltipów, przywrócenie natywnych odstępów.
