@@ -106,3 +106,5 @@ Test skladni, bez testu w grze.
 1.2.54: Shop footer — transparent overlapping shop content surfaces, clean footer outline.
 
 1.2.55: Local chat uses rose pink (#f1a9c5) in messages and composer.
+
+1.2.56: NPC shop footer stacking branches raised without moving controls.

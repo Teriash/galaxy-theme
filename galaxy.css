@@ -1836,3 +1836,9 @@ html.tg-v2 body :is(.shop-wrapper.shop-wrapper,.border-window:has(.shop-wrapper)
 html.tg-v2 body :is(.shop-wrapper.shop-wrapper,.border-window:has(.shop-wrapper)) :is(.bottom-bar-wrapper,.bottom-bar,.shop-footer,.shop-bottom-panel,.bottom-row-panel) {
  background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important; overflow:visible!important; z-index:5!important;
 }
+
+/* 1.2.56: NPC shop footer stacking only; no geometry changes. */
+html.tg-v2 body .tg-shop56.tg-shop56 .tg-shop56-path.tg-shop56-path {z-index:40!important;}
+html.tg-v2 body .tg-shop56.tg-shop56 .tg-shop56-static {position:relative!important;z-index:41!important;}
+html.tg-v2 body .tg-shop56.tg-shop56 .tg-shop56-behind:not(.tg-shop56-path) {z-index:0!important;}
+html.tg-v2 body .tg-shop56.tg-shop56 :is(.bottom-wrapper,.bottom-bar-wrapper,.bottom-bar,.shop-footer,.shop-bottom-panel,.bottom-row-panel).tg-shop56-path {z-index:42!important;overflow:visible!important;}

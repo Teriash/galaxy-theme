@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.55
+// @version      1.2.56
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -448,7 +448,48 @@ let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
 const tg41TextObserver=new MutationObserver(records=>{if(records.some(r=>r.target.parentElement?.closest('.hud-container')))queueGalaxyTopHud();});
 tg41TextObserver.observe(root,{subtree:true,characterData:true});
+
+// Shop footer: raise the native stacking branches, never move or reparent controls.
+function fixShopFooter(){
+ for(const pane of document.querySelectorAll('.shop-wrapper')){
+  const win=pane.closest('.border-window')||pane;
+  const title=(win.querySelector('.header-label-positioner')?.textContent||'').trim();
+  if(title && title!=='Sklep')continue;
+  const wr=win.getBoundingClientRect(); if(wr.width<200||wr.height<200)continue;
+  const leaves=[...win.querySelectorAll('*')].filter(e=>e instanceof HTMLElement&&e.childElementCount===0&&/^(Dokup złoto|Odzyskaj przedmioty|Brakuje Ci złota\?)$/i.test(e.textContent.trim())&&e.getClientRects().length);
+  const controls=leaves.filter(e=>/^(Dokup złoto|Odzyskaj przedmioty)$/i.test(e.textContent.trim()));
+  if(!controls.length)continue;
+  win.classList.add('tg-shop56');
+  const targets=new Set();
+  for(const leaf of leaves){
+   let node=leaf.closest('.button,.widget-button,button,[role="button"]')||leaf;
+   if(!win.contains(node))node=leaf;
+   const r=node.getBoundingClientRect();if(r.top<wr.top+wr.height*.72)continue;
+   targets.add(node);
+  }
+  for(const e of win.querySelectorAll('.bottom-wrapper,.bottom-bar-wrapper,.bottom-bar,.shop-footer,.shop-bottom-panel,.bottom-row-panel,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch')){
+   const r=e.getBoundingClientRect();if(r.width>wr.width*.5&&r.height>0&&r.height<wr.height*.23&&r.top>wr.top+wr.height*.72)targets.add(e);
+  }
+  const path=new Set();
+  for(const e of targets){for(let a=e;a&&a!==win;a=a.parentElement){path.add(a);}}
+  for(const e of win.querySelectorAll('.tg-shop56-path,.tg-shop56-static'))if(!path.has(e))e.classList.remove('tg-shop56-path','tg-shop56-static');
+  for(const e of path){
+   const st=getComputedStyle(e);
+   // z-index on a positioned node/flex item is sufficient; avoid changing containing blocks.
+   const parentDisplay=getComputedStyle(e.parentElement).display;
+   if(st.position!=='static'||/flex|grid/.test(parentDisplay))e.classList.add('tg-shop56-path');
+   else if(targets.has(e)&&!e.querySelector('*'))e.classList.add('tg-shop56-static');
+  }
+  // Lower only competing decorative/content branches, not the actual controls.
+  for(const e of win.querySelectorAll('.shop-content,.shop-background,.paper-1,.paper-2,.content')){
+   if(path.has(e)||[...targets].some(t=>t.contains(e)))continue;
+   if([...targets].some(t=>{const a=e.getBoundingClientRect(),b=t.getBoundingClientRect();return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}))e.classList.add('tg-shop56-behind');
+  }
+ }
+}
+
 function fixHudBackdrop(){
+ fixShopFooter();
  queueGalaxyTopHud();
  for(const el of document.querySelectorAll('.bottom-panel-of-bottom-positioner .bottom-panel-graphic')){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
