@@ -1212,7 +1212,7 @@ html.tg-v2 body .tg-search-field.tg-search-field {
  border-radius:4px!important; color:#dce7fc!important;
 }
 html.tg-v2 body .search-component.search-component {
- background:var(--tg-search-icon) 9px center / 15px 15px no-repeat,linear-gradient(180deg,#121d33,#0a1121) border-box!important;
+ background:var(--tg-search-icon) var(--tg-search-x, 9px) var(--tg-search-y, 50%) / var(--tg-search-size, 15px) var(--tg-search-size, 15px) no-repeat,linear-gradient(180deg,#121d33,#0a1121) border-box!important;
 }
 html.tg-v2 body .search-component.search-component :is(input,.search,.ni-input,.magic-input-wrapper,.default),
 html.tg-v2 body .search-component.search-component .ni-input input.default {
@@ -1230,3 +1230,19 @@ html.tg-v2 body .search-component.search-component :is(input,.search):disabled,
 html.tg-v2 body input.tg-search-field:disabled {color:#77839a!important;}
 
 html.tg-v2{--tg-search-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%239db5e6' stroke-width='2'/%3E%3Cpath d='M12 12l5 5' stroke='%239db5e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");}
+
+/* 1.1.1: icon centered in the native left gutter, not in the entire wrapper. */
+html.tg-v2 body .search-component.search-component.tg-search-native-icon {
+ background:linear-gradient(180deg,#121d33,#0a1121) border-box!important;
+}
+html.tg-v2 body .search-component.search-component .tg-search-loupe.tg-search-loupe {
+ background:var(--tg-search-icon) center center / var(--tg-search-size, 15px) var(--tg-search-size, 15px) no-repeat!important;
+ border-image:none!important;box-shadow:none!important;
+}
+html.tg-v2 body .search-component.search-component .tg-search-loupe.tg-search-loupe::before,
+html.tg-v2 body .search-component.search-component .tg-search-loupe.tg-search-loupe::after {
+ background-image:none!important;box-shadow:none!important;
+}
+html.tg-v2 body .search-component.search-component.tg-search-no-gutter {
+ background:linear-gradient(180deg,#121d33,#0a1121) border-box!important;
+}

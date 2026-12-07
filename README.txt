@@ -9,4 +9,6 @@ Test skladni, bez testu w grze.
 
 1.0.8: rozpoznawanie wierszy ustawien; skarbiec bez zmian.
 
-1.1.0: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
+1.1.1: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
+
+1.1.1: Dopasowanie lupy do rzeczywistego polozenia pola wyszukiwania.
