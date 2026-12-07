@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.44
+// @version      1.2.45
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -321,11 +321,11 @@ function alignGalaxyTopHud(){
   const dot=choose(dots,.10,.53);
   // Do not display baked icons or move controls unless every live field was identified.
   if(!plus1||!plus2||!dot)continue;
-  hud.style.setProperty('--tg41-width',W+'px');hud.style.setProperty('--tg41-height',H+'px');hud.style.setProperty('--tg41-left',L+'px');hud.style.setProperty('--tg41-top',T+'px');hud.style.setProperty('--tg41-map-width',Math.round(W*.245)+'px');
+  hud.style.setProperty('--tg41-currency-width',Math.round(W*.215)+'px');hud.style.setProperty('--tg41-width',W+'px');hud.style.setProperty('--tg41-height',H+'px');hud.style.setProperty('--tg41-left',L+'px');hud.style.setProperty('--tg41-top',T+'px');hud.style.setProperty('--tg41-map-width',Math.round(W*.245)+'px');
   const isStatic=getComputedStyle(hud).position==='static';
   hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
   put(nick,'nick',.50,.175);put(map,'map',.278,.435);put(coords,'coords',.505,.44);put(world,'world',.75,.435);
-  put(gold,'gold',.328,.67);put(credits,'credits',.754,.67);put(plus1,'plus1',.169,.665);put(plus2,'plus2',.598,.665);put(dot,'dot',.123,.435);
+  put(gold,'gold',.329,.672);put(credits,'credits',.754,.672);put(plus1,'plus1',.169,.665);put(plus2,'plus2',.598,.665);put(dot,'dot',.123,.435);
   hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
  }
 }

@@ -1718,3 +1718,15 @@ html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="coords"] {font-size:11px!important;
 /* 1.2.44: compact top HUD; preserve native controls and proportional field anchors. */
 html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="coords"] {font-size:10px!important;line-height:12px!important;}
 html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {font-size:11px!important;line-height:12px!important;}
+
+/* 1.2.45: use the baked currency frames only; preserve live values and plus buttons. */
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41 :is(.herogold,.herocredits,[data-tg41-role="gold"],[data-tg41-role="credits"]) {
+ background:transparent!important; background-image:none!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41 :is(.herogold,.herocredits,[data-tg41-role="gold"],[data-tg41-role="credits"])::before,
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41 :is(.herogold,.herocredits,[data-tg41-role="gold"],[data-tg41-role="credits"])::after {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41 :is([data-tg41-role="gold"],[data-tg41-role="credits"]) {
+ box-sizing:border-box!important; width:var(--tg41-currency-width,85px)!important; min-width:0!important; max-width:var(--tg41-currency-width,85px)!important; padding-inline:0!important; text-align:center!important; white-space:nowrap!important; line-height:14px!important; font-size:12px!important;
+}
