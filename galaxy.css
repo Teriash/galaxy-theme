@@ -1714,3 +1714,7 @@ html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {max-width:var(--tg41-map-wid
 /* 1.2.43: fit live location and coordinates inside the artwork. */
 html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {width:var(--tg41-map-width,100px)!important;box-sizing:border-box!important;text-align:center!important;min-width:0!important;}
 html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="coords"] {font-size:11px!important;line-height:14px!important;white-space:nowrap!important;}
+
+/* 1.2.44: compact top HUD; preserve native controls and proportional field anchors. */
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="coords"] {font-size:10px!important;line-height:12px!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {font-size:11px!important;line-height:12px!important;}

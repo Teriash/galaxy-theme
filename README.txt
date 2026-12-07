@@ -84,3 +84,5 @@ Test skladni, bez testu w grze.
 1.2.40: Revised top HUD artwork, retained side crystals and existing sizing.
 
 1.2.42: Compact top HUD; removed side brackets around nickname.
+
+1.2.44: Smaller top HUD; live information aligned proportionally to the same artwork.
