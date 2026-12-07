@@ -12,3 +12,5 @@ Test skladni, bez testu w grze.
 1.1.1: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
 
 1.1.1: Dopasowanie lupy do rzeczywistego polozenia pola wyszukiwania.
+
+1.1.2: Lupa wewnatrz pola wyszukiwania; zachowane wymiary kontenerow i natywna obsluga wyszukiwania.

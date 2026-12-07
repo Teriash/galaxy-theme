@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.1.1
+// @version      1.1.2
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -123,38 +123,29 @@ function fixSettingsMenu(){
  }
 }
 
-function alignSearchIcons(){
- for(const box of document.querySelectorAll('.search-component')){
-  const field=box.querySelector('input:not([type=hidden]),textarea,[contenteditable=true]');
-  if(!field)continue;
-  const b=box.getBoundingClientRect(), f=field.getBoundingClientRect();
-  if(b.width<10||b.height<10||f.width<10||f.height<8)continue;
-  const scale=box.offsetWidth?b.width/box.offsetWidth:1;
-  const sy=box.offsetHeight?b.height/box.offsetHeight:scale;
-  const gap=(f.left-b.left)/scale;
-  const size=Math.max(9,Math.min(16,(f.height/sy)-6,gap-4));
-  const native=[...box.querySelectorAll('.search-icon,.loupe,.magnifier,.search-button,.icon,[class*="search-loupe"],[class*="search-glass"]')].find(el=>{
-   const r=el.getBoundingClientRect();return !el.contains(field)&&!el.closest('.search-x,.clear-cross')&&r.width>=8&&r.height>=8&&r.right<=f.left+3&&r.left>=b.left-2&&Math.abs((r.top+r.bottom-f.top-f.bottom)/2)<12;
-  });
-  for(const old of box.querySelectorAll('.tg-search-loupe'))if(old!==native)old.classList.remove('tg-search-loupe');
-  box.classList.toggle('tg-search-native-icon',!!native);
-  box.classList.toggle('tg-search-no-gutter',!native&&gap<13);
-  if(native)native.classList.add('tg-search-loupe');
-  box.style.setProperty('--tg-search-size',Math.round(size)+'px');
-  box.style.setProperty('--tg-search-x',Math.round((gap-size)/2)+'px');
-  box.style.setProperty('--tg-search-y',Math.round((f.top+f.height/2-b.top)/sy-size/2)+'px');
- }
-}
+// Paint the actual editable field, not a parent whose dimensions vary between windows.
 function fixSearchFields(){
- for(const el of document.querySelectorAll('input:not([type]),input[type="text"],input[type="search"]')){
-  if(el.closest('.search-component,#tg-v104-panel'))continue;
-  const hint=[el.getAttribute('placeholder'),el.getAttribute('aria-label'),el.getAttribute('name'),el.className].filter(x=>typeof x==='string').join(' ');
-  const isSearch=el.type==='search'||/szukaj|wyszuk|search|filtruj|filter-input/i.test(hint)||!!el.closest('.search-wrapper,.search-input-wrapper,.search-panel,.find-input');
-  el.classList.toggle('tg-search-field',isSearch);
+ const wrappers='.search-component,.search-wrapper,.search-input-wrapper,.search-panel,.find-input';
+ const fields='input:not([type]),input[type="text"],input[type="search"],textarea,[contenteditable="true"]';
+ for(const el of document.querySelectorAll(fields)){
+  if(el.closest('#tg-v104-panel'))continue;
+  const hint=['placeholder','aria-label','name','data-placeholder','title'].map(k=>el.getAttribute(k)||'').join(' ')+' '+(typeof el.className==='string'?el.className:'');
+  const box=el.closest(wrappers);
+  const search=el.matches('input[type="search"]')||/szukaj|wyszuk|search|filtruj|filter-input/i.test(hint)||!!box;
+  el.classList.toggle('tg-search-field',search);
+  if(!search)continue;
+  if(box){
+   box.classList.add('tg-search-host');
+   for(const icon of box.querySelectorAll('.search-icon,.loupe,.magnifier,.search-loupe,.search-glass,.icon')){
+    if(icon===el||icon.contains(el)||el.contains(icon)||icon.closest('.search-x,.clear-cross,.search-clear,button,a,[role="button"]'))continue;
+    if(icon.querySelector('input,textarea,button,a,[contenteditable]'))continue;
+    icon.classList.add('tg-search-old-icon');
+   }
+  }
  }
 }
 
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v104-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();alignSearchIcons();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();alignSearchIcons();}});}});observer.observe(root,{childList:true,subtree:true});
-window.addEventListener("resize",()=>{if(active&&cfg.enabled)alignSearchIcons();});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();}});}});observer.observe(root,{childList:true,subtree:true});
+window.addEventListener("resize",()=>{if(active&&cfg.enabled)fixSearchFields();});
 })();
