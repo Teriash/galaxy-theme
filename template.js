@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.0.6
+// @version      1.0.7
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -86,6 +86,29 @@ function fixClanHeaders(){
   }
  }
 }
+
+// Local visual detection, restricted to the settings navigation. No input values read.
+function fixSettingsMenu(){
+ const categories=/^(Akcje|Wygląd|Dźwięki|Sterowanie|Inne)(?:\s*\d+)?$/i;
+ const options=/^(Interakcje z Graczami|Walka|Leczenie|Poruszanie się|Przedmioty|Filtr łupów|Minutnik|Interfejs|Łupy|Powiadomienia|Obszar rozgrywki|Ekwipunek|Podręczna mapa i widoczność|Czat)$/i;
+ for(const win of document.querySelectorAll('.settings-window,.border-window')){
+  const wr=win.getBoundingClientRect(); if(wr.width<250||wr.height<120)continue;
+  if(!win.matches('.settings-window')&&!/Konfiguracja|Ustawienia Gry/.test(win.querySelector('.header-label-positioner')?.textContent||'')&&!win.textContent.includes('Interakcje z Graczami'))continue;
+  for(const leaf of win.querySelectorAll('div,span,label,a,li')){
+   if(leaf.childElementCount)continue;
+   const t=leaf.textContent.trim(), cat=categories.test(t); if(!cat&&!options.test(t))continue;
+   const r=leaf.getBoundingClientRect(); if(!r.width||!r.height||r.left>wr.left+wr.width*.55)continue;
+   let row=leaf;
+   for(let a=leaf.parentElement;a&&a!==win;a=a.parentElement){const b=a.getBoundingClientRect();if(b.height>40||b.width>wr.width*.6)break;if(b.height>=12&&b.width>=r.width)row=a;}
+   row.classList.add(cat?'tg-settings-category':'tg-settings-option');
+   for(const node of row.querySelectorAll('div,span,label')){
+    const b=node.getBoundingClientRect(), rr=row.getBoundingClientRect();
+    if(b.width>=rr.width*.65&&b.height>=rr.height*.55)node.classList.add('tg-settings-layer');
+   }
+  }
+ }
+}
+
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v104-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();}});}});observer.observe(root,{childList:true,subtree:true});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();}});}});observer.observe(root,{childList:true,subtree:true});
 })();

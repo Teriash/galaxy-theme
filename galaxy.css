@@ -1209,3 +1209,14 @@ html.tg-v2 body .clan-treasury-content .tg-treasury-value {text-align:right!impo
 html.tg-v2 body .clan-treasury-content .tg-outfit-title {text-align:center!important;box-sizing:border-box!important;}
 html.tg-v2 body .clan-treasury-content .tg-treasury-bar {background:linear-gradient(180deg,#23334f,#131d31) border-box!important;box-shadow:inset 0 0 0 1px #405578!important; border-image:none!important;border-color:transparent!important;}
 html.tg-v2 body .clan-treasury-content .tg-treasury-bar :is(.tg-header-surface,.tg-header-piece,.interface-element-header-1-background,.interface-element-header-2-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background-stretch,.interface-element-table-header-1-background,.interface-element-table-header-3-background) {background:transparent!important;box-shadow:none!important;border-color:transparent!important;border-image:none!important;}
+
+/* 1.0.7 – settings only: paint actual row and its graphical layers. */
+html.tg-v2 body .tg-settings-option.tg-settings-option,
+html.tg-v2 body .tg-settings-option.tg-settings-option .tg-settings-layer {background:#0d1424!important;border-image:none!important;border-color:#263249!important;box-shadow:none!important;color:#c5d1e6!important;}
+html.tg-v2 body .tg-settings-option.tg-settings-option:is(.selected,.active,.current,:hover),
+html.tg-v2 body .tg-settings-option.tg-settings-option:is(.selected,.active,.current,:hover) .tg-settings-layer {background:#18243b!important;color:#eef4ff!important;}
+html.tg-v2 body .tg-settings-category.tg-settings-category,
+html.tg-v2 body .tg-settings-category.tg-settings-category .tg-settings-layer {background:transparent!important;border-image:none!important;border-color:transparent!important;box-shadow:none!important;color:#dce7ff!important;}
+html.tg-v2 body :is(.tg-settings-category,.tg-settings-option).tg-settings-category::before,
+html.tg-v2 body :is(.tg-settings-category,.tg-settings-option).tg-settings-category::after {background:none!important;border-image:none!important;box-shadow:none!important;}
+html.tg-v2 body .tg-settings-option.tg-settings-option :is(.text,.label,.name){color:#c5d1e6!important;}
