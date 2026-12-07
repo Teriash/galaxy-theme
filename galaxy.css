@@ -885,3 +885,135 @@ html.tg-v2 body .skills-window :is(.left-column,.right-column,.description-wrapp
 html.tg-v2 body .border-window :is(.interface-element-vertical-wood){background:linear-gradient(90deg,#101728,#344665,#101728) center/3px 100% no-repeat border-box!important;border-color:transparent!important;}
 html.tg-v2 body .border-window :is(.interface-element-line-1-background){background:linear-gradient(90deg,transparent,#526b9a,transparent) center/100% 1px no-repeat border-box!important;border-color:transparent!important;}
 /* Native checkbox glyphs, item images, clan artwork and status colours remain intact. */
+
+
+/* Galaxy 1.0 — header spacing, inner window completion, clan outfit stage */
+/* more breathing room for top titles */
+html.tg-v2 body :is(.header-label-positioner .header-label,.trade-window header .h_background .middle){
+  box-sizing:border-box!important;
+  padding-left:14px!important;
+  padding-right:14px!important;
+  min-width:92px!important;
+}
+html.tg-v2 body :is(.header-label-positioner .header-label .text,.trade-window header .h_content){
+  display:inline-block!important;
+  box-sizing:border-box!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+  max-width:calc(100% - 10px)!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+html.tg-v2 body :is(.header-label .left-decor,.header-label .right-decor,.trade-window header .h_background .left,.trade-window header .h_background .right){
+  opacity:.92!important;
+}
+
+/* make window internals consistently darker */
+html.tg-v2 body :is(
+  .settings-window .content,
+  .settings-window .left-column,
+  .settings-window .right-column,
+  .settings-window .scroll-pane,
+  .skills-window .left-column,
+  .skills-window .right-column,
+  .skills-window .scroll-pane,
+  .clan .left-column,
+  .clan .right-column,
+  .clan .clan-info,
+  .clan .card-content,
+  .clan-treasury-content,
+  .clan-members-content,
+  .clan-list-content,
+  .clan-manage-content,
+  .clan-info-content,
+  .clan-official-page-content,
+  .clan-priv-page-content,
+  .clan :is(.paper-background,.background-wrapper,.content-background,.header-background,.scroll-pane),
+  .divide-panel .left-column,
+  .divide-panel .right-column,
+  .divide-panel .content,
+  .one-clan-quest,
+  .list-label,
+  .bottom-part
+){
+  background-color:#0f1930!important;
+  color:#e4ebff!important;
+}
+
+/* fill old bright header caps / ends / strips across inner sections */
+html.tg-v2 body :is(
+  .clan,
+  .skills-window,
+  .settings-window,
+  .divide-panel,
+  .cards-header-wrapper,
+  .list-label-wrapper,
+  .points-header-wrapper,
+  .skills-points-wrapper
+) :is(
+  [class*="header-left"], [class*="header-right"], [class*="header-middle"],
+  [class*="header_left"], [class*="header_right"], [class*="header_middle"],
+  [class*="table-header-left"], [class*="table-header-right"], [class*="table-header-middle"],
+  [class*="top-left"], [class*="top-right"], [class*="bottom-left"], [class*="bottom-right"],
+  .header-background, .header-wrapper, .content-header, .table-header, .list-label-wrapper, .points-header-wrapper, .skills-points-wrapper
+){
+  background:linear-gradient(180deg,#24385d,#111a30)!important;
+  background-color:#1d2c48!important;
+  border-image:none!important;
+  color:#edf3ff!important;
+}
+
+/* inner tables / top bars / labels */
+html.tg-v2 body :is(.clan-treasury-content,.clan-manage-content,.clan-members-content,.clan-list-content,.skills-window,.settings-window) :is(th,.content-header,.sub-header,.group-name,.section-name,.list-label,.list-label-wrapper,.points-header-wrapper,.skills-points-wrapper){
+  background:linear-gradient(180deg,#263a60,#141f36)!important;
+  color:#eef4ff!important;
+  border-color:#455d8b!important;
+  box-shadow:inset 0 0 0 1px #2f4467!important;
+}
+html.tg-v2 body :is(.clan-treasury-content,.clan-manage-content,.clan-members-content,.clan-list-content,.skills-window,.settings-window) :is(td,.row,.normal-tr>div,.thin-tr>div,.option,.option-row,.list-row){
+  border-color:#344766!important;
+}
+
+/* treasury section endings / empty areas / wrappers */
+html.tg-v2 body .clan-treasury-content :is(.scroll-wrapper,.scroll-pane,.background-wrapper,.paper-background,.content-background,.left-column,.right-column,.content,.section,.section-content,.table-wrapper){
+  background:#101b33!important;
+  background-image:none!important;
+}
+
+/* clan outfit / costume preview area */
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"],[class*="cloth"],[class*="skin"]){
+  background:var(--tg-clan-stage) center/cover no-repeat!important;
+  border-image:none!important;
+  border:1px solid #536d9f!important;
+  box-shadow:inset 0 0 0 1px #223558, inset 0 0 40px #0008!important;
+}
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"],[class*="cloth"],[class*="skin"]) :is(.background,.background-wrapper,.paper-background,.content-background){
+  background:transparent!important;
+  background-image:none!important;
+}
+/* specific brown lower panel fix */
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) .bottom,
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) .content,
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) .scroll-pane{
+  background:transparent!important;
+}
+
+/* buttons/inputs inside clan treasury and skills */
+html.tg-v2 body :is(.clan-treasury-content,.skills-window,.settings-window) :is(input[type="text"],input[type="number"],textarea,.default,.magic-input-wrapper,select){
+  background:#0c1528!important;
+  color:#eff4ff!important;
+  border-color:#5c76a8!important;
+}
+
+/* soften too-bright outer strips while keeping frame visibility */
+html.tg-v2 body :is(.border-window:not(.transparent),.interface-element-border-window-frame){
+  box-shadow:0 10px 30px #000b,inset 0 0 0 1px #647caf!important;
+}
+
+/* clan and skills bottom bars */
+html.tg-v2 body :is(.skills-window .bottom-part,.clan .bottom-bar,.clan-treasury-content .bottom-bar,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch){
+  background:linear-gradient(180deg,#233455,#10192f)!important;
+  border-image:none!important;
+  color:#edf3ff!important;
+}
