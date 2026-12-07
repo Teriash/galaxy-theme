@@ -1686,3 +1686,10 @@ html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container {
  border-color:transparent!important;
  box-shadow:0 4px 12px #0008,0 0 8px #5477c544!important;
 }
+
+/* 1.2.39: flush top artwork; cropped side ornaments, larger visible nebula. */
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container {
+ background:var(--tg-astral-hud) center top/100% 100% no-repeat!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
