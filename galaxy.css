@@ -822,3 +822,31 @@ html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.cont
 html.tg-v2 body .settings-window :is(.left-column,.right-column,.content,.scroll-pane){background-color:#10192d!important;}
 html.tg-v2 body .settings-window .left-column :is(.option,.row,.label,.category){color:#c4d2ec!important;}
 html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
+
+/* 0.8 — separate cosmic surfaces and crisp perimeter trim. No geometry changes. */
+html.tg-v2 body .layer.interface-layer .positioner.top .bg {
+ background: linear-gradient(0deg,#8299d2 0 1px,#263655 1px 3px,transparent 3px),var(--tg-galaxy-top) center/cover no-repeat!important;
+ box-shadow:inset 0 -4px 6px #050913aa!important;
+}
+html.tg-v2 body .layer.interface-layer .positioner.bottom .bg {
+ background:linear-gradient(180deg,#8299d2 0 1px,#263655 1px 3px,transparent 3px),var(--tg-galaxy-bottom) center/cover no-repeat!important;
+ box-shadow:inset 0 4px 6px #050913aa!important;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container {
+ background:var(--tg-astral-ornament) left 4px center/30px 48px no-repeat,var(--tg-astral-ornament) right 4px center/30px 48px no-repeat,var(--tg-galaxy-info) center/cover no-repeat!important;
+ border-image:none!important;border-color:#26395d!important;
+ box-shadow:inset 0 0 0 1px #809ad0,inset 0 0 0 3px #172440,inset 0 -3px #344c78,0 5px 16px #0009!important;
+}
+html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .bottom-panel-graphic {
+ background:linear-gradient(180deg,#8299d2 0 1px,#263655 1px 3px,transparent 3px),var(--tg-galaxy-bottom) center/cover no-repeat!important;
+ box-shadow:inset 0 0 0 1px #526b9a,inset 0 0 0 3px #18243e!important;
+}
+/* Darken native border strips without resizing sprite geometry. */
+html.tg-v2 body :is(.border-window:not(.transparent),.interface-element-border-window-frame){border-color:#202d48!important;background:#10182b!important;box-shadow:inset 0 0 0 1px #627baa,inset 0 0 0 3px #1a2845,0 8px 24px #0009!important;}
+html.tg-v2 body :is(.interface-element-vertical-wood,.interface-element-line-1-background){background:linear-gradient(90deg,#10192c,#435a85,#10192c)!important;}
+html.tg-v2 body .settings-window :is(.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-background-color-3,.interface-element-background-color-4,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch){background:#15213a!important;border-color:#2d4166!important;}
+html.tg-v2 body .settings-window :is(.left-column,.right-column,.content,.scroll-pane){background:#10182b!important;}
+html.tg-v2 body .settings-window :is(.normal-tr > div,.left-column .option,.left-column .row,.left-column .label,.left-column .category){background-color:#172541!important;border-color:#304568!important;color:#cbd9f4!important;}
+html.tg-v2 body .settings-window :is(.left-column .active,.left-column .selected,.left-column .current){background-color:#263d63!important;color:#eef4ff!important;}
+html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header,.interface-element-table-header-1-background,.interface-element-table-header-3-background,th){background:#243554!important;color:#e3eaff!important;border-color:#3b5077!important;}
+html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}

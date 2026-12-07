@@ -1,4 +1,5 @@
-Teriash Galaxy 0.7.0 — NI
-Wylacz starsze wersje i zainstaluj teriash-galaxy.user.js.
-Tla HUD: osobne gradienty CSS, bez rozciagania PNG. Siatka torby zachowana.
-Test skladni, bez testu w grze.
+Teriash Galaxy 0.8.0
+Wylacz poprzedni motyw, zainstaluj teriash-galaxy.user.js.
+Nowe tekstury PNG: galaxy-top, galaxy-bottom, galaxy-info, astral-ornament.
+Po edycji assets uruchom python build.py.
+Nie wymaga sieci. Test wizualny w grze pozostaje do wykonania.
