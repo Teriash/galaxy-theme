@@ -110,3 +110,5 @@ Test skladni, bez testu w grze.
 1.2.56: NPC shop footer stacking branches raised without moving controls.
 
 1.2.57: Neutral gray location separators in chat.
+
+1.2.58: location separators recognize optional spaces, unicode dashes and nested labels; gray text.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.57
+// @version      1.2.58
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -385,19 +385,38 @@ const tgChatTypes = [
  ['alliance',/\[(?:sojuszniczy|sojusz)\]/i], ['ad',/\[(?:reklama|ogłoszenie)\]/i]
 ];
 const tgChatClass={clan:'clan|guild|klan',private:'private|whisper|priv',group:'party|group|grup',system:'system',trade:'trade|handl',global:'global|world|public',local:'local|lokal',friends:'friend',alliance:'alliance|ally|sojusz',ad:'advert|reklama'};
+function tgIsLocationLabel(el){
+ const text=el.textContent.replace(/[\u200b-\u200f\ufeff]/g,'').replace(/\s+/g,' ').trim();
+ if(!text||text.length>220||/^\s*\[/.test(text)||tgChatTypes.some(([,re])=>re.test(text)))return false;
+ return /^[-–—−]\s*[^-–—−].*?\s*[-–—−]$/u.test(text);
+}
+function tgMarkLocationLabels(){
+ for(const pane of document.querySelectorAll('.new-chat-window')){
+  const found=new Set();
+  for(const el of pane.querySelectorAll('.chat-message-wrapper div,.chat-message-wrapper span,.chat-message-wrapper p,.new-chat-message,.chat-message-wrapper i,.chat-message-wrapper em')){
+   if(el.closest('.chat-input-wrapper, a, button, input')||!tgIsLocationLabel(el))continue;
+   const row=el.closest('.new-chat-message');
+   if(row&&!tgIsLocationLabel(row))continue;
+   if(!row&&!el.closest('.chat-message-wrapper'))continue;
+   found.add(row||el);
+  }
+  for(const el of pane.querySelectorAll('[data-tg-location-label]'))if(!found.has(el))el.removeAttribute('data-tg-location-label');
+  for(const el of found){el.setAttribute('data-tg-location-label','');if(el.matches('.new-chat-message'))el.dataset.tgChatKind='location';}
+ }
+}
 function tgChatPaint(row){
  const text=row.textContent.trim().slice(0,130);
  let type=tgChatTypes.find(([k,re])=>re.test(text))?.[0];
  if(!type){const hint=[row.className,row.getAttribute('data-channel'),row.getAttribute('data-type')].join(' ');type=Object.keys(tgChatClass).find(k=>new RegExp('(?:^|[\\s_-])(?:'+tgChatClass[k]+')(?:$|[\\s_-])','i').test(hint));}
  row.removeAttribute('data-tg-chat-kind');
  const old=row.querySelectorAll('[data-tg-chat-tone]');for(const el of old)el.removeAttribute('data-tg-chat-tone');
- // Location separators are standalone dash-delimited labels, not player messages.
- const locationText=row.textContent.trim().replace(/\s+/g,' ');
- if (/^[-–—]\s+.+?\s+[-–—]$/u.test(locationText) && !/^\s*\[/.test(locationText) && !tgChatTypes.some(([,re])=>re.test(locationText))) {
+ // Location separators can contain nonbreaking spaces or no spaces around dashes.
+ if(tgIsLocationLabel(row)) {
   row.dataset.tgChatKind='location';
-  for(const el of row.querySelectorAll('span,font,b,strong,div,i,em')) if(!el.closest('a,button,input'))el.dataset.tgChatTone='channel';
+  row.setAttribute('data-tg-location-label','');
   return;
  }
+ row.removeAttribute('data-tg-location-label');
  if(!type||type==='ad')return;
  // Read native colours before applying ours. Keep red enemy names, links and special highlights.
  const base=getComputedStyle(row).color;
@@ -414,7 +433,7 @@ function tgChatPaint(row){
 }
 const tgChatRows='.new-chat-window .new-chat-message';
 let tgChatFrame=0;const tgChatPending=new Set();
-function tgChatQueue(node){if(!(node instanceof Element))return;const row=node.closest(tgChatRows);if(row)tgChatPending.add(row);for(const r of node.querySelectorAll(tgChatRows))tgChatPending.add(r);if(!tgChatFrame&&tgChatPending.size)tgChatFrame=requestAnimationFrame(()=>{tgChatFrame=0;for(const r of tgChatPending)if(r.isConnected)tgChatPaint(r);tgChatPending.clear();});}
+function tgChatQueue(node){if(!(node instanceof Element))return;const row=node.closest(tgChatRows);if(row)tgChatPending.add(row);for(const r of node.querySelectorAll(tgChatRows))tgChatPending.add(r);if(!tgChatFrame&&(tgChatPending.size||node.closest('.new-chat-window')||node.querySelector('.new-chat-window')))tgChatFrame=requestAnimationFrame(()=>{tgChatFrame=0;for(const r of tgChatPending)if(r.isConnected)tgChatPaint(r);tgChatPending.clear();tgMarkLocationLabels();});}
 const tgChatObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){tgChatQueue(r.target.parentElement);continue;}for(const n of r.addedNodes)tgChatQueue(n.nodeType===1?n:n.parentElement);if(r.target instanceof Element&&r.target.closest(tgChatRows))tgChatQueue(r.target);}});
 tgChatObserver.observe(root,{subtree:true,childList:true,characterData:true});tgChatQueue(root);
 

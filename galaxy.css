@@ -1845,3 +1845,7 @@ html.tg-v2 body .tg-shop56.tg-shop56 :is(.bottom-wrapper,.bottom-bar-wrapper,.bo
 
 /* 1.2.57: location separators use neutral silver gray, not local pink. */
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="location"] { --tg-chat-tone:#aeb5c0; color:var(--tg-chat-tone)!important; }
+
+/* 1.2.58: standalone location labels, including nested native text. */
+html.tg-v2.tg-chat body .new-chat-window [data-tg-location-label][data-tg-location-label],
+html.tg-v2.tg-chat body .new-chat-window [data-tg-location-label][data-tg-location-label] :is(span,div,p,font,b,strong,i,em) {--tg-chat-tone:#aeb5c0!important;color:#aeb5c0!important;-webkit-text-fill-color:#aeb5c0!important;}
