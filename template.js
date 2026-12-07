@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.8
+// @version      1.2.10
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -288,9 +288,8 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-let tgLastNoticeScan=0;
 function fixGalaxyNotices(){
- if(performance.now()-tgLastNoticeScan<100)return;tgLastNoticeScan=performance.now();
+ if(!document.body||!active||!cfg.enabled)return;
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node; while((node=walker.nextNode())){
   const el=node.parentElement;
@@ -303,7 +302,31 @@ function fixGalaxyNotices(){
   el.classList.add('tg-notice-text');
  }
 }
+
+// Recolor only an independent low-HP warning overlay; never the map or HUD.
+function fixLowHpWarning(){
+ if(!active||!cfg.enabled)return;
+ const red=value=>Array.from(value.matchAll(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/gi)).some(m=>+m[1]>65&&+m[1]>+m[2]*1.65&&+m[1]>+m[3]*1.4);
+ const hint=/(?:low[-_ ]?(?:hp|health|life)|(?:hp|health|life)[-_ ]?(?:warning|alert|low|critical)|(?:death|dead|damage)[-_ ]?(?:overlay|effect|screen|warning)|vignette|red[-_ ]?(?:screen|overlay|flash))/i;
+ for(const el of document.querySelectorAll('div,span,img')){
+  if(el.childElementCount||el.closest('.border-window,.bottom-panel-of-bottom-positioner,.new-chat-window,.inventory_wrapper,.tg-special-window'))continue;
+  if(el.classList.contains('tg-hp-warning-overlay'))continue;
+  const r=el.getBoundingClientRect();
+  if(r.width<innerWidth*.45||r.height<innerHeight*.45)continue;
+  const c=getComputedStyle(el);
+  if(!['absolute','fixed'].includes(c.position))continue;
+  const signature=[el.id,el.className,c.backgroundImage,el.getAttribute('src')||''].join(' ');
+  const edge=(c.boxShadow.includes('inset')&&red(c.boxShadow))||(/gradient/i.test(c.backgroundImage)&&red(c.backgroundImage));
+  if(!edge&&!hint.test(signature))continue;
+  if(c.pointerEvents!=='none'&&!hint.test(signature))continue;
+  el.classList.add('tg-hp-warning-overlay');
+ }
+}
+setInterval(()=>{if(active&&cfg.enabled)fixLowHpWarning();},750);
+
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixGalaxyNotices();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixGalaxyNotices();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
-window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixGalaxyNotices();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
+(document.head||root).append(style);detect();fixGalaxyNotices();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(active&&cfg.enabled)fixGalaxyNotices();if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
+const noticeObserver=new MutationObserver(records=>{if(active&&cfg.enabled&&records.some(r=>r.type==='characterData'||(r.target instanceof Element&&!r.target.closest('.border-window,.new-chat-window,.chat-layer,.bottom-panel-of-bottom-positioner')&&!r.target.classList.contains('tg-notice-text'))))fixGalaxyNotices();});
+noticeObserver.observe(root,{subtree:true,characterData:true,attributes:true,attributeFilter:['style','class']});
+window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
 })();
