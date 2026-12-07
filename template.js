@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.4
+// @version      1.2.5
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -17,14 +17,14 @@ const ASSETS = /* ASSETS */;
 const CSS = /* CSS */;
 const root = document.documentElement;
 const defaults = {enabled:true, inventory:true, tips:true, chat:true, hud:true, map:true, cursor:false, glow:true, accent:'#9ab6ff'};
-let cfg = {...defaults, ...GM_getValue('galaxy-v124', GM_getValue('galaxy-v124', GM_getValue('galaxy-v124', GM_getValue('galaxy-v04', {}))))};
+let cfg = {...defaults, ...GM_getValue('galaxy-v125', GM_getValue('galaxy-v125', GM_getValue('galaxy-v125', GM_getValue('galaxy-v04', {}))))};
 const sections = {inventory:'Ekwipunek',tips:'Podpowiedzi',chat:'Czat',hud:'Dolny HUD',map:'Minimapa',cursor:'Kursor PNG',glow:'Poswiata'};
 let active = false;
-const style = document.createElement('style'); style.id='tg-v124-style';
+const style = document.createElement('style'); style.id='tg-v125-style';
 style.textContent=CSS+'\nhtml.tg-v2{'+Object.entries(ASSETS).map(([k,v])=>`--tg-${k}:url("${v}");`).join('')+'}';
 function apply(){root.classList.toggle('tg-v2',active && cfg.enabled); for(const k of Object.keys(sections))root.classList.toggle('tg-'+k,active && cfg.enabled && !!cfg[k]);root.classList.toggle('tg-no-glow',!cfg.glow); root.style.setProperty('--tg-accent',/^#[0-9a-f]{6}$/i.test(cfg.accent)?cfg.accent:defaults.accent);}
-function save(){GM_setValue('galaxy-v124',cfg);apply();}
-function panel(){if(!active)return;const old=document.getElementById('tg-v124-panel');if(old){old.remove();return;}const p=document.createElement('section');p.id='tg-v124-panel';p.style.cssText='position:fixed;top:80px;left:25px;z-index:2147483640;width:260px;max-width:90vw;max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;background:#111a2e;color:#e2eaff;border:1px solid #7187bc;border-radius:8px;font:13px Arial,sans-serif;box-shadow:0 10px 35px #0009';
+function save(){GM_setValue('galaxy-v125',cfg);apply();}
+function panel(){if(!active)return;const old=document.getElementById('tg-v125-panel');if(old){old.remove();return;}const p=document.createElement('section');p.id='tg-v125-panel';p.style.cssText='position:fixed;top:80px;left:25px;z-index:2147483640;width:260px;max-width:90vw;max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;background:#111a2e;color:#e2eaff;border:1px solid #7187bc;border-radius:8px;font:13px Arial,sans-serif;box-shadow:0 10px 35px #0009';
 const title=document.createElement('strong');title.textContent='TA | Galaxy 2.0';p.append(title);
 function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='margin:5px;padding:5px 8px;background:#26375a;color:#e2eaff;border:1px solid #7187bc;border-radius:4px;cursor:pointer';b.addEventListener('click',fn);p.append(b);}
 button('Zamknij',()=>p.remove());
@@ -128,7 +128,7 @@ function fixSearchFields(){
  const wrappers='.search-component,.search-wrapper,.search-input-wrapper,.search-panel,.find-input';
  const fields='input:not([type]),input[type="text"],input[type="search"],textarea,[contenteditable="true"]';
  for(const el of document.querySelectorAll(fields)){
-  if(el.closest('#tg-v124-panel'))continue;
+  if(el.closest('#tg-v125-panel'))continue;
   const hint=['placeholder','aria-label','name','data-placeholder','title'].map(k=>el.getAttribute(k)||'').join(' ')+' '+(typeof el.className==='string'?el.className:'');
   const box=el.closest(wrappers);
   const search=el.matches('input[type="search"]')||/szukaj|wyszuk|search|filtruj|filter-input/i.test(hint)||!!box;
@@ -288,7 +288,7 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v124-panel')?.remove();}}
+function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
 (document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
 })();

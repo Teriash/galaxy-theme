@@ -131,3 +131,18 @@ html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .hp-indicator-wrapper 
   position:relative!important;
   z-index:1!important;
 }
+
+
+/* 1.2.5: restore the native HP orb placement exactly; keep only the galaxy fill visuals. */
+html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .hp-indicator-wrapper{
+  top:revert!important;
+  right:revert!important;
+  bottom:revert!important;
+  left:revert!important;
+  inset:revert!important;
+  margin-top:revert!important;
+  margin-right:revert!important;
+  margin-bottom:revert!important;
+  margin-left:revert!important;
+  transform:revert!important;
+}
