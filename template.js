@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.49
+// @version      1.2.50
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -330,6 +330,50 @@ function alignGalaxyTopHud(){
   hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
  }
 }
+
+
+// Recolour actual rendered text, without touching tooltip layout or visibility.
+const tgTipRoot = '.tip-wrapper[data-type="t_item"],.t_item,.tip-wrapper:has(.item-head)';
+let tgTipFrame=0;
+function tgTipPalette(){
+ const roots=[...document.querySelectorAll(tgTipRoot)].filter(e=>!e.parentElement?.closest(tgTipRoot));
+ for(const tip of roots){
+  const marked=tip.querySelectorAll('[data-tg-tip-tone]');
+  for(const e of marked)e.removeAttribute('data-tg-tip-tone');
+  if(!active||!cfg.enabled||!cfg.tips||!tip.getClientRects().length)continue;
+  const changes=[];
+  for(const e of tip.querySelectorAll('*')){
+   if(!(e instanceof HTMLElement)||e.matches('script,style,input,button,textarea,select')||e.closest('button,input,textarea,select'))continue;
+   if(!Array.from(e.childNodes).some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+   const text=e.textContent.trim();
+   if(!text||/^(Pospolity|Unikatowy|Heroiczny|Legendarny|Artefakt|Ulepszony|Zwykły)$/i.test(text))continue;
+   const st=getComputedStyle(e), rgb=st.color.match(/^rgba?\(\s*(\d+(?:\.\d+)?)[, ]+\s*(\d+(?:\.\d+)?)[, ]+\s*(\d+(?:\.\d+)?)/);
+   if(!rgb)continue;
+   const [r,g,b]=rgb.slice(1).map(Number), hi=Math.max(r,g,b), lo=Math.min(r,g,b), spread=hi-lo;
+   const warm=r>b+22&&g>b+12;
+   // Keep rarity/name colours in the header and rarity label itself.
+   if(e.closest('.item-head,.item-name,.item-title,.item-rarity,.rarity')&&spread>45)continue;
+   if(hi<65)continue;
+   let tone;
+   if(/^W dniu\b|^Zdobyto\b/i.test(text))tone='history';
+   else if(e.closest('.item-description,.item-lore,.flavor-text,.flavour-text')||(warm&&spread<110&&hi<245&&text.length>35))tone='lore';
+   else if(r>g+55&&r>b+25&&g<150)tone='danger';
+   else if(g>r+22&&g>b+12)tone='special';
+   else if(warm&&spread>=45)tone='stat';
+   else if(b>r+30&&b>g+20)tone=r>g+15?'purple':'blue';
+   else if(spread<45|| (b>=g&&g>=r&&spread<85))tone=hi<170?'muted':'text';
+   if(tone)changes.push([e,tone]);
+  }
+  for(const [e,tone] of changes)e.setAttribute('data-tg-tip-tone',tone);
+ }
+}
+function queueTgTipPalette(){if(!tgTipFrame)tgTipFrame=requestAnimationFrame(()=>{tgTipFrame=0;tgTipPalette();});}
+const tgTipObserver=new MutationObserver(records=>{
+ if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest(tgTipRoot)||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(tgTipRoot)||n.querySelector(tgTipRoot)));}))queueTgTipPalette();
+});
+tgTipObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','data-type','data-item-type','color']});
+document.addEventListener('pointerover',e=>{if(active&&cfg.enabled&&cfg.tips)queueTgTipPalette();},{passive:true});
+queueTgTipPalette();
 
 let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
