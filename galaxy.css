@@ -1338,4 +1338,35 @@ html.tg-v2 body .loot-window.loot-window :is(.bottom-wrapper,.bottom-bar-wrapper
  background:transparent!important;box-shadow:none!important;border-image:none!important;pointer-events:none!important;
 }
 html.tg-v2 body .loot-window.loot-window > .content {overflow:visible!important;}
-html.tg-v2 body .loot-window.loot-window :is(.bottom-wrapper,.bottom-bar-wrapper) :is(.button,.widget-button,button){position:relative;z-index:2;}
+html.tg-v2 body .loot-window.loot-window :is(.bottom-wrapper,.bottom-bar-wrapper) :is(.button,.widget-button,button){z-index:2;}
+
+
+/* 1.1.7: keep the loot footer above the panel and remove clipping on the footer path only. */
+html.tg-v2 body .tg-loot-frame.tg-loot-frame,
+html.tg-v2 body .tg-loot-frame.tg-loot-frame > .content,
+html.tg-v2 body .tg-loot-frame .tg-loot-footer-path.tg-loot-footer-path,
+html.tg-v2 body .loot-window.loot-window .tg-loot-footer.tg-loot-footer {
+ overflow:visible!important;
+}
+html.tg-v2 body .loot-window.loot-window .tg-loot-footer.tg-loot-footer {
+ z-index:20!important; background:transparent!important; box-shadow:none!important;
+}
+html.tg-v2 body .loot-window.loot-window .tg-loot-footer :is(.button,.widget-button,button,[role="button"]) {z-index:21!important;}
+/* Preserve native glyph sprites; color only the control surface and outline. */
+html.tg-v2 body .loot-window [data-tg-loot-choice="want"]{--tg-choice:#52cf96;--tg-choice-bg:#12382d;}
+html.tg-v2 body .loot-window [data-tg-loot-choice="pass"]{--tg-choice:#f47b88;--tg-choice-bg:#421f2d;}
+html.tg-v2 body .loot-window [data-tg-loot-choice="need"]{--tg-choice:#f4cd76;--tg-choice-bg:#41341a;}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-loot-choice]{
+ background-color:var(--tg-choice-bg)!important;
+ box-shadow:inset 0 0 0 2px var(--tg-choice),inset 0 0 9px #0008!important;
+ border-color:var(--tg-choice)!important;
+}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:is(.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed="true"],[aria-checked="true"],[data-selected="true"],:has(input:checked)){
+ background:var(--tg-choice-bg)!important;
+ box-shadow:inset 0 0 0 3px var(--tg-choice),0 0 7px var(--tg-choice)!important;
+ outline:1px solid var(--tg-choice)!important;outline-offset:1px;
+}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:hover:not(.disabled):not(.disable):not(:disabled){filter:brightness(1.25)!important;}
+/* New small windows share the single translucent surface used by the accepted widgets. */
+html.tg-v2 body .tg-special-window.tg-new-small-window .tg-search-strip:not(.tg-search-field),
+html.tg-v2 body .tg-special-window.tg-new-small-window .tg-search-host:not(.tg-search-field){background:transparent!important;box-shadow:none!important;}

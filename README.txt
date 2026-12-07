@@ -17,4 +17,6 @@ Test skladni, bez testu w grze.
 
 1.1.5: ciemne tlo zewnetrznej belki wyszukiwania, takze po aktywacji; pole i lupa bez zmian.
 
-1.1.6: poprawka przezroczystych widgetow i dolnej belki lupow.
+1.1.7: poprawka przezroczystych widgetow i dolnej belki lupow.
+
+1.1.7: Loot footer, native choice indicators, four additional widget surfaces.

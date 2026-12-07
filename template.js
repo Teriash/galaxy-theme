@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.1.6
+// @version      1.1.7
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -184,7 +184,7 @@ function fixWidgetWindows(){
 
 
 function fixSpecialWidgets(){
- const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa)(?:\s|$)/i;
+ const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły)(?:\s|$)/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   if(!names.test(text))continue;
@@ -192,6 +192,7 @@ function fixSpecialWidgets(){
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
   if(!win)continue;
   win.classList.add('tg-special-window');
+  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
   const wr=win.getBoundingClientRect();
   for(const n of win.querySelectorAll('.content,.border-image,.interface-element-border-window-frame,.interface-element-box-shadow-transparent-window,.background,.background-wrapper,.scroll-pane,.scroll-wrapper,.inner-content,.window-content,.wrapper,.container,.section,[class*="background"]')){
    if(n===win||n.closest('.header-label-positioner,.header-label,.item,.eq-slot,.party-member,.party__member,button,.button,.widget-button,.icon,.search-component'))continue;
@@ -201,7 +202,38 @@ function fixSpecialWidgets(){
  }
 }
 
+
+// Loot: only inspect native controls and clipping along their ancestor paths.
+function fixLootWindows(){
+ for(const pane of document.querySelectorAll('.loot-window')){
+  const win=pane.closest('.border-window')||pane;
+  win.classList.add('tg-loot-frame');
+  const footers=pane.querySelectorAll('.bottom-wrapper,.bottom-bar-wrapper,.bottom-bar');
+  for(const footer of footers){
+   footer.classList.add('tg-loot-footer');
+   for(let a=footer.parentElement;a&&a!==win;a=a.parentElement){
+    if(a.matches('.items-wrapper,.scroll-pane,.scroll-wrapper') && a.querySelector('.loot-item-wrapper'))break;
+    a.classList.add('tg-loot-footer-path');
+   }
+  }
+  for(const card of pane.querySelectorAll('.loot-item-wrapper')){
+   const all=[...card.querySelectorAll('button,.button,.widget-button,[role="button"],.btn-min')];
+   const controls=all.filter(e=>!all.some(a=>a!==e&&a.contains(e)));
+   for(const e of controls){
+    const hint=[e.getAttribute('title'),e.getAttribute('aria-label'),e.getAttribute('data-tip'),e.getAttribute('tip'),e.className,e.textContent].join(' ').toLowerCase();
+    let kind=/koniecznie|bardzo|must|need|double.check/.test(hint)?'need':/nie chc|pass|reject|decline|disagree|negative/.test(hint)?'pass':/chcę|chce|want|accept|agree|positive/.test(hint)?'want':'';
+    if(kind)e.dataset.tgLootChoice=kind;
+   }
+   // Native cards use the pair check/cross, with optional third priority button below.
+   if(controls.length===2||controls.length===3){
+    const ordered=controls.slice().sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)>8?x.top-y.top:x.left-y.left;});
+    ordered.forEach((e,i)=>{if(!e.dataset.tgLootChoice)e.dataset.tgLootChoice=['want','pass','need'][i];});
+   }
+  }
+ }
+}
+
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v115-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();}});}});observer.observe(root,{childList:true,subtree:true});
-window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();}});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();}});}});observer.observe(root,{childList:true,subtree:true});
+window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();}});
 })();
