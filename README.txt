@@ -9,10 +9,10 @@ Test skladni, bez testu w grze.
 
 1.0.8: rozpoznawanie wierszy ustawien; skarbiec bez zmian.
 
-1.1.1: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
+1.1.4: wspolny styl wyszukiwarek NI; bez zmiany ukladu i bez odczytu wartosci pol.
 
-1.1.1: Dopasowanie lupy do rzeczywistego polozenia pola wyszukiwania.
+1.1.4: Dopasowanie lupy do rzeczywistego polozenia pola wyszukiwania.
 
-1.1.2: Lupa wewnatrz pola wyszukiwania; zachowane wymiary kontenerow i natywna obsluga wyszukiwania.
+1.1.4: Lupa wewnatrz pola wyszukiwania; zachowane wymiary kontenerow i natywna obsluga wyszukiwania.
 
-1.1.3: ciemne tlo zewnetrznej belki wyszukiwania, takze po aktywacji; pole i lupa bez zmian.
+1.1.4: ciemne tlo zewnetrznej belki wyszukiwania, takze po aktywacji; pole i lupa bez zmian.

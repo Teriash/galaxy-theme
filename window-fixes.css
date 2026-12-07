@@ -35,3 +35,35 @@ html.tg-v2 body .border-window :is(.interface-element-line-1-background){backgro
 /* Native checkbox glyphs, item images, clan artwork and status colours remain intact. */
 
 
+
+
+/* 1.1.4 — small widget windows: fitted translucent backgrounds */
+html.tg-v2 body .tg-widget-window.tg-widget-window{
+  background:linear-gradient(180deg,rgba(14,24,44,.92),rgba(10,17,31,.90))!important;
+  border-color:#5f78aa!important;
+  box-shadow:inset 0 0 0 1px rgba(146,173,227,.45), inset 0 0 0 3px rgba(23,37,62,.65), 0 10px 28px rgba(0,0,0,.55)!important;
+}
+html.tg-v2 body .tg-widget-window > .content,
+html.tg-v2 body .tg-widget-window .tg-widget-content{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(122,146,212,.12), transparent 58%),
+    linear-gradient(180deg, rgba(13,22,40,.84), rgba(9,15,27,.80))!important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+html.tg-v2 body .tg-widget-window :is(.tg-widget-surface,.background-wrapper,.paper-background,.content-background){
+  background:transparent!important;
+  background-image:none!important;
+  border-image:none!important;
+  box-shadow:none!important;
+}
+html.tg-v2 body .tg-widget-window .scroll-pane,
+html.tg-v2 body .tg-widget-window .scroll-wrapper{
+  background:transparent!important;
+  background-image:none!important;
+}
+/* do not wash out custom colored rows/items inside widgets */
+html.tg-v2 body .tg-widget-window :is(.team-member,.party-member,.party__member,.players-online__item,.drop-down-menu-item,.login-character,.relog-item,.clan-member-row,.list-row,.normal-tr > div,.thin-tr > div){
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
