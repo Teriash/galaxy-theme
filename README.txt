@@ -26,3 +26,5 @@ Test skladni, bez testu w grze.
 1.2.6: HP orb CSS restored from 1.2.1; later widget and loot logic retained.
 
 1.2.7: HP wrapper background only; native geometry unchanged.
+
+1.2.8: Galaxy notification colors and wanted players widget.

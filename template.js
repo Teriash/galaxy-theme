@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.7
+// @version      1.2.8
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -184,7 +184,7 @@ function fixWidgetWindows(){
 
 
 function fixSpecialWidgets(){
- const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie)(?:\s|$)/i;
+ const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze)(?:\s|$)/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   if(!names.test(text))continue;
@@ -192,7 +192,7 @@ function fixSpecialWidgets(){
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
   if(!win)continue;
   win.classList.add('tg-special-window');
-  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
+  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
   if(/^Podręczna mapa(?:\s|$)/i.test(text))win.classList.add('tg-map-window');
   if(/^Minutnik(?:\s|$)/i.test(text))win.classList.add('tg-minutnik-window');
   const wr=win.getBoundingClientRect();
@@ -288,7 +288,22 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
+let tgLastNoticeScan=0;
+function fixGalaxyNotices(){
+ if(performance.now()-tgLastNoticeScan<100)return;tgLastNoticeScan=performance.now();
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node; while((node=walker.nextNode())){
+  const el=node.parentElement;
+  if(!el||!node.textContent.trim()||el.closest('.border-window,.new-chat-window,.chat-layer,.chat-input-wrapper,.tip-wrapper,.t_item,.tg-notice-text,button,input,textarea,script,style,svg'))continue;
+  const r=el.getBoundingClientRect();
+  if(r.width<50||r.height<18||Math.abs((r.left+r.right)/2-innerWidth/2)>innerWidth*.22||r.top>innerHeight*.72||r.bottom<innerHeight*.15)continue;
+  const c=getComputedStyle(el); const rgb=c.color.match(/\d+/g)?.map(Number);
+  if(parseFloat(c.fontSize)<18||!rgb||rgb[0]<180||rgb[1]<140||rgb[2]>100)continue;
+  if(!el.closest('.interface-layer,.game-window-positioner,.layer')&&!/message|notice|notification|alert|msg/i.test(el.className||''))continue;
+  el.classList.add('tg-notice-text');
+ }
+}
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
-window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixGalaxyNotices();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixGalaxyNotices();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
+window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixGalaxyNotices();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
 })();

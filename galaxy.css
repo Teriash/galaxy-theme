@@ -1449,3 +1449,11 @@ html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .hp-indicator-wrapper 
   background-repeat:no-repeat!important;
   background-clip:padding-box!important;
 }
+
+/* 1.2.8: floating game notifications; no chat or HUD layout changes. */
+html.tg-v2 body :is(.layer.messages-layer,.layer.message-layer,.layer.notification-layer,.game-messages,.game-message,.game-notification,.message-layer,.messages-layer,.notification-layer,.center-messages,.center-message,.floating-message,.screen-message,.message-on-screen,.msg-layer) :is(div,span,p),
+html.tg-v2 body :is(.game-message,.game-notification,.center-message,.floating-message,.screen-message,.message-on-screen){
+ color:#b9caff!important;text-shadow:0 2px 3px #050818,0 0 7px #687dcc88!important;
+}
+html.tg-v2 body .tg-special-window .wanted-mini {background:transparent!important;box-shadow:none!important;border-image:none!important;}
+html.tg-v2 body .tg-notice-text.tg-notice-text {color:#b9caff!important;text-shadow:0 2px 3px #050818,0 0 7px #687dcc88!important;}
