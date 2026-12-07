@@ -1533,17 +1533,17 @@ html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmak
 }
 
 
-/* 1.2.17: Abyss menu — remove the final redundant inner outline in the bottom footer bar. */
-html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel > :not(.warning-points),
-html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel > :not(.warning-points)::before,
-html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel > :not(.warning-points)::after,
-html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :is(.bottom-bar,.bottom-bar-wrapper,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background,.background-wrapper,.left-cap,.right-cap,.panel-bg,.panel-background):not(.warning-points),
-html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :is(.bottom-bar,.bottom-bar-wrapper,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background,.background-wrapper,.left-cap,.right-cap,.panel-bg,.panel-background):not(.warning-points)::before,
-html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :is(.bottom-bar,.bottom-bar-wrapper,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background,.background-wrapper,.left-cap,.right-cap,.panel-bg,.panel-background):not(.warning-points)::after{
-  background:transparent!important;
-  border:none!important;
-  border-color:transparent!important;
-  border-image:none!important;
-  box-shadow:none!important;
-  outline:none!important;
+/* 1.2.18: remove only the rectangular outline around the warning footer. Preserve its gradient and warning badge. */
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :not(.warning-points):not(.warning-points *),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch):not(.warning-points *),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch):has(~ .matchmaking-menu-bottom-panel),
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel::before,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel::after,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :not(.warning-points):not(.warning-points *)::before,
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-menu .matchmaking-menu-bottom-panel :not(.warning-points):not(.warning-points *)::after {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel:has(.matchmaking-menu) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch):not(.warning-points *):not(.main-wnd *) {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
 }

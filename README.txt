@@ -46,3 +46,5 @@ Test skladni, bez testu w grze.
 1.2.17: Removed redundant Abyss menu and footer backplates; kept warning badge and tiles.
 
 1.2.17: Otchlan — removed the last redundant inner outline from the footer bar.
+
+1.2.18: Remove footer outline while preserving the gradient and warning badge.
