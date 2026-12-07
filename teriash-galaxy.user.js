@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.1.8
+// @version      1.1.9
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -192,7 +192,9 @@ function fixSpecialWidgets(){
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
   if(!win)continue;
   win.classList.add('tg-special-window');
-  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');\n  if(/^Podręczna mapa(?:\s|$)/i.test(text))win.classList.add('tg-map-window');\n  if(/^Minutnik(?:\s|$)/i.test(text))win.classList.add('tg-minutnik-window');
+  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
+  if(/^Podręczna mapa(?:\s|$)/i.test(text))win.classList.add('tg-map-window');
+  if(/^Minutnik(?:\s|$)/i.test(text))win.classList.add('tg-minutnik-window');
   const wr=win.getBoundingClientRect();
   for(const n of win.querySelectorAll('.content,.border-image,.interface-element-border-window-frame,.interface-element-box-shadow-transparent-window,.background,.background-wrapper,.scroll-pane,.scroll-wrapper,.inner-content,.window-content,.wrapper,.container,.section,[class*="background"]')){
    if(n===win||n.closest('.header-label-positioner,.header-label,.item,.eq-slot,.party-member,.party__member,button,.button,.widget-button,.icon,.search-component'))continue;
