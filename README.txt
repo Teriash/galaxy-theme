@@ -60,3 +60,5 @@ Test skladni, bez testu w grze.
 1.2.23: settings navigation — restore visual row detection; dark options and single header surface.
 
 1.2.24: Settings navigation uses native header artwork, no geometry-dependent row detection.
+
+1.2.25: Active suboption rows use dark navy instead of black across grouped lists and similar windows.
