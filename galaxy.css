@@ -1585,3 +1585,37 @@ html.tg-v2 body .settings-window.settings-window .left-column :is(.option,.optio
 html.tg-v2 body .settings-window.settings-window .left-column :is(.category,.group-name,.section-name):has(.main-header,.list-label-wrapper,.left-column-list-label) {
  background:transparent!important; box-shadow:none!important; border-color:transparent!important;
 }
+
+/* 1.2.25: active rows/suboptions use dark navy instead of black across grouped lists. */
+html.tg-v2 body :is(.left-column,.right-column,.drop-down-menu-section .content-wrapper,.grouped-list,.list-wrapper,.scroll-pane,.scroll-wrapper,.content-wrapper,.content)
+  :is(.option,.option-row,.row,.list-row,.normal-tr > div,.thin-tr > div,.drop-down-menu-item,.item-row,.entry,.entry-row,.one-row,.recipe-row,.category-row,.list-item):is(.selected,.active,.current,.chosen,.is-active,.is-selected,.ui-selected,[aria-selected="true"],[data-selected="true"]) {
+  background:linear-gradient(180deg,#24395b,#182742)!important;
+  color:#eef4ff!important;
+  border-color:#4b6189!important;
+  box-shadow:inset 2px 0 #9ab6ff!important;
+}
+html.tg-v2 body :is(.left-column,.right-column,.drop-down-menu-section .content-wrapper,.grouped-list,.list-wrapper,.scroll-pane,.scroll-wrapper,.content-wrapper,.content)
+  :is(.option,.option-row,.row,.list-row,.normal-tr > div,.thin-tr > div,.drop-down-menu-item,.item-row,.entry,.entry-row,.one-row,.recipe-row,.category-row,.list-item)[style*="background-color: rgb(0, 0, 0)"],
+html.tg-v2 body :is(.left-column,.right-column,.drop-down-menu-section .content-wrapper,.grouped-list,.list-wrapper,.scroll-pane,.scroll-wrapper,.content-wrapper,.content)
+  :is(.option,.option-row,.row,.list-row,.normal-tr > div,.thin-tr > div,.drop-down-menu-item,.item-row,.entry,.entry-row,.one-row,.recipe-row,.category-row,.list-item)[style*="background: rgb(0, 0, 0)"],
+html.tg-v2 body :is(.left-column,.right-column,.drop-down-menu-section .content-wrapper,.grouped-list,.list-wrapper,.scroll-pane,.scroll-wrapper,.content-wrapper,.content)
+  :is(.option,.option-row,.row,.list-row,.normal-tr > div,.thin-tr > div,.drop-down-menu-item,.item-row,.entry,.entry-row,.one-row,.recipe-row,.category-row,.list-item)[style*="background-color:#000"],
+html.tg-v2 body :is(.left-column,.right-column,.drop-down-menu-section .content-wrapper,.grouped-list,.list-wrapper,.scroll-pane,.scroll-wrapper,.content-wrapper,.content)
+  :is(.option,.option-row,.row,.list-row,.normal-tr > div,.thin-tr > div,.drop-down-menu-item,.item-row,.entry,.entry-row,.one-row,.recipe-row,.category-row,.list-item)[style*="background:#000"] {
+  background:linear-gradient(180deg,#24395b,#182742)!important;
+  color:#eef4ff!important;
+  border-color:#4b6189!important;
+  box-shadow:inset 2px 0 #9ab6ff!important;
+}
+
+/* 1.2.26: native grouped list selection and footer artwork. */
+html.tg-v2 body .left-grouped-list-and-right-description-window.left-grouped-list-and-right-description-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch),
+html.tg-v2 body .left-grouped-list-and-right-description-window.left-grouped-list-and-right-description-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::before,
+html.tg-v2 body .left-grouped-list-and-right-description-window.left-grouped-list-and-right-description-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::after,
+html.tg-v2 body .left-grouped-list-and-right-description-window.left-grouped-list-and-right-description-window .bottom-row-panel {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body :is(.one-item-on-divide-list.one-item-on-divide-list,.drop-down-menu-item.drop-down-menu-item,.left-column-list-item.left-column-list-item):is(.active,.selected,.current,.chosen,.is-active,.is-selected,[aria-selected="true"],[data-selected="true"]):not(.disabled):not(.disable),
+html.tg-v2 body :is(.settings-window.settings-window,.left-grouped-list-and-right-description-window.left-grouped-list-and-right-description-window) .left-column :is(.option,.option-row,.list-row,.row,.one-item-on-divide-list,.left-column-list-item):is(.active,.selected,.current,.chosen,[aria-selected="true"]):not(:has(.main-header,.list-label-wrapper,.left-column-list-label)):not(.disabled) {
+ background:#203451!important; color:#eef4ff!important; box-shadow:inset 2px 0 #829fdc!important;
+}

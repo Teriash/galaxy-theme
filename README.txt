@@ -62,3 +62,5 @@ Test skladni, bez testu w grze.
 1.2.24: Settings navigation uses native header artwork, no geometry-dependent row detection.
 
 1.2.25: Active suboption rows use dark navy instead of black across grouped lists and similar windows.
+
+1.2.26: grouped-list footer outlines and native selected row styling.
