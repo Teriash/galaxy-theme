@@ -38,3 +38,5 @@ Test skladni, bez testu w grze.
 1.2.12: Dedicated notification canvas color matrix; targeted native canvas text recoloring. Experimental, requires live game test.
 
 1.2.13: Install scoped text drawing hooks at document-start, including detached and OffscreenCanvas text textures; HP overlay unchanged.
+
+1.2.14: Native .message > .inner CSS; removed notification scanning and canvas text hooks; HP filter unchanged.
