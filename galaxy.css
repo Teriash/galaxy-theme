@@ -1415,3 +1415,8 @@ html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:is(.active,.selec
   opacity:1!important;
   filter:none!important;
 }
+
+/* 1.2.0: native filter decision is the only highlighted choice. */
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-filter-state="off"][data-tg-filter-state="off"] {opacity:.30!important;filter:grayscale(.8) brightness(.8)!important;outline:none!important;box-shadow:inset 0 0 0 1px #52617a!important;}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-filter-state="on"][data-tg-filter-state="on"] {opacity:1!important;filter:none!important;outline:none!important;box-shadow:inset 0 0 0 2px var(--tg-choice),0 0 6px var(--tg-choice)!important;}
+html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-filter-state="unknown"][data-tg-filter-state="unknown"] {opacity:.85!important;filter:none!important;outline:none!important;box-shadow:inset 0 0 0 1px #52617a!important;}

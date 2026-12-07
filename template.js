@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.1.9
+// @version      1.2.0
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -235,7 +235,30 @@ function fixLootWindows(){
  }
 }
 
+
+// The game's displayed loot decision is authoritative, including automatic filters.
+function lootDecision(text){
+ const t=text.trim().toLowerCase().replace(/\s+/g,' ');
+ if(/^(nie chcę|nie chce)$/.test(t))return 'pass';
+ if(/^(chcę bardzo|chce bardzo|bardzo chcę|koniecznie|koniecznie potrzebuję|koniecznie chcę|potrzebuję)$/.test(t))return 'need';
+ if(/^(chcę|chce)$/.test(t))return 'want';
+ return '';
+}
+function syncLootFilter(){
+ for(const card of document.querySelectorAll('.loot-window .loot-item-wrapper')){
+  const controls=[...card.querySelectorAll('[data-tg-loot-choice]')];
+  if(!controls.length)continue;
+  const labels=[...card.querySelectorAll('div,span,label,p,.info')].filter(e=>!e.closest('[data-tg-loot-choice],button,[role=button],.button,.widget-button')&&!e.querySelector('[data-tg-loot-choice]')&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+  const decisions=[...new Set(labels.map(e=>lootDecision(e.textContent)).filter(Boolean))];
+  let choice=decisions.length===1?decisions[0]:'';
+  if(!choice){const native=controls.filter(e=>e.matches('.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed=true],[aria-checked=true],[data-selected=true],:has(input:checked)'));if(native.length===1)choice=native[0].dataset.tgLootChoice;}
+  for(const e of controls){const state=!choice?'unknown':e.dataset.tgLootChoice===choice?'on':'off';if(e.dataset.tgFilterState!==state)e.dataset.tgFilterState=state;}
+ }
+}
+// Check the native labels even when the game updates only text or attributes.
+const lootStateObserver=new MutationObserver(()=>{if(active&&cfg.enabled)syncLootFilter();});
+lootStateObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','data-selected','checked']});
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v118-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();}});}});observer.observe(root,{childList:true,subtree:true});
-window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();}});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
+window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();syncLootFilter();}});
 })();
