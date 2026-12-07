@@ -1756,7 +1756,6 @@ html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[d
 html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-tip-section,.item-head) :is([style*="color: white"],[style*="color: rgb(255, 255, 255)"],[style*="color: #fff"],[color="white"],[color="#ffffff" i],[color="#fff" i]) {color:#d5e0f7!important;}
 html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-tip-section,.item-head) :is([style*="color: gray"],[style*="color: grey"],[style*="color: rgb(128, 128, 128)"],[color="gray"],[color="grey"]) {color:#a7b6d4!important;}
 html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-description,.item-lore,.flavor-text,.flavour-text) {color:#c3b9df!important;}
-html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):not([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary):not(:is([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary) *):not(:has([data-item-type="legendary"],[data-item-type="t-leg"],.t-leg,.legendary)) :is(.item-tip-section) :is(.stat-value,.bonus-value,.attribute-value):not([style*="color"]) {color:#a8c9ff;}
 
 /* 1.2.47: riddle widget appearance only; native answer state and validation untouched. */
 html.tg-v2 body .tg-riddle-window.tg-riddle-window.tg-riddle-window {
@@ -1781,11 +1780,11 @@ html.tg-v2.tg-tips :is(.tip-wrapper,.t_item):is([data-item-type="legendary"],[da
 
 /* 1.2.50: computed native text palette, item tips only. */
 html.tg-v2.tg-tips :is(.tip-wrapper,.t_item) [data-tg-tip-tone][data-tg-tip-tone] {color:var(--tg-tip-ink)!important;}
-html.tg-v2.tg-tips [data-tg-tip-tone="text"]{--tg-tip-ink:#b8cff6;}
-html.tg-v2.tg-tips [data-tg-tip-tone="muted"]{--tg-tip-ink:#91a7cd;}
+html.tg-v2.tg-tips [data-tg-tip-tone="text"]{--tg-tip-ink:#e0e3ed;}
+html.tg-v2.tg-tips [data-tg-tip-tone="muted"]{--tg-tip-ink:#a5afc3;}
 html.tg-v2.tg-tips [data-tg-tip-tone="stat"]{--tg-tip-ink:#80c7ff;}
-html.tg-v2.tg-tips [data-tg-tip-tone="special"]{--tg-tip-ink:#75e4d7;}
-html.tg-v2.tg-tips [data-tg-tip-tone="history"]{--tg-tip-ink:#a0e9ce;}
+html.tg-v2.tg-tips [data-tg-tip-tone="special"]{--tg-tip-ink:#8fdb9b;}
+html.tg-v2.tg-tips [data-tg-tip-tone="history"]{--tg-tip-ink:#77d6b7;}
 html.tg-v2.tg-tips [data-tg-tip-tone="lore"]{--tg-tip-ink:#c4b5ef;}
 html.tg-v2.tg-tips [data-tg-tip-tone="danger"]{--tg-tip-ink:#ff829c;}
 html.tg-v2.tg-tips [data-tg-tip-tone="blue"]{--tg-tip-ink:#92baff;}

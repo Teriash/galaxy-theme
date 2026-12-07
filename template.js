@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.50
+// @version      1.2.51
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -352,15 +352,15 @@ function tgTipPalette(){
    const [r,g,b]=rgb.slice(1).map(Number), hi=Math.max(r,g,b), lo=Math.min(r,g,b), spread=hi-lo;
    const warm=r>b+22&&g>b+12;
    // Keep rarity/name colours in the header and rarity label itself.
-   if(e.closest('.item-head,.item-name,.item-title,.item-rarity,.rarity')&&spread>45)continue;
+   if(e.closest('.item-head,.item-name,.item-title,.item-rarity,.rarity'))continue;
    if(hi<65)continue;
    let tone;
    if(/^W dniu\b|^Zdobyto\b/i.test(text))tone='history';
    else if(e.closest('.item-description,.item-lore,.flavor-text,.flavour-text')||(warm&&spread<110&&hi<245&&text.length>35))tone='lore';
    else if(r>g+55&&r>b+25&&g<150)tone='danger';
    else if(g>r+22&&g>b+12)tone='special';
-   else if(warm&&spread>=45)tone='stat';
-   else if(b>r+30&&b>g+20)tone=r>g+15?'purple':'blue';
+   else if(warm&&spread>=45)continue; // Preserve original rarity-specific numeric highlights.
+   else if(b>r+30&&b>g+20)continue; // Preserve native blue and purple semantic highlights.
    else if(spread<45|| (b>=g&&g>=r&&spread<85))tone=hi<170?'muted':'text';
    if(tone)changes.push([e,tone]);
   }

@@ -96,3 +96,5 @@ Test skladni, bez testu w grze.
 1.2.48: Legendary tooltip — Galaxy header, cool text, no separators; native geometry and visibility unchanged.
 
 1.2.49: Chlodna paleta tekstow tooltipow; zachowane kolory rzadkosci i geometria.
+
+1.2.51: tooltip contrast: neutral silver base text, native numeric highlight colours, muted Galaxy lore and distinct green special effects.
