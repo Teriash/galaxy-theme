@@ -1,4 +1,4 @@
-Galaxy 0.6.0
-Wylacz poprzednia wersje i zainstaluj teriash-galaxy.user.js.
-Przywrocono pozycjonowanie HUD gry, tlo gornego paska oraz siatke torby z v0.3.
-Bez polaczen zewnetrznych.
+Teriash Galaxy 0.7.0 — NI
+Wylacz starsze wersje i zainstaluj teriash-galaxy.user.js.
+Tla HUD: osobne gradienty CSS, bez rozciagania PNG. Siatka torby zachowana.
+Test skladni, bez testu w grze.

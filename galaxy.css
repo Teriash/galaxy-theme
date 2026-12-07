@@ -2,7 +2,7 @@
 html.tg-v2 { --tg-accent:#9ab6ff; --tg-edge:#51668d; --tg-text:#e2eaff; --tg-shadow:0 3px 14px #0008, 0 0 8px #7497ff25; }
 html.tg-v2.tg-no-glow { --tg-shadow:0 3px 10px #0008; }
 html.tg-v2 :is(.border-window:not(.transparent), .interface-element-border-window-frame, .battle-controller .graphics .battle-border, .additional-skill-panel .graphics .additional-skill-panel-border) {
-  background: var(--tg-nebula) center / 360px auto repeat !important;
+  background: var(--tg-nebula) center / cover no-repeat !important;
   border-radius: 6px;
   box-shadow: inset 0 0 0 1px var(--tg-edge), inset 0 0 0 3px #11192f, var(--tg-shadow) !important;
   color: var(--tg-text) !important;
@@ -33,10 +33,11 @@ html.tg-v2 :is(.border-window.transparent .border-image, .dialogue-window .borde
   border-radius: 6px;
 }
 
-html.tg-v2 :is(.layer.interface-layer .main-column, .layer.interface-layer .positioner.top .bg, .layer.interface-layer .positioner.bottom .bg) {
+html.tg-v2 :is(.layer.interface-layer .main-column,  .layer.interface-layer .positioner.top .bg, .layer.interface-layer .positioner.bottom .bg) {
   background-color: #11182a !important;
   background-image: var(--tg-nebula) !important;
-  background-size: 360px auto !important;
+  background-size: cover !important;
+  background-repeat:no-repeat!important;
 }
 
 html.tg-v2 :is(.widget-button:not(.green):not(.red):not(.blue):not(.orange):not(.purple):not(.violet):not(.transparent), .button:not(.green):not(.red):not(.disabled):not(.disable), .card-button-test, .chat-input-wrapper .control-wrapper .menu-card) {
@@ -265,7 +266,7 @@ html.tg-v2 :is(.loot-window .info, .loot-window .bottom-bar-wrapper .bottom-bar,
 }
 
 html.tg-v2 :is(.shop-wrapper .shop-background .paper-1, .shop-wrapper .shop-background .paper-2) {
-  background: var(--tg-nebula) center / 260px auto !important;
+  background: var(--tg-nebula) center / cover no-repeat !important;
 }
 
 html.tg-v2 :is(.battle-controller .battle-content .time-wrapper .time-progress-bar .time-inner, .battle-controller .time .time-inner) {
@@ -545,7 +546,7 @@ html.tg-v2 body .world-window .stop-lvl{color:var(--tg-accent)!important;}
 html.tg-v2 body .world-window__info{background-color:#253452!important;}
 html.tg-v2 body .world-window__info{border-color:#495f88!important;}
 /* Galaxy 0.3 — sprite layers and shared NI primitives */
-html.tg-v2 body :is(.border-window:not(.transparent),.interface-element-border-window-frame,.battle-controller .graphics .battle-border,.additional-skill-panel .graphics .additional-skill-panel-border){border-image:var(--tg-frame) 18 stretch!important;border-color:transparent!important;background:var(--tg-nebula) center/400px auto!important;box-shadow:0 10px 30px #000b,inset 0 0 0 1px #738ac0!important;color:#e2eaff!important;}
+html.tg-v2 body :is(.border-window:not(.transparent),.interface-element-border-window-frame,.battle-controller .graphics .battle-border,.additional-skill-panel .graphics .additional-skill-panel-border){border-image:none!important;border-color:#536991!important;background:var(--tg-nebula) center/cover no-repeat!important;box-shadow:0 10px 30px #000b,inset 0 0 0 1px #738ac0!important;color:#e2eaff!important;}
 html.tg-v2 body .border-window:not(.transparent)>.content{background:#10182b!important;}
 html.tg-v2 body :is(.border-window:not(.transparent) .header-label-positioner .header-label,.interface-element-border-window-header-middle,.trade-window header .h_background .middle){background:var(--tg-header) center/100% 100%!important;border-image:none!important;box-shadow:inset 0 0 0 1px #879cce!important;}
 html.tg-v2 body :is(.border-window:not(.transparent) .header-label .left-decor,.border-window:not(.transparent) .header-label .right-decor,.trade-window header .h_background .left,.trade-window header .h_background .right){background:linear-gradient(90deg,transparent,#9eb8ff,transparent) center/100% 2px no-repeat!important;filter:none!important;}
@@ -560,7 +561,7 @@ html.tg-v2 body :is(.widget-button,.button).green{box-shadow:inset 0 -2px #62bc9
 html.tg-v2 body :is(.widget-button,.button).red{box-shadow:inset 0 -2px #e47981,inset 0 0 0 1px #536991!important;}
 html.tg-v2 body .widget-button:is(.window-is-open,.pressed){box-shadow:inset 0 -2px var(--tg-accent),inset 0 0 0 1px var(--tg-accent)!important;}
 html.tg-v2 body .widget-button .icon:not(.empty){filter:brightness(1.15) drop-shadow(0 1px 2px #000);}
-html.tg-v2 body :is(.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-wood-box-background,.interface-element-green-box-background,.interface-element-green-box-background-stretch){background:var(--tg-nebula) center/360px auto!important;border-image:none!important;border-color:#43587d!important;}
+html.tg-v2 body :is(.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-wood-box-background,.interface-element-green-box-background,.interface-element-green-box-background-stretch){background:var(--tg-nebula) center/cover no-repeat!important;border-image:none!important;border-color:#43587d!important;}
 html.tg-v2 body :is(.interface-element-background-color-3,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-background-color-4,.interface-element-middle-4-background){background:#17223c!important;border-image:none!important;}
 html.tg-v2 body :is(.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.cards-header-wrapper .header-background-graphic){background:var(--tg-header) center/100% 100%!important;border-image:none!important;box-shadow:inset 0 0 0 1px #536991!important;}
 html.tg-v2 body :is(.interface-element-card-background,.interface-element-card-background-stretch,.interface-element-active-card-background,.interface-element-active-card-background-stretch,.interface-element-active-card-border-image,.tabs-nav .card,.cards-header-wrapper .cards-header .card){background:var(--tg-button) center/100% 100%!important;border-image:none!important;color:#dbe5ff!important;}
@@ -796,115 +797,28 @@ html.tg-v2 body :is(.white-background,.beige-background,.light-background,.paper
 /* Restore native-aligned inventory grid from 0.3. */
 html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
 
-
-/* Galaxy 0.6 — background fit fix pass */
-/* Prevent nebula textures from tiling on window/panel surfaces that should be one-piece */
-html.tg-v2 body :is(
-  .border-window:not(.transparent),
-  .interface-element-border-window-frame,
-  .battle-controller .graphics .battle-border,
-  .additional-skill-panel .graphics .additional-skill-panel-border,
-  .interface-element-background-color-1,
-  .interface-element-background-color-2,
-  .interface-element-middle-1-background,
-  .interface-element-middle-1-background-stretch,
-  .interface-element-middle-2-background,
-  .interface-element-middle-2-background-stretch,
-  .interface-element-wood-box-background,
-  .interface-element-green-box-background,
-  .interface-element-green-box-background-stretch,
-  .layer.interface-layer .main-column,
-  .layer.interface-layer .positioner.top .bg,
-  .layer.interface-layer .positioner.bottom .bg,
-  .game-window-positioner .inventory_wrapper .bags-navigation-bg,
-  .new-chat-window,
-  .chat-input-wrapper,
-  .chat-input-wrapper .control-wrapper .menu-card .card-list,
-  .clan .left-column,
-  .clan .right-column,
-  .clan .clan-info,
-  .clan .card-content,
-  .clan-official-page-content,
-  .clan-priv-page-content,
-  .shop-wrapper .shop-background .paper-1,
-  .shop-wrapper .shop-background .paper-2,
-  .shop-wrapper .shop-content .for-you-plug-disabled,
-  .shop-wrapper .shop-content .items-grid .label,
-  .settings-window .left-column,
-  .settings-window .right-column,
-  .settings-window .content,
-  .mails-window .content,
-  .trade-window .content,
-  .auction-window .main-column-auction,
-  .depo-window .content,
-  .window-list-edit .con,
-  .all-pages .main-wnd,
-  .matchmaking-panel .all-pages .main-wnd,
-  .skills-window .left-column,
-  .skills-window .right-column
-){
-  background-repeat:no-repeat!important;
-  background-position:center center!important;
-  background-size:cover!important;
+/* 0.7: resolution-independent HUD graphics; no layout changes. */
+html.tg-v2 body .layer.interface-layer .positioner.top .bg {
+ background: radial-gradient(ellipse at 50% 0%, #30305c 0%, transparent 65%), linear-gradient(180deg,#131b34,#090f20)!important;
 }
-
-/* inner paper/list backgrounds should not tile either */
-html.tg-v2 body :is(
-  .paper-background,
-  .background-wrapper,
-  .content-background,
-  .header-background,
-  .scroll-wrapper,
-  .scroll-pane,
-  .table-wrapper,
-  .section,
-  .section-content,
-  .inner-background,
-  .inner-content,
-  .wrapper-bg,
-  .content-wrapper
-):not(.inventory-grid-bg):not(.interface-element-item-slot-grid-stretch):not(.interface-element-one-item-slot-background-to-repeat){
-  background-repeat:no-repeat!important;
-  background-position:center center!important;
-  background-size:cover!important;
+html.tg-v2 body .layer.interface-layer .positioner.bottom .bg {
+ background: radial-gradient(ellipse at 50% 100%, #302952 0%, transparent 65%), linear-gradient(180deg,#10172b,#080e1c)!important;
 }
-
-/* keep inventory grid repeating, but only there */
-html.tg-v2.tg-inventory body :is(
-  .interface-element-item-slot-grid-stretch,
-  .interface-element-one-item-slot-background-to-repeat,
-  .game-window-positioner .inventory_wrapper .inventory-grid-bg,
-  .shop-wrapper .shop-content .shop-items.scrollable .scroll-pane
-){
-  background-repeat:repeat!important;
-  background-position:0 0!important;
-  background-size:33px 33px!important;
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container {
+ background:linear-gradient(180deg,#293b60,#10192e 55%,#0d1629)!important;
+ box-shadow:inset 0 0 0 1px #617bad,inset 0 -2px #344c78,0 5px 16px #0009!important;
 }
-
-/* avoid accidental texture repeating on HUD pieces */
-html.tg-v2.tg-hud body :is(
-  .layer.interface-layer .positioner.top .hud-container,
-  .bottom-panel-of-bottom-positioner .bottom-panel-graphic,
-  .bottom-panel-pointer-bg .pointer-exp,
-  .bottom-panel-pointer-bg .pointer-ttl,
-  .game-window-positioner .character_wrapper .stats-wrapper .header-title-wrapper .header-title
-){
-  background-repeat:no-repeat!important;
-  background-position:center center!important;
-  background-size:100% 100%!important;
+html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner .bottom-panel-graphic {
+ background:linear-gradient(180deg,#35416a 0%,#1c2948 8%,#131c35 48%,#10172b 100%)!important;
+ border-image:none!important;box-shadow:inset 0 0 0 1px #647ba8,inset 0 2px #9cb1e044!important;
 }
-
-/* text areas / chat internals should stay solid, not inherit tiled images */
-html.tg-v2 body :is(
-  .new-chat-window .chat-message-wrapper,
-  .new-chat-message,
-  .magic-input-wrapper,
-  .normal-tr > div,
-  .thin-tr > div,
-  .row,
-  .option,
-  .option-row,
-  .list-row
-){
-  background-image:none!important;
+html.tg-v2 body :is(.border-window:not(.transparent),.interface-element-border-window-frame) {
+ background:linear-gradient(180deg,#18243d,#0e172a)!important;
+ border-image:none!important;border-color:#536991!important;
+ box-shadow:inset 0 0 0 1px #7f96c5,inset 0 0 0 3px #1a2845,0 8px 24px #0009!important;
 }
+html.tg-v2 body :is(.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.cards-header-wrapper .header-background-graphic){background:linear-gradient(180deg,#293b60,#141e35)!important;border-image:none!important;}
+html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header,.interface-element-table-header-1-background,.interface-element-table-header-3-background){background:linear-gradient(180deg,#2c4067,#192743)!important;color:#e6eeff!important;}
+html.tg-v2 body .settings-window :is(.left-column,.right-column,.content,.scroll-pane){background-color:#10192d!important;}
+html.tg-v2 body .settings-window .left-column :is(.option,.row,.label,.category){color:#c4d2ec!important;}
+html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
