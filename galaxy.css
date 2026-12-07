@@ -1641,3 +1641,12 @@ html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.interface-element-
 html.tg-v2 body .tg-clean-dialog-inset.tg-clean-dialog-inset :is(.content,.content > .wrapper,.content > .container,.content > .section,.content > .content,.inner-content,.window-content,.background-wrapper,.paper-background,.content-background,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-middle-4-background,.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-background-color-3,.interface-element-background-color-4):not(:is(button,.button,.widget-button,input,.header-label-positioner,.header-label-positioner *, .button *, .widget-button *,button *)) {
  background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
 }
+
+/* 1.2.29: message dialog inset, matching the logout panel's soft blue edge. */
+html.tg-v2 body :is(.tg-message-dialog.tg-message-dialog.tg-clean-dialog-inset,.border-window.mAlert.mAlert) > .content {
+ background:#10182a!important;
+ border-color:transparent!important;
+ border-image:none!important;
+ outline:none!important;
+ box-shadow:inset 0 0 7px 2px #35486a99,inset 0 0 2px #6079a344!important;
+}

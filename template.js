@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.28
+// @version      1.2.29
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -265,7 +265,7 @@ function markCleanFooterWindows(){
   const dialog=/^(Wiadomość|Wylogowywanie|Przelogowywanie)$/i.test(text);
   if(!names.test(text)&&!dialog)continue;
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
-  if(win&&dialog){win.classList.add('tg-clean-dialog-inset');continue;}
+  if(win&&dialog){win.classList.add('tg-clean-dialog-inset');win.classList.toggle('tg-message-dialog',/^Wiadomość$/i.test(text));continue;}
   if(win)win.classList.add('tg-clean-footer-window');
  }
 }

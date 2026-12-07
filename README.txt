@@ -68,3 +68,5 @@ Test skladni, bez testu w grze.
 1.2.27: Trade window — remove redundant footer outline, preserve background and controls.
 
 1.2.28: Deposit payment and footer outlines; message and relog confirmation inset cleanup.
+
+1.2.29: Message dialog uses a dark inset with soft blue inner glow, matching logout.
