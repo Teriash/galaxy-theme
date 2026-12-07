@@ -1796,9 +1796,25 @@ html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="private
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="group"] { --tg-chat-tone:#83d9cd; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="system"] { --tg-chat-tone:#9aaac3; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="trade"] { --tg-chat-tone:#e6c27e; color:var(--tg-chat-tone)!important; }
-html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="global"] { --tg-chat-tone:#8fc9fa; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="global"] { --tg-chat-tone:#ffffff; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="local"] { --tg-chat-tone:#dce4f2; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="friends"] { --tg-chat-tone:#9fdfad; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="alliance"] { --tg-chat-tone:#b8a4ed; color:var(--tg-chat-tone)!important; }
-html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="ad"] { --tg-chat-tone:#f0ab83; color:var(--tg-chat-tone)!important; }
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="ad"] { --tg-chat-tone:#ff3333; color:var(--tg-chat-tone)!important; }
 html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind] [data-tg-chat-tone="channel"]:not(a):not(button) {color:var(--tg-chat-tone)!important;}
+
+/* 1.2.53: synchronized chat composer colours; no changes to layout or input handling. */
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="clan"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="clan"]{--tg-composer-ink:#a9b9ff;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="private"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="private"]{--tg-composer-ink:#d6a8f4;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="group"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="group"]{--tg-composer-ink:#83d9cd;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="system"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="system"]{--tg-composer-ink:#9aaac3;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="trade"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="trade"]{--tg-composer-ink:#e6c27e;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="global"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="global"]{--tg-composer-ink:#ffffff;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="local"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="local"]{--tg-composer-ink:#dce4f2;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="friends"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="friends"]{--tg-composer-ink:#9fdfad;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="alliance"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="alliance"]{--tg-composer-ink:#b8a4ed;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind="ad"],html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind="ad"]{--tg-composer-ink:#ff3333;}
+html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind][data-tg-composer-kind],
+html.tg-v2.tg-chat .chat-input-wrapper [data-tg-composer-kind][data-tg-composer-kind] :is(span,label,font,b,strong):not(a) {color:var(--tg-composer-ink)!important;}
+html.tg-v2.tg-chat .chat-input-wrapper[data-tg-composer-kind] :is(.magic-input-wrapper,.magic-input-wrapper *,input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable="true"]) {color:var(--tg-composer-ink)!important;caret-color:var(--tg-composer-ink)!important;}
+html.tg-v2.tg-chat .chat-input-wrapper :is(input,textarea)::placeholder {color:#8290a9!important;opacity:1;}

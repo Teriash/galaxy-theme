@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.52
+// @version      1.2.53
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -391,7 +391,7 @@ function tgChatPaint(row){
  if(!type){const hint=[row.className,row.getAttribute('data-channel'),row.getAttribute('data-type')].join(' ');type=Object.keys(tgChatClass).find(k=>new RegExp('(?:^|[\\s_-])(?:'+tgChatClass[k]+')(?:$|[\\s_-])','i').test(hint));}
  row.removeAttribute('data-tg-chat-kind');
  const old=row.querySelectorAll('[data-tg-chat-tone]');for(const el of old)el.removeAttribute('data-tg-chat-tone');
- if(!type)return;
+ if(!type||type==='ad')return;
  // Read native colours before applying ours. Keep red enemy names, links and special highlights.
  const base=getComputedStyle(row).color;
  const list=[];
@@ -410,6 +410,39 @@ let tgChatFrame=0;const tgChatPending=new Set();
 function tgChatQueue(node){if(!(node instanceof Element))return;const row=node.closest(tgChatRows);if(row)tgChatPending.add(row);for(const r of node.querySelectorAll(tgChatRows))tgChatPending.add(r);if(!tgChatFrame&&tgChatPending.size)tgChatFrame=requestAnimationFrame(()=>{tgChatFrame=0;for(const r of tgChatPending)if(r.isConnected)tgChatPaint(r);tgChatPending.clear();});}
 const tgChatObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){tgChatQueue(r.target.parentElement);continue;}for(const n of r.addedNodes)tgChatQueue(n.nodeType===1?n:n.parentElement);if(r.target instanceof Element&&r.target.closest(tgChatRows))tgChatQueue(r.target);}});
 tgChatObserver.observe(root,{subtree:true,childList:true,characterData:true});tgChatQueue(root);
+
+
+// 1.2.53: use the same palette for the native channel picker and composer.
+const tgComposerSelector='.chat-input-wrapper';
+function tgComposerKind(text){
+ const clean=text.trim().replace(/^\[/,'').replace(/\]$/,'').replace(/[×✕✖]$/,'').trim();
+ return tgChatTypes.find(([k,re])=>re.test('['+clean+']'))?.[0];
+}
+function tgComposerMark(el,kind){if(kind){if(el.dataset.tgComposerKind!==kind)el.dataset.tgComposerKind=kind;}else if(el.hasAttribute('data-tg-composer-kind'))el.removeAttribute('data-tg-composer-kind');}
+function tgComposerSync(){
+ for(const wrap of document.querySelectorAll(tgComposerSelector)){
+  const menu='.menu-card .card-list,.input-channel-item,.chat-config-wrapper';
+  const field='.magic-input-wrapper,input,textarea,[contenteditable="true"]';
+  const candidates=[...wrap.querySelectorAll('.control-wrapper *, .chat-channel-card, .input-channel-item')].filter(e=>e instanceof HTMLElement&&!e.closest(field));
+  let selected=null;
+  for(const el of candidates){
+   if(el.childElementCount>3)continue;
+   const kind=tgComposerKind(el.textContent);
+   if(!kind)continue;
+   if([...el.children].some(c=>tgComposerKind(c.textContent)))continue;
+   tgComposerMark(el,kind);
+   if(!el.closest(menu)&&el.getClientRects().length)selected=kind;
+  }
+  if(!selected){const current=wrap.querySelector('.input-channel-item.active,.input-channel-item.selected,[aria-selected="true"]');if(current)selected=tgComposerKind(current.textContent);}
+  tgComposerMark(wrap,selected);
+  for(const el of wrap.querySelectorAll('[data-tg-composer-kind]'))if(!tgComposerKind(el.textContent)&&!el.matches(field))tgComposerMark(el,null);
+ }
+}
+let tgComposerFrame=0;
+function tgComposerQueue(){if(!tgComposerFrame)tgComposerFrame=requestAnimationFrame(()=>{tgComposerFrame=0;tgComposerSync();});}
+const tgComposerObserver=new MutationObserver(records=>{if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest(tgComposerSelector)||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(tgComposerSelector)||n.querySelector(tgComposerSelector)));}))tgComposerQueue();});
+tgComposerObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','aria-selected','data-channel']});
+document.addEventListener('click',tgComposerQueue,true);document.addEventListener('focusin',tgComposerQueue,true);document.addEventListener('input',tgComposerQueue,true);tgComposerQueue();
 
 let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
