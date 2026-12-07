@@ -1463,3 +1463,52 @@ html.tg-v2 body div.message > div.inner:not(:is(.new-chat-window *, .chat-layer 
  -webkit-text-fill-color:#b9caff!important;
  text-shadow:0 2px 3px #050818,0 0 7px #687dcc88!important;
 }
+
+/* 1.2.15 — Otchlan: one coherent surface; no layout overrides. */
+html.tg-v2 body .matchmaking-panel.matchmaking-panel {
+ background:radial-gradient(ellipse at 50% 8%,#33305a66,transparent 70%),var(--tg-nebula) center/cover no-repeat,#10172b!important;
+ border-image:none!important; border-color:#50658f!important; border-radius:6px;
+ box-shadow:inset 0 0 0 1px #526991,0 6px 24px #0007!important;
+ color:#dce7ff!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.all-pages,.main-wnd,.matchmaking-menu,.matchmaking-menu-content,.content,.section,.scroll-pane,.scroll-wrapper,.background-wrapper,.paper-background,.content-background,.border-image) {
+ background:transparent!important; border-image:none!important; box-shadow:none!important; border-color:transparent!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-tile.matchmaking-tile {
+ background:radial-gradient(ellipse at 50% 32%,#5965bd38,transparent 72%),linear-gradient(155deg,#202c49,#10172d) border-box!important;
+ border-color:transparent!important; border-image:none!important; border-radius:7px!important;
+ box-shadow:inset 0 0 0 1px #566d9e,inset 0 0 0 3px #11192f,0 3px 12px #05081866!important;
+ color:#e4ecff!important; text-shadow:0 1px 3px #000;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-tile:hover {
+ background:radial-gradient(ellipse at 50% 30%,#7879d75c,transparent 75%),linear-gradient(155deg,#303e65,#151f3a)!important;
+ box-shadow:inset 0 0 0 1px #a0b6ef,inset 0 0 15px #8a9bff25,0 0 12px #7896ff25!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .matchmaking-tile :is(.matchmaking-tile-header-wrapper,.matchmaking-tile-header,.label,.title,.text) {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; color:#e4ecff!important;
+}
+/* Tint only menu artwork, not text, item icons or ranking content. */
+html.tg-v2 body .matchmaking-panel .matchmaking-menu .matchmaking-tile :is(img,canvas,.icon,.tile-icon,.matchmaking-tile-icon,.matchmaking-tile-image,.tile-image,.graphic) {
+ filter:hue-rotate(215deg) saturate(.72) brightness(1.16) drop-shadow(0 0 7px #8d9fff55)!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.matchmaking-menu-bottom-panel,.matchmaking-ranking .ranking-bottom-panel,.bottom-bar-wrapper,.bottom-bar) {
+ background:linear-gradient(180deg,#1d2b49,#10182d) border-box!important; border-image:none!important; border-color:transparent!important;
+ box-shadow:inset 0 0 0 1px #40577f!important; border-radius:4px;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.matchmaking-menu-bottom-panel,.ranking-bottom-panel,.bottom-bar-wrapper) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.background-wrapper,.background,.left-cap,.right-cap) {
+ background:transparent!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .warning-points {
+ background:linear-gradient(180deg,#3b315d,#241d3f)!important; border-image:none!important; border-color:#8b76b5!important;
+ box-shadow:inset 0 0 0 1px #8b76b5!important; color:#f0dcff!important;
+}
+/* Shared subpages: progress, matchmaking, ranking and result panels. */
+html.tg-v2 body :is(.matchmaking-panel.matchmaking-panel,.matchmaking-ranking.matchmaking-ranking,.matchmaking-summary.matchmaking-summary,.matchmaking-progress-stage.matchmaking-progress-stage) :is(.content-header,.section-header,.table-header,.header-background,.list-label,th,.result-panel,.price-info) {
+ background:linear-gradient(180deg,#273858,#151f35) border-box!important; border-image:none!important; border-color:#425779!important; color:#e1eaff!important; box-shadow:none!important;
+}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(td,.normal-tr > div,.thin-tr > div,.list-row) {background:#121c30!important;border-color:#2e405e!important;color:#dce7ff!important;}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.hover-tr:hover,.hover-tr:hover td,.list-row:hover) {background:#243654!important;}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel :is(.input-wrapper .default,input:not([type=checkbox]):not([type=radio]),select) {background-color:#0c1426!important;color:#e3ecff!important;border-color:#526b97!important;}
+html.tg-v2 body .matchmaking-panel.matchmaking-panel .tg-search-field {background-color:#0c1426!important;}
+html.tg-v2 body .matchmaking-progress-stage.matchmaking-progress-stage .bar-and-item-side .items-wrapper .measure {background-color:#233456!important;border-color:#526b97!important;}
+html.tg-v2 body .matchmaking-summary.matchmaking-summary :is(.summary-content,.wood-bar) {background-color:#111a30!important;border-color:#425779!important;}
