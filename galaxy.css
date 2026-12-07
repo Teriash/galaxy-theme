@@ -850,3 +850,38 @@ html.tg-v2 body .settings-window :is(.normal-tr > div,.left-column .option,.left
 html.tg-v2 body .settings-window :is(.left-column .active,.left-column .selected,.left-column .current){background-color:#263d63!important;color:#eef4ff!important;}
 html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header,.interface-element-table-header-1-background,.interface-element-table-header-3-background,th){background:#243554!important;color:#e3eaff!important;border-color:#3b5077!important;}
 html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
+
+/* 0.9: window interiors — preserve native border widths and geometry. */
+html.tg-v2 body :is(.border-window:not(.transparent),.interface-element-border-window-frame,.battle-controller .graphics .battle-border,.additional-skill-panel .graphics .additional-skill-panel-border){
+ border-image:none!important;border-color:transparent!important;
+ background:radial-gradient(ellipse at 50% 0%,#252747 0,transparent 65%) center top/100% 100px no-repeat border-box,linear-gradient(145deg,#17223b,#0d1426 65%) border-box!important;
+ box-shadow:inset 0 0 0 1px #526b9a,inset 0 0 0 3px #0a1120,inset 0 0 0 4px #293957,0 8px 24px #0009!important;
+ outline:1px solid #293957!important;outline-offset:-1px;
+}
+html.tg-v2 body :is(.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.cards-header-wrapper .header-background-graphic){
+ border-image:none!important;border-color:transparent!important;
+ background:linear-gradient(180deg,#263653,#141d33 65%,#11192c) border-box!important;
+ box-shadow:inset 0 0 0 1px #35486a,inset 0 -1px #10172a!important;
+}
+html.tg-v2 body :is(.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-middle-4-background,.interface-element-wood-box-background,.interface-element-green-box-background,.interface-element-green-box-background-stretch){
+ border-image:none!important;border-color:transparent!important;background:linear-gradient(150deg,#151e35,#10172a) border-box!important;box-shadow:inset 0 0 0 1px #293957!important;
+}
+html.tg-v2 body :is(.interface-element-grid-border,.interface-element-grid-border-light){outline-color:#344665!important;box-shadow:inset 0 0 0 1px #344665!important;}
+html.tg-v2 body :is(.interface-element-table-3,.interface-element-table-td-3-border,.interface-element-table-header-3-border){border-color:#303f5d!important;}
+html.tg-v2 body :is(.interface-element-header-3,.drop-down-menu-section .type-header){background:#1b2943!important;color:#dbe5fa!important;border-color:#344665!important;}
+html.tg-v2 body .drop-down-menu-section .content-wrapper .item-category-wrapper .drop-down-menu-item{background:linear-gradient(90deg,#1c2943,#141e32)!important;color:#bdcbe5!important;border-color:#344665!important;box-shadow:inset 0 -1px #263650!important;}
+html.tg-v2 body .drop-down-menu-section .content-wrapper .item-category-wrapper .drop-down-menu-item.selected{background:linear-gradient(90deg,#35486e,#1b2844)!important;color:#f0f4ff!important;box-shadow:inset 2px 0 #9ab6ff!important;}
+html.tg-v2 body .settings-window :is(.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-middle-4-background){border-color:transparent!important;background:linear-gradient(180deg,#1e2b45,#131c30) border-box!important;}
+html.tg-v2 body .settings-window :is(.normal-tr > div,.left-column .option,.left-column .row,.left-column .label,.left-column .category){background-color:#18233a!important;color:#c5d3eb!important;border-color:#2d3b55!important;}
+html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header,th){background:#202d47!important;color:#e3eaff!important;border-color:#354665!important;}
+html.tg-v2 body :is(.interface-element-active-card-border-image,.interface-element-active-card-background,.interface-element-active-card-background-stretch,.interface-element-card-background,.interface-element-card-background-stretch){border-image:none!important;border-color:transparent!important;background:linear-gradient(180deg,#243452,#131c32) border-box!important;box-shadow:inset 0 0 0 1px #3a4b70!important;}
+html.tg-v2 body :is(.interface-element-active-card-border-image,.interface-element-active-card-background,.interface-element-active-card-background-stretch){box-shadow:inset 0 0 0 1px #657fac,inset 0 -2px #839ed4!important;}
+html.tg-v2 body .clan :is(.left-column,.right-column,.clan-info,.card-content,.clan-treasury-content){background:#111a2d!important;color:#dce7ff!important;}
+html.tg-v2 body .clan .clan-info :is(.clan-name,.clan-name .name){color:#e0e9ff!important;}
+html.tg-v2 body .clan :is(.clan-treasury-content,.clan-manage-content,.clan-members-content,.clan-list-content,.clan-info-content) :is(td,th){border-color:#303f5d!important;}
+html.tg-v2 body .clan :is(.clan-treasury-content,.clan-manage-content,.clan-members-content,.clan-list-content,.clan-info-content) th{background:#202c47!important;color:#dce7ff!important;}
+html.tg-v2 body .skills-window :is(.list-label-wrapper,.points-header-wrapper,.skills-points-wrapper,.list-label,.bottom-part){border-image:none!important;border-color:transparent!important;background:linear-gradient(180deg,#202c47,#131c30) border-box!important;}
+html.tg-v2 body .skills-window :is(.left-column,.right-column,.description-wrapper){background:#111a2d!important;}
+html.tg-v2 body .border-window :is(.interface-element-vertical-wood){background:linear-gradient(90deg,#101728,#344665,#101728) center/3px 100% no-repeat border-box!important;border-color:transparent!important;}
+html.tg-v2 body .border-window :is(.interface-element-line-1-background){background:linear-gradient(90deg,transparent,#526b9a,transparent) center/100% 1px no-repeat border-box!important;border-color:transparent!important;}
+/* Native checkbox glyphs, item images, clan artwork and status colours remain intact. */
