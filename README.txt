@@ -76,3 +76,5 @@ Test skladni, bez testu w grze.
 1.2.32: Message dialog inset glow; select visible surface, including decorative siblings.
 
 1.2.34: rollback to 1.2.32; top HUD background and shadow only.
+
+1.2.35: Astral HUD artwork; no layout changes.
