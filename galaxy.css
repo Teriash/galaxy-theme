@@ -1079,19 +1079,6 @@ html.tg-v2 body .clan-treasury-content :is(td,th,.row,.normal-tr>div,.thin-tr>di
   background-clip:padding-box!important;
 }
 
-/* 1.0.3 — compact title, text centered independently */
-html.tg-v2 body .border-window .header-label-positioner .header-label {
-  width:fit-content!important; min-width:0!important; max-width:100%!important;
-  display:block!important; padding:0 20px!important; box-sizing:content-box!important;
-  margin-inline:auto!important; overflow:visible!important;
-}
-html.tg-v2 body .border-window .header-label-positioner .header-label .text {
-  display:table-cell!important; vertical-align:middle!important; text-align:center!important;
-  position:relative!important; inset:auto!important; margin:0!important; padding:0!important;
-  width:max-content!important; max-width:none!important; height:30px!important;
-  line-height:30px!important; white-space:nowrap!important; overflow:visible!important;
-  text-overflow:clip!important; transform:none!important;
-}
 /* Shared header sprites: paint under their existing border widths, without inner rectangles. */
 html.tg-v2 body .clan-treasury-content :is(.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.header-background,.content-header,.header-wrapper,.table-header,[class*="header-left"],[class*="header-right"],[class*="header-middle"],[class*="left-cap"],[class*="right-cap"]){
  background:linear-gradient(180deg,#243452,#111b30) border-box!important; background-origin:border-box!important; background-clip:border-box!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important;
@@ -1110,3 +1097,30 @@ html.tg-v2 body .clan :is(.interface-element-header-1-background,.interface-elem
 }
 html.tg-v2 body .clan .tg-header-piece {background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;}
 html.tg-v2 body .clan .tg-header-surface {background:linear-gradient(180deg,#23334f,#131d31) border-box!important; box-shadow:inset 0 -1px #344767!important; border-image:none!important; border-color:transparent!important;}
+
+/* 1.0.4: separate full-width layout from compact title artwork. */
+html.tg-v2 body .border-window .header-label-positioner .header-label.header-label {
+  background:transparent!important; border-image:none!important; border-color:transparent!important;
+  box-shadow:none!important; outline:none!important;
+  display:flex!important; justify-content:center!important; align-items:center!important;
+  padding:0!important; min-width:0!important; max-width:none!important;
+  overflow:visible!important;
+}
+html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  flex:0 0 auto!important; width:max-content!important; min-width:0!important; max-width:none!important;
+  box-sizing:content-box!important; padding:0 16px!important; margin:0!important;
+  position:relative!important; inset:auto!important; transform:none!important;
+  height:28px!important; line-height:normal!important; text-align:center!important;
+  white-space:nowrap!important; overflow:visible!important; text-overflow:clip!important;
+  background:var(--tg-header) center/100% 100% no-repeat!important;
+  border:0!important; border-radius:3px!important;
+  box-shadow:inset 0 0 0 1px #647eaf,0 2px 6px #0006!important;
+}
+html.tg-v2 body .border-window .header-label-positioner .header-label.header-label :is(.left-decor,.right-decor){visibility:hidden!important; position:absolute!important; pointer-events:none!important;}
+html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::before,
+html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::after {
+ content:''; position:absolute; top:50%; width:30px; height:1px; pointer-events:none;
+ background:linear-gradient(90deg,transparent,#789bd7); right:100%;
+}
+html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::after {right:auto;left:100%;background:linear-gradient(90deg,#789bd7,transparent);}
