@@ -635,8 +635,6 @@ html.tg-v2 body :is(
   .settings-window .content,
   .settings-window .content > .scroll-wrapper,
   .settings-window .content > .scroll-wrapper > .scroll-pane,
-  .scroll-wrapper > .scroll-pane,
-  .scroll-pane,
   .clan .right-column,
   .clan .left-column,
   .clan .clan-info,
@@ -769,67 +767,14 @@ html.tg-v2 body .clan :is(.left-column .scroll-pane,.right-column .scroll-pane,.
   background:#10192f!important;
 }
 
-/* top center HUD redesign */
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .bg{background:transparent!important;}
+/* 0.5: visual-only HUD; preserve native layout and currency sprites */
 html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container{
-  position:relative!important;
-  overflow:visible!important;
-  background:
-    radial-gradient(circle at 50% -10%,rgba(165,196,255,.22),transparent 38%),
-    linear-gradient(180deg,rgba(30,45,79,.98),rgba(16,24,43,.98))!important;
-  border-image:none!important;
-  border:1px solid #6f89be!important;
-  border-radius:16px!important;
-  box-shadow:0 14px 32px #000a,inset 0 1px 0 #cfdcff22,0 0 0 1px #1c2d4d!important;
-  backdrop-filter:blur(5px);
-  padding-top:2px!important;
+ background:radial-gradient(ellipse at 50% 0%,#31446d,#111a30 75%)!important;
+ border-image:none!important;
+ border-radius:0 0 12px 12px!important;
+ box-shadow:inset 0 0 0 1px #617bad,0 5px 16px #0009!important;
 }
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container::before{
-  content:"";
-  position:absolute;
-  inset:1px;
-  border-radius:14px;
-  pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 32%);
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container::after{
-  content:"";
-  position:absolute;
-  left:18px; right:18px; top:-1px; height:1px;
-  background:linear-gradient(90deg,transparent,rgba(167,192,255,.9),transparent);
-  pointer-events:none;
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.main-column,.center-column,.left-column,.right-column){
-  background:transparent!important;
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is([class*="nick"],[class*="hero-name"],[class*="name"]){
-  color:#fff3a8!important;
-  text-shadow:0 1px 4px #000,0 0 10px #d0c06b33!important;
-  font-weight:700!important;
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is([class*="map"],[class*="coord"],[class*="location"],[class*="world"],[class*="server"]){
-  color:#d8e6ff!important;
-  text-shadow:0 1px 3px #000!important;
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.herogold,.herocredits,[class*="gold"],[class*="credit"],[class*="currency"]){
-  background:linear-gradient(180deg,#0c162c,#111d36)!important;
-  border-image:none!important;
-  border:1px solid #5b76a8!important;
-  border-radius:10px!important;
-  box-shadow:inset 0 1px 0 #dfe9ff14, 0 4px 10px #0007!important;
-  color:#edf3ff!important;
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.add-btn,.plus,.increase,.decrease,[class*="plus"],[class*="minus"]){
-  background:linear-gradient(180deg,#4066a4,#22355c)!important;
-  border-image:none!important;
-  border:1px solid #8caae4!important;
-  border-radius:8px!important;
-  box-shadow:0 2px 8px #0007,inset 0 1px 0 #dce8ff33!important;
-}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.add-btn,.plus,.increase,.decrease,[class*="plus"],[class*="minus"]):hover{filter:brightness(1.15)!important;}
-html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.separator,.divider,.diamond,.ornament,[class*="separator"],[class*="decor"]){
-  filter:drop-shadow(0 0 6px #9eb7ff55)!important;
-}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container :is(.herogold,.herocredits){background:#0b1428!important;box-shadow:inset 0 0 0 1px #526890!important;border-radius:4px;}
 
 /* top buttons and icon wrappers */
 html.tg-v2 body :is(.main-buttons-container,.main-buttons-container > div,.top-buttons,.right-buttons,.left-buttons){background:transparent!important;}
@@ -843,7 +788,10 @@ html.tg-v2.tg-hud body .bottom-panel-of-bottom-positioner :is(.slots .usable-slo
   border-radius:6px!important;
   overflow:hidden!important;
 }
-html.tg-v2 body :is(.interface-element-item-slot-grid-stretch,.inventory-grid-bg,.bags-navigation-bg){background-size:33px 33px!important;}
+
 
 /* make stray old light backgrounds disappear */
 html.tg-v2 body :is(.white-background,.beige-background,.light-background,.paper,.sheet){background:#10192f!important;color:#e6edff!important;}
+
+/* Restore native-aligned inventory grid from 0.3. */
+html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
