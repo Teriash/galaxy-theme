@@ -1017,3 +1017,90 @@ html.tg-v2 body :is(.skills-window .bottom-part,.clan .bottom-bar,.clan-treasury
   border-image:none!important;
   color:#edf3ff!important;
 }
+
+
+/* Galaxy 1.0.1 — header title fit and clan treasury polish */
+/* top window titles: wider label + no clipping */
+html.tg-v2 body :is(.header-label-positioner,.trade-window header .h_positioner){
+  overflow:visible!important;
+}
+html.tg-v2 body :is(.header-label-positioner .header-label,.trade-window header .h_background .middle){
+  min-width:132px!important;
+  max-width:none!important;
+  width:auto!important;
+  box-sizing:border-box!important;
+  padding-left:18px!important;
+  padding-right:18px!important;
+}
+html.tg-v2 body :is(.header-label-positioner .header-label .text,.trade-window header .h_content){
+  max-width:none!important;
+  width:auto!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+  padding-left:14px!important;
+  padding-right:14px!important;
+  font-size:14px!important;
+  line-height:1.15!important;
+}
+/* a bit more room specifically for short titles like Klany / Umiejętności */
+html.tg-v2 body :is(.header-label-positioner .header-label){
+  min-width:146px!important;
+}
+
+/* section headers in treasury / tables must fill full width including ends */
+html.tg-v2 body .clan-treasury-content :is(
+  .interface-element-table-header-1-background,
+  .interface-element-table-header-3-background,
+  .interface-element-header-1-background,
+  .interface-element-header-1-background-stretch,
+  .interface-element-header-2-background,
+  .interface-element-header-2-background-stretch,
+  .interface-element-bottom-bar-background,
+  .interface-element-bottom-bar-background-stretch,
+  .header-background,
+  .content-header,
+  .header-wrapper,
+  .table-header,
+  .cards-header-wrapper .header-background-graphic
+){
+  background:linear-gradient(180deg,#24365a,#121c31)!important;
+  background-color:#1d2c48!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  border-image:none!important;
+  box-shadow:inset 0 0 0 1px #425a86!important;
+}
+html.tg-v2 body .clan-treasury-content :is([class*="header-left"],[class*="header-right"],[class*="header-middle"],[class*="table-header-left"],[class*="table-header-right"],[class*="table-header-middle"],[class*="left-cap"],[class*="right-cap"]) {
+  background:linear-gradient(180deg,#24365a,#121c31)!important;
+  background-color:#1d2c48!important;
+  border-image:none!important;
+}
+
+/* clan outfit preview: split top stage and bottom info area cleanly */
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) {
+  background:#0f1830!important;
+  border:1px solid #536d9f!important;
+  box-shadow:inset 0 0 0 1px #223558, inset 0 0 30px #0007!important;
+}
+/* top viewport / stage */
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) :is(.top,.viewport,.scene,.view,.preview-top,.outfit-view,.showcase-view,.character-preview,.model-wrapper,.render-wrapper,.image-wrapper,.outfit-wrapper){
+  background:var(--tg-clan-stage) center/cover no-repeat!important;
+  border-image:none!important;
+}
+/* bottom info area should be dark and not reuse stage art */
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) :is(.bottom,.footer,.info,.info-wrapper,.content,.preview-bottom,.controls,.buttons-wrapper){
+  background:linear-gradient(180deg,#16233f,#0f1830)!important;
+  background-image:none!important;
+  border-image:none!important;
+}
+/* ensure nested backgrounds inside preview don't flip/mismatch */
+html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) :is(.background,.background-wrapper,.paper-background,.content-background,.scroll-pane){
+  background:transparent!important;
+  background-image:none!important;
+}
+
+/* generic treasury rows / fields */
+html.tg-v2 body .clan-treasury-content :is(td,th,.row,.normal-tr>div,.thin-tr>div,.table-wrapper,.section,.section-content,.left-column,.right-column,.scroll-wrapper,.scroll-pane){
+  background-clip:padding-box!important;
+}
