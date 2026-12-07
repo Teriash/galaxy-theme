@@ -982,22 +982,10 @@ html.tg-v2 body .clan-treasury-content :is(.scroll-wrapper,.scroll-pane,.backgro
 }
 
 /* clan outfit / costume preview area */
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"],[class*="cloth"],[class*="skin"]){
-  background:var(--tg-clan-stage) center/cover no-repeat!important;
-  border-image:none!important;
-  border:1px solid #536d9f!important;
-  box-shadow:inset 0 0 0 1px #223558, inset 0 0 40px #0008!important;
-}
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"],[class*="cloth"],[class*="skin"]) :is(.background,.background-wrapper,.paper-background,.content-background){
-  background:transparent!important;
-  background-image:none!important;
-}
+
+
 /* specific brown lower panel fix */
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) .bottom,
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) .content,
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) .scroll-pane{
-  background:transparent!important;
-}
+
 
 /* buttons/inputs inside clan treasury and skills */
 html.tg-v2 body :is(.clan-treasury-content,.skills-window,.settings-window) :is(input[type="text"],input[type="number"],textarea,.default,.magic-input-wrapper,select){
@@ -1078,29 +1066,41 @@ html.tg-v2 body .clan-treasury-content :is([class*="header-left"],[class*="heade
 }
 
 /* clan outfit preview: split top stage and bottom info area cleanly */
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) {
-  background:#0f1830!important;
-  border:1px solid #536d9f!important;
-  box-shadow:inset 0 0 0 1px #223558, inset 0 0 30px #0007!important;
-}
+
 /* top viewport / stage */
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) :is(.top,.viewport,.scene,.view,.preview-top,.outfit-view,.showcase-view,.character-preview,.model-wrapper,.render-wrapper,.image-wrapper,.outfit-wrapper){
-  background:var(--tg-clan-stage) center/cover no-repeat!important;
-  border-image:none!important;
-}
+
 /* bottom info area should be dark and not reuse stage art */
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) :is(.bottom,.footer,.info,.info-wrapper,.content,.preview-bottom,.controls,.buttons-wrapper){
-  background:linear-gradient(180deg,#16233f,#0f1830)!important;
-  background-image:none!important;
-  border-image:none!important;
-}
+
 /* ensure nested backgrounds inside preview don't flip/mismatch */
-html.tg-v2 body .clan-treasury-content :is([class*="outfit"],[class*="dress"],[class*="preview"],[class*="showcase"]) :is(.background,.background-wrapper,.paper-background,.content-background,.scroll-pane){
-  background:transparent!important;
-  background-image:none!important;
-}
+
 
 /* generic treasury rows / fields */
 html.tg-v2 body .clan-treasury-content :is(td,th,.row,.normal-tr>div,.thin-tr>div,.table-wrapper,.section,.section-content,.left-column,.right-column,.scroll-wrapper,.scroll-pane){
   background-clip:padding-box!important;
 }
+
+/* 1.0.2 — title alignment and unified treasury header surfaces */
+html.tg-v2 body .border-window .header-label-positioner .header-label {
+ display:flex!important; align-items:center!important; justify-content:center!important;
+ text-align:center!important; padding:0 18px!important; min-width:146px!important;
+ width:max-content!important; overflow:visible!important;
+}
+html.tg-v2 body .border-window .header-label-positioner .header-label .text {
+ position:static!important; display:block!important; flex:0 0 auto!important;
+ margin:0!important; padding:0!important; width:auto!important; height:auto!important;
+ max-width:none!important; line-height:1.2!important; text-align:center!important;
+ overflow:visible!important; white-space:nowrap!important; text-overflow:clip!important;
+ transform:none!important;
+}
+html.tg-v2 body .border-window .header-label-positioner .header-label :is(.left-decor,.right-decor){position:absolute!important; top:50%!important; transform:translateY(-50%)!important;}
+/* Shared header sprites: paint under their existing border widths, without inner rectangles. */
+html.tg-v2 body .clan-treasury-content :is(.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.header-background,.content-header,.header-wrapper,.table-header,[class*="header-left"],[class*="header-right"],[class*="header-middle"],[class*="left-cap"],[class*="right-cap"]){
+ background:linear-gradient(180deg,#243452,#111b30) border-box!important; background-origin:border-box!important; background-clip:border-box!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important;
+}
+html.tg-v2 body .clan-treasury-content :is(.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.header-background,.content-header,.header-wrapper,.table-header) :is(.interface-element-table-header-1-background,.interface-element-table-header-3-background,.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.header-background,.header-wrapper,[class*="header-left"],[class*="header-right"],[class*="header-middle"],[class*="left-cap"],[class*="right-cap"]){background:transparent!important;box-shadow:none!important;border-color:transparent!important;}
+/* Dedicated scene only on the marked outer outfit card; no borders or art on individual sprites. */
+html.tg-v2 body .clan-treasury-content .tg-clan-stage-card {
+ background:var(--tg-clan-stage) center top / 100% var(--tg-stage-height,132px) no-repeat, linear-gradient(#101a30,#10182b)!important;
+ border-image:none!important; box-shadow:inset 0 0 0 1px #34476a!important;
+}
+html.tg-v2 body .clan-treasury-content .tg-clan-stage-card :is(.background,.background-wrapper,.paper-background,.content-background,.scroll-pane,.outfit-wrapper,.preview-top,.outfit-view,.scene,.viewport){background:transparent!important;box-shadow:none!important;border-color:transparent!important;}
