@@ -1,0 +1,321 @@
+/* Teriash Galaxy 0.2 — original visuals; only NI selectors */
+html.tg-v2 { --tg-accent:#9ab6ff; --tg-edge:#51668d; --tg-text:#e2eaff; --tg-shadow:0 3px 14px #0008, 0 0 8px #7497ff25; }
+html.tg-v2.tg-no-glow { --tg-shadow:0 3px 10px #0008; }
+html.tg-v2 :is(.border-window:not(.transparent), .interface-element-border-window-frame, .battle-controller .graphics .battle-border, .additional-skill-panel .graphics .additional-skill-panel-border) {
+  background: var(--tg-nebula) center / 360px auto repeat !important;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--tg-edge), inset 0 0 0 3px #11192f, var(--tg-shadow) !important;
+  color: var(--tg-text) !important;
+}
+
+html.tg-v2 :is(.border-window:not(.transparent) > .content) {
+  background-color: #10172b !important;
+  box-shadow: inset 0 0 12px #080b1b66;
+}
+
+html.tg-v2 :is(.border-window:not(.transparent) .header-label-positioner .header-label, .interface-element-border-window-header-middle, .trade-window header .h_background .middle) {
+  background: var(--tg-header) center / 100% 100% no-repeat !important;
+  box-shadow: inset 0 -1px var(--tg-edge);
+}
+
+html.tg-v2 :is(.header-label-positioner .header-label .text, .trade-window header .h_content) {
+  color: var(--tg-text) !important;
+  text-shadow: 0 1px 3px #000, 0 0 7px #809fff55 !important;
+}
+
+html.tg-v2 :is(.header-label .left-decor, .header-label .right-decor, .trade-window header .h_background .left, .trade-window header .h_background .right) {
+  filter: hue-rotate(25deg) saturate(.65) brightness(1.15);
+}
+
+html.tg-v2 :is(.border-window.transparent .border-image, .dialogue-window .border-image, .interface-element-box-shadow-transparent-window) {
+  background: #10172bd9 !important;
+  box-shadow: inset 0 0 0 1px var(--tg-edge), 0 4px 14px #0007 !important;
+  border-radius: 6px;
+}
+
+html.tg-v2 :is(.layer.interface-layer .main-column, .layer.interface-layer .positioner.top .bg, .layer.interface-layer .positioner.bottom .bg) {
+  background-color: #11182a !important;
+  background-image: var(--tg-nebula) !important;
+  background-size: 360px auto !important;
+}
+
+html.tg-v2 :is(.widget-button:not(.green):not(.red):not(.blue):not(.orange):not(.purple):not(.violet):not(.transparent), .button:not(.green):not(.red):not(.disabled):not(.disable), .card-button-test, .chat-input-wrapper .control-wrapper .menu-card) {
+  background-color: #253456 !important;
+  background-image: var(--tg-button) !important;
+  background-size: 100% 100% !important;
+  color: var(--tg-text) !important;
+  box-shadow: inset 0 0 0 1px #526791 !important;
+  border-radius: 4px;
+}
+
+html.tg-v2 :is(.widget-button:hover:not(.disabled), .button:hover:not(.disabled):not(.disable), .card-button-test:hover) {
+  filter: brightness(1.22);
+  box-shadow: inset 0 0 0 1px var(--tg-accent), var(--tg-shadow) !important;
+}
+
+html.tg-v2 :is(.widget-button.window-is-open, .widget-button.pressed, .card-button-test.active, .one-build.active, .one-handheld-build.active) {
+  box-shadow: inset 0 0 0 1px var(--tg-accent), inset 0 0 10px #819fff44 !important;
+}
+
+html.tg-v2 :is(.close-button-corner-decor .close-button, .search-component .search-x, .ni-input .clear-cross) {
+  filter: drop-shadow(0 0 3px #a0bbff88);
+}
+
+html.tg-v2 :is(.scroll-wrapper .scrollbar-wrapper .track) {
+  background: #0b1120 !important;
+  box-shadow: inset 0 0 0 1px #283857;
+  border-radius: 5px;
+}
+
+html.tg-v2 :is(.scroll-wrapper .scrollbar-wrapper .track .handle) {
+  background: var(--tg-track) center / 100% 100% !important;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #7890bc;
+}
+
+html.tg-v2 :is(.scroll-wrapper .scrollbar-wrapper .track .handle:hover) {
+  filter: brightness(1.4);
+}
+
+html.tg-v2.tg-inventory :is(.game-window-positioner .inventory_wrapper .inventory-grid-bg, .game-window-positioner .inventory_wrapper .bags-navigation-bg) {
+  background-color: #111a30 !important;
+  background-image: var(--tg-nebula) !important;
+  background-size: 320px auto !important;
+  box-shadow: inset 0 0 0 1px var(--tg-edge);
+}
+
+html.tg-v2.tg-inventory :is(.equipment-wrapper-outline .equipment-outline-1, .equipment-wrapper-outline .equipment-outline-2, .equipment-wrapper-outline .equipment-outline-3, .equipment-wrapper-outline .equipment-outline-4) {
+  filter: grayscale(.85) sepia(.2) hue-rotate(165deg) saturate(1.6);
+}
+
+html.tg-v2.tg-inventory :is(.interface-element-equipment .eq-slot, .interface-element-equipment-with-additional-bag .eq-slot, .inventory-grid .item, .depo .grid .item, .bag-slot-wrapper, .loot-window .items-wrapper .loot-item-wrapper .slot) {
+  box-shadow: inset 0 0 0 1px #6077a466, inset 0 0 5px #050a1a66;
+  border-radius: 3px;
+}
+
+html.tg-v2.tg-inventory :is(.interface-element-equipment .eq-slot .eq-cl, .interface-element-equipment-with-additional-bag .eq-slot .eq-cl, .interface-element-bag-eq-icon-background) {
+  background-color: #17213a !important;
+  box-shadow: inset 0 0 0 1px #50628a;
+}
+
+html.tg-v2.tg-inventory :is(.inventory-grid .item:hover, .depo .grid .item:hover, .eq-slot:hover) {
+  outline: 1px solid var(--tg-accent);
+  outline-offset: -1px;
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-item-type="unique"], .t_item[data-item-type="unique"], .tip-wrapper[data-item-type="t-uni"], .t_item[data-item-type="t-uni"], .tip-wrapper[data-item-type="t-uniupg"], .t_item[data-item-type="t-uniupg"]) {
+  --tg-rarity: #d7b14e;
+  box-shadow: inset 0 0 0 1px #d7b14e, 0 3px 14px #000a !important;
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-item-type="heroic"], .t_item[data-item-type="heroic"], .tip-wrapper[data-item-type="t-her"], .t_item[data-item-type="t-her"]) {
+  --tg-rarity: #66b5ff;
+  box-shadow: inset 0 0 0 1px #66b5ff, 0 3px 14px #000a !important;
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-item-type="legendary"], .t_item[data-item-type="legendary"], .tip-wrapper[data-item-type="t-leg"], .t_item[data-item-type="t-leg"]) {
+  --tg-rarity: #ff903c;
+  box-shadow: inset 0 0 0 1px #ff903c, 0 3px 14px #000a !important;
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-item-type="artefact"], .t_item[data-item-type="artefact"], .tip-wrapper[data-item-type="t-art"], .t_item[data-item-type="t-art"]) {
+  --tg-rarity: #ce8aff;
+  box-shadow: inset 0 0 0 1px #ce8aff, 0 3px 14px #000a !important;
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-item-type="upgraded"], .t_item[data-item-type="upgraded"], .tip-wrapper[data-item-type="t-upgraded"], .t_item[data-item-type="t-upgraded"]) {
+  --tg-rarity: #70dca0;
+  box-shadow: inset 0 0 0 1px #70dca0, 0 3px 14px #000a !important;
+}
+
+html.tg-v2.tg-tips :is(.t_item .content, .tip-wrapper .content) {
+  background-color: #10182a !important;
+  border-radius: 5px;
+  color: var(--tg-text);
+  box-shadow: inset 0 0 0 1px var(--tg-rarity,var(--tg-edge));
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-type=t_item] .item-head, .t_item[data-type=t_item] .item-head) {
+  background: var(--tg-header) center / 100% 100% !important;
+  box-shadow: inset 0 -1px var(--tg-rarity,var(--tg-edge));
+}
+
+html.tg-v2.tg-tips :is(.tip-wrapper[data-type=t_item] .item-tip-section, .t_item[data-type=t_item] .item-tip-section) {
+  border-color: #50628a80 !important;
+}
+
+html.tg-v2.tg-chat :is(.new-chat-window, .chat-input-wrapper, .chat-input-wrapper .control-wrapper .menu-card .card-list) {
+  background-color: #10182be8 !important;
+  box-shadow: inset 0 0 0 1px #40537888;
+}
+
+html.tg-v2.tg-chat :is(.new-chat-window .chat-message-wrapper) {
+  border-color: #354468 !important;
+}
+
+html.tg-v2.tg-chat :is(.new-chat-message:nth-of-type(even)) {
+  background-color: #839cff09;
+}
+
+html.tg-v2.tg-chat :is(.new-chat-message:hover) {
+  background-color: #829bff16;
+}
+
+html.tg-v2.tg-chat :is(.chat-channel-card-wrapper .chat-channel-card) {
+  background: var(--tg-button) center / 100% 100% !important;
+  box-shadow: inset 0 -2px #475a84;
+}
+
+html.tg-v2.tg-chat :is(.chat-channel-card-wrapper .chat-channel-card.active) {
+  box-shadow: inset 0 -2px var(--tg-accent), inset 0 0 8px #849dff44 !important;
+}
+
+html.tg-v2.tg-chat :is(.chat-input-wrapper .magic-input-wrapper, .layer.chat-layer .magic-input-wrapper) {
+  background-color: #0d1426 !important;
+  border-color: #51648e !important;
+  caret-color: var(--tg-accent);
+}
+
+html.tg-v2.tg-chat :is(.chat-input-wrapper .magic-input-wrapper:focus-within) {
+  box-shadow: inset 0 0 0 1px var(--tg-accent);
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .bottom-panel-graphic) {
+  background: var(--tg-hud) center / 100% 100% no-repeat !important;
+  box-shadow: inset 0 0 0 1px var(--tg-edge);
+  border-radius: 8px;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .hp-indicator-wrapper) {
+  box-shadow: 0 0 0 1px #829ac8, 0 0 0 4px #1d2c49, 0 0 14px #708fff45 !important;
+  border-radius: 50%;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .glass) {
+  filter: hue-rotate(12deg) saturate(.8);
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .exp-bar-wrapper .exp-progress .progress) {
+  background: #080f20 !important;
+  box-shadow: inset 0 0 0 1px #53678f;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .exp-bar-wrapper .exp-progress.left .progress .inner) {
+  background: linear-gradient(90deg,#495acb,#87bbff) !important;
+  box-shadow: inset 0 1px #dce8ff55;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .exp-bar-wrapper .exp-progress.right .progress .inner) {
+  background: linear-gradient(90deg,#7960b3,#b7a3ef) !important;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .exp-bar-wrapper .exp-progress .progress.noexp .inner) {
+  background: #646a7b !important;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-pointer-bg .pointer-exp-graphic, .bottom-panel-pointer-bg .pointer-ttl-graphic, .bottom-panel-of-bottom-positioner .lagmeter) {
+  background: var(--tg-button) center / 100% 100% !important;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .battle-bars-wrapper .battle-bar .background, .bottom-panel-of-bottom-positioner .battle-bars-wrapper .battle-bar .bar-overflow) {
+  background: #10192d !important;
+  box-shadow: inset 0 0 0 1px #6375a0;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .battle-bars-wrapper .battle-bar.mana .bar-overflow .inner) {
+  background: linear-gradient(90deg,#2858a1,#7cb9ff) !important;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .battle-bars-wrapper .battle-bar.energy .bar-overflow .inner) {
+  background: linear-gradient(90deg,#b98431,#f7d986) !important;
+}
+
+html.tg-v2.tg-hud :is(.bottom-panel-of-bottom-positioner .slots .usable-slot, .bottom-panel-of-bottom-positioner .skill-usable-slots .after-use-skill) {
+  box-shadow: inset 0 0 0 1px #7088b8, inset 0 0 6px #0008;
+  border-radius: 3px;
+}
+
+html.tg-v2.tg-map :is(.mini-map-controller, .layer.interface-layer .mini-map .mini-map-map .mini-local-map .hide-more .border-wrapper) {
+  border-color: var(--tg-edge) !important;
+  box-shadow: 0 0 0 1px #526a97, 0 3px 12px #0008;
+}
+
+html.tg-v2.tg-map :is(.map-name) {
+  color: #dce7ff !important;
+  text-shadow: 0 1px 3px #000;
+}
+
+html.tg-v2 :is(.loot-window .items-wrapper .loot-item-wrapper, .mails-window .mail-column .scroll-wrapper .scroll-pane .one-mail-wraper, .auction-window .main-column-auction .auction-search-item, .trade-window .content .other-watch-item, .trade-window .content .hero-show-item, .one-addon-on-list, .one-handheld-build, .one-build, .matchmaking-tile, .wanted-player) {
+  background-color: #19233b !important;
+  box-shadow: inset 0 0 0 1px #475b824d;
+  border-radius: 3px;
+}
+
+html.tg-v2 :is(.loot-window .items-wrapper .loot-item-wrapper:hover, .one-addon-on-list:hover, .one-handheld-build:hover, .matchmaking-tile:hover, .auction-window .hover-td:hover, .clan-list-content table .hover:hover) {
+  background-color: #263757 !important;
+}
+
+html.tg-v2 :is(.loot-window .items-wrapper .loot-item-wrapper.yours) {
+  box-shadow: inset 0 0 0 1px #6cc99a !important;
+}
+
+html.tg-v2 :is(.loot-window .info, .loot-window .bottom-bar-wrapper .bottom-bar, .battle-summary .bottom-bar-wrapper .bottom-bar, .mails-window .content-header, .mails-window .footer, .divide-panel .left-column .left-column-header, .quest-box .info-wrapper .quest-title-wrapper, .shop-wrapper .shop-content .items-grid .label) {
+  background-color: #23304b !important;
+  border-color: var(--tg-edge) !important;
+}
+
+html.tg-v2 :is(.shop-wrapper .shop-background .paper-1, .shop-wrapper .shop-background .paper-2) {
+  background: var(--tg-nebula) center / 260px auto !important;
+}
+
+html.tg-v2 :is(.battle-controller .battle-content .time-wrapper .time-progress-bar .time-inner, .battle-controller .time .time-inner) {
+  background: linear-gradient(90deg,#4c71bf,#9bccff) !important;
+}
+
+html.tg-v2 :is(.trade-window .content .gold-left, .trade-window .content .gold-right, .trade-window .content .credits-left, .trade-window .content .credits-right) {
+  background-color: #121b2f !important;
+  border-color: #526389 !important;
+}
+
+html.tg-v2 :is(.c-table table th, .hunting-statistics-table th, .hunting-statistics-table-header th) {
+  background-color: #253451 !important;
+  border-color: #526389 !important;
+}
+
+html.tg-v2 :is(.c-table table td, .hunting-statistics-table td, .hunting-statistics-table-header td) {
+  border-color: #3a4b70 !important;
+}
+
+html.tg-v2 :is(.extended-stats .scroll-pane h3, .skills-window .left-column .list-label-wrapper .list-label .label) {
+  color: var(--tg-accent) !important;
+  border-color: var(--tg-edge) !important;
+}
+
+html.tg-v2 :is(.skill .icon-background, .skill .val-background) {
+  background-color: #1b2945 !important;
+  box-shadow: inset 0 0 0 1px #526a97;
+}
+
+html.tg-v2 :is(.skill.chosen .icon-background) {
+  box-shadow: inset 0 0 0 1px var(--tg-accent), 0 0 6px #789aff66 !important;
+}
+
+html.tg-v2 :is(.popup-menu, .dropdown-menu .menu-wrapper .wrapper .bck-wrapper, .chat-input-wrapper .control-wrapper .chat-config-wrapper) {
+  background-color: #111a2e !important;
+  box-shadow: inset 0 0 0 1px #6277a1, 0 4px 14px #0008;
+}
+
+html.tg-v2 :is(.dropdown-menu .menu-wrapper .wrapper .bck-wrapper .option:hover, .chat-input-wrapper .control-wrapper .menu-card .card-list .input-channel-item:hover) {
+  background-color: #2a3c61 !important;
+}
+
+html.tg-v2 :is(.border-window input:not([type=checkbox]):not([type=radio]):not([type=color]), .border-window textarea) {
+  background-color: #0e1629 !important;
+  color: #e3eaff !important;
+  border-color: #4a608c !important;
+  caret-color: var(--tg-accent);
+}
+
+html.tg-v2.tg-cursor :is(.default-cursor) {
+  cursor: var(--tg-cursor) 2 2, default !important;
+}
