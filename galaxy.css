@@ -1619,3 +1619,11 @@ html.tg-v2 body :is(.one-item-on-divide-list.one-item-on-divide-list,.drop-down-
 html.tg-v2 body :is(.settings-window.settings-window,.left-grouped-list-and-right-description-window.left-grouped-list-and-right-description-window) .left-column :is(.option,.option-row,.list-row,.row,.one-item-on-divide-list,.left-column-list-item):is(.active,.selected,.current,.chosen,[aria-selected="true"]):not(:has(.main-header,.list-label-wrapper,.left-column-list-label)):not(.disabled) {
  background:#203451!important; color:#eef4ff!important; box-shadow:inset 2px 0 #829fdc!important;
 }
+
+/* 1.2.27: Trade footer — remove the inner rectangle without altering its gradient or controls. */
+html.tg-v2 body .trade-window.trade-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch),
+html.tg-v2 body .trade-window.trade-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::before,
+html.tg-v2 body .trade-window.trade-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::after,
+html.tg-v2 body .trade-window.trade-window :is(.bottom-bar,.bottom-bar-wrapper,.bottom-row-panel) {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}

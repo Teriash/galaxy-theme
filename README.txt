@@ -64,3 +64,5 @@ Test skladni, bez testu w grze.
 1.2.25: Active suboption rows use dark navy instead of black across grouped lists and similar windows.
 
 1.2.26: grouped-list footer outlines and native selected row styling.
+
+1.2.27: Trade window — remove redundant footer outline, preserve background and controls.
