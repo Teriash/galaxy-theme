@@ -1842,3 +1842,6 @@ html.tg-v2 body .tg-shop56.tg-shop56 .tg-shop56-path.tg-shop56-path {z-index:40!
 html.tg-v2 body .tg-shop56.tg-shop56 .tg-shop56-static {position:relative!important;z-index:41!important;}
 html.tg-v2 body .tg-shop56.tg-shop56 .tg-shop56-behind:not(.tg-shop56-path) {z-index:0!important;}
 html.tg-v2 body .tg-shop56.tg-shop56 :is(.bottom-wrapper,.bottom-bar-wrapper,.bottom-bar,.shop-footer,.shop-bottom-panel,.bottom-row-panel).tg-shop56-path {z-index:42!important;overflow:visible!important;}
+
+/* 1.2.57: location separators use neutral silver gray, not local pink. */
+html.tg-v2.tg-chat .new-chat-window .new-chat-message[data-tg-chat-kind="location"] { --tg-chat-tone:#aeb5c0; color:var(--tg-chat-tone)!important; }

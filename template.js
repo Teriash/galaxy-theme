@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.56
+// @version      1.2.57
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -391,6 +391,13 @@ function tgChatPaint(row){
  if(!type){const hint=[row.className,row.getAttribute('data-channel'),row.getAttribute('data-type')].join(' ');type=Object.keys(tgChatClass).find(k=>new RegExp('(?:^|[\\s_-])(?:'+tgChatClass[k]+')(?:$|[\\s_-])','i').test(hint));}
  row.removeAttribute('data-tg-chat-kind');
  const old=row.querySelectorAll('[data-tg-chat-tone]');for(const el of old)el.removeAttribute('data-tg-chat-tone');
+ // Location separators are standalone dash-delimited labels, not player messages.
+ const locationText=row.textContent.trim().replace(/\s+/g,' ');
+ if (/^[-–—]\s+.+?\s+[-–—]$/u.test(locationText) && !/^\s*\[/.test(locationText) && !tgChatTypes.some(([,re])=>re.test(locationText))) {
+  row.dataset.tgChatKind='location';
+  for(const el of row.querySelectorAll('span,font,b,strong,div,i,em')) if(!el.closest('a,button,input'))el.dataset.tgChatTone='channel';
+  return;
+ }
  if(!type||type==='ad')return;
  // Read native colours before applying ours. Keep red enemy names, links and special highlights.
  const base=getComputedStyle(row).color;
