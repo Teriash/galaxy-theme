@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.1.2
+// @version      1.1.3
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -134,6 +134,21 @@ function fixSearchFields(){
   const search=el.matches('input[type="search"]')||/szukaj|wyszuk|search|filtruj|filter-input/i.test(hint)||!!box;
   el.classList.toggle('tg-search-field',search);
   if(!search)continue;
+  // Paint only the narrow strip surrounding the actual search field.
+  const r=el.getBoundingClientRect();
+  if(r.width>0 && r.height>0 && r.height<=60){
+   for(let a=el.parentElement, depth=0;a && depth<4; a=a.parentElement,depth++){
+    const b=a.getBoundingClientRect();
+    if(b.height>Math.max(52,r.height+22)||b.width<r.width-2||b.width>r.width+180||b.height<r.height-3)break;
+    if(a.matches('.border-window,.scroll-pane,.scroll-wrapper,.left-column,.right-column,.content,form')||a.querySelectorAll('input,textarea,[contenteditable=true]').length!==1)break;
+    a.classList.add('tg-search-strip');
+    for(const n of a.children){
+     if(n===el||n.contains(el)||n.matches('button,a,input,textarea,[role=button]')||n.querySelector('input,textarea,button,a,[role=button]')||n.textContent.trim())continue;
+     const q=n.getBoundingClientRect();
+     if(q.width>=b.width*.7 && q.height>=b.height*.65)n.classList.add('tg-search-backplate');
+    }
+   }
+  }
   if(box){
    box.classList.add('tg-search-host');
    for(const icon of box.querySelectorAll('.search-icon,.loupe,.magnifier,.search-loupe,.search-glass,.icon')){

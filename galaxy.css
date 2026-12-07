@@ -1220,3 +1220,20 @@ html.tg-v2 body .tg-search-field.tg-search-field::placeholder {color:#a7b9d8!imp
 html.tg-v2 body .tg-search-field.tg-search-field:focus {box-shadow:inset 0 0 0 1px var(--tg-accent),0 0 5px #789cff44!important;}
 html.tg-v2 body .tg-search-host :is(.search-x,.clear-cross){filter:brightness(1.2) drop-shadow(0 0 2px #809bdc)!important;}
 html.tg-v2 body .tg-search-field.tg-search-field:disabled {color:#77839a!important;}
+
+/* 1.1.3: neutralize outer search strips, including focus-state sprite borders. Keep field itself unchanged. */
+html.tg-v2 body .tg-search-strip.tg-search-strip.tg-search-strip:not(.tg-search-field),
+html.tg-v2 body .tg-search-host.tg-search-host.tg-search-host:not(.tg-search-field) {
+ background:#10182b border-box!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body .tg-search-strip.tg-search-strip.tg-search-strip:not(.tg-search-field):focus-within,
+html.tg-v2 body .tg-search-host.tg-search-host.tg-search-host:not(.tg-search-field):focus-within {
+ background:#10182b border-box!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body .tg-search-strip.tg-search-strip:not(.tg-search-field)::before,
+html.tg-v2 body .tg-search-strip.tg-search-strip:not(.tg-search-field)::after,
+html.tg-v2 body .tg-search-host.tg-search-host:not(.tg-search-field)::before,
+html.tg-v2 body .tg-search-host.tg-search-host:not(.tg-search-field)::after,
+html.tg-v2 body .tg-search-strip .tg-search-backplate.tg-search-backplate {
+ background:transparent!important; border-image:none!important; border-color:transparent!important; box-shadow:none!important;
+}
