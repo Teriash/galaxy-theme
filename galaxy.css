@@ -744,12 +744,12 @@ html.tg-v2 body .settings-window{
 html.tg-v2 body .settings-window :is(.left-column,.left-column .scroll-pane,.right-column,.right-column .scroll-pane,.content,.content .scroll-pane){
   background:#0f1830!important;
 }
-html.tg-v2 body .settings-window :is(.left-column .category,.left-column .option,.left-column .row,.left-column .label,.left-column .normal-tr > div){
+html.tg-v2 .tg-unused-settings-rule{
   background:#11203c!important;
   color:#dce7ff!important;
   border-color:#48618e!important;
 }
-html.tg-v2 body .settings-window :is(.left-column .active,.left-column .selected,.left-column .current,.left-column .option.active,.left-column .row.active){
+html.tg-v2 .tg-unused-settings-rule{
   background:linear-gradient(90deg,#365388,#182848)!important;
   box-shadow:inset 3px 0 0 var(--tg-accent), inset 0 0 0 1px #87a4e0!important;
 }
@@ -847,7 +847,7 @@ html.tg-v2 body :is(.interface-element-vertical-wood,.interface-element-line-1-b
 html.tg-v2 body .settings-window :is(.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-background-color-3,.interface-element-background-color-4,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch){background:#15213a!important;border-color:#2d4166!important;}
 html.tg-v2 body .settings-window :is(.left-column,.right-column,.content,.scroll-pane){background:#10182b!important;}
 html.tg-v2 body .settings-window :is(.normal-tr > div,.left-column .option,.left-column .row,.left-column .label,.left-column .category){background-color:#172541!important;border-color:#304568!important;color:#cbd9f4!important;}
-html.tg-v2 body .settings-window :is(.left-column .active,.left-column .selected,.left-column .current){background-color:#263d63!important;color:#eef4ff!important;}
+html.tg-v2 .tg-unused-settings-rule{background-color:#263d63!important;color:#eef4ff!important;}
 html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header,.interface-element-table-header-1-background,.interface-element-table-header-3-background,th){background:#243554!important;color:#e3eaff!important;border-color:#3b5077!important;}
 html.tg-v2.tg-inventory body :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat,.game-window-positioner .inventory_wrapper .inventory-grid-bg){background:var(--tg-grid) 0 0/33px 33px repeat!important;}
 
@@ -871,7 +871,7 @@ html.tg-v2 body :is(.interface-element-table-3,.interface-element-table-td-3-bor
 html.tg-v2 body :is(.interface-element-header-3,.drop-down-menu-section .type-header){background:#1b2943!important;color:#dbe5fa!important;border-color:#344665!important;}
 html.tg-v2 body .drop-down-menu-section .content-wrapper .item-category-wrapper .drop-down-menu-item{background:linear-gradient(90deg,#1c2943,#141e32)!important;color:#bdcbe5!important;border-color:#344665!important;box-shadow:inset 0 -1px #263650!important;}
 html.tg-v2 body .drop-down-menu-section .content-wrapper .item-category-wrapper .drop-down-menu-item.selected{background:linear-gradient(90deg,#35486e,#1b2844)!important;color:#f0f4ff!important;box-shadow:inset 2px 0 #9ab6ff!important;}
-html.tg-v2 body .settings-window :is(.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-middle-4-background){border-color:transparent!important;background:linear-gradient(180deg,#1e2b45,#131c30) border-box!important;}
+html.tg-v2 body .settings-window :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-middle-4-background){border-color:transparent!important;background:linear-gradient(180deg,#1e2b45,#131c30) border-box!important;}
 html.tg-v2 body .settings-window :is(.normal-tr > div,.left-column .option,.left-column .row,.left-column .label,.left-column .category){background-color:#18233a!important;color:#c5d3eb!important;border-color:#2d3b55!important;}
 html.tg-v2 body .settings-window :is(.group-name,.section-name,.sub-header,.content-header,th){background:#202d47!important;color:#e3eaff!important;border-color:#354665!important;}
 html.tg-v2 body :is(.interface-element-active-card-border-image,.interface-element-active-card-background,.interface-element-active-card-background-stretch,.interface-element-card-background,.interface-element-card-background-stretch){border-image:none!important;border-color:transparent!important;background:linear-gradient(180deg,#243452,#131c32) border-box!important;box-shadow:inset 0 0 0 1px #3a4b70!important;}
@@ -1120,7 +1120,7 @@ html.tg-v2 body .border-window .header-label-positioner .header-label.header-lab
 html.tg-v2 body .border-window .header-label-positioner .header-label.header-label :is(.left-decor,.right-decor){visibility:hidden!important; position:absolute!important; pointer-events:none!important;}
 html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::before,
 html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::after {
- content:''; position:absolute; top:50%; width:30px; height:1px; pointer-events:none;
+ content:""; position:absolute; top:50%; width:30px; height:1px; pointer-events:none;
  background:linear-gradient(90deg,transparent,#789bd7); right:100%;
 }
 html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::after {right:auto;left:100%;background:linear-gradient(90deg,#789bd7,transparent);}
@@ -1131,23 +1131,23 @@ html.tg-v2 body .border-window .header-label-positioner .header-label.header-lab
 html.tg-v2 body .settings-window :is(.left-column,.left-column .scroll-wrapper,.left-column .scroll-pane,.content,.right-column){
   background:#0d1527!important;
 }
-html.tg-v2 body .settings-window :is(.left-column .category,.left-column .option,.left-column .row,.left-column .label,.normal-tr > div,.thin-tr > div,.option-row,.list-row){
+html.tg-v2 body .settings-window :is(.normal-tr > div,.thin-tr > div,.option-row,.list-row){
   background:linear-gradient(180deg,#16223a,#101a2e)!important;
   color:#b7c7e4!important;
   border-color:#283a59!important;
   box-shadow:inset 0 -1px 0 #0a1120,inset 0 1px 0 #243550!important;
 }
-html.tg-v2 body .settings-window :is(.left-column .category.active,.left-column .option.active,.left-column .row.active,.left-column .selected,.left-column .current,.normal-tr.active > div){
+html.tg-v2 body .settings-window :is(.normal-tr.active > div){
   background:linear-gradient(180deg,#243a62,#172642)!important;
   color:#eef4ff!important;
   border-color:#5f7fb3!important;
   box-shadow:inset 3px 0 0 var(--tg-accent), inset 0 0 0 1px #36527b!important;
 }
-html.tg-v2 body .settings-window :is(.left-column .category:hover,.left-column .option:hover,.left-column .row:hover){
+html.tg-v2 .tg-unused-settings-rule{
   background:linear-gradient(180deg,#1c2c49,#13203a)!important;
   color:#dfe8ff!important;
 }
-html.tg-v2 body .settings-window :is(.left-column .disabled,.left-column .option.disabled,.left-column .row.disabled){
+html.tg-v2 .tg-unused-settings-rule{
   color:#7f8eab!important;
 }
 
@@ -1574,15 +1574,14 @@ html.tg-v2 body .settings-window .tg-settings-tab.tg-settings-tab {background:va
 html.tg-v2 body .settings-window :is(.card-button-test,.tg-settings-tab):is(.active,.selected,.current) {box-shadow:inset 0 0 0 2px #9ab6ff!important;}
 
 
-/* 1.2.23: paint real visual rows, not their shared expanded category. */
-html.tg-v2 body :is(.settings-window,.border-window:has(.settings-window)) .tg-nav-category23.tg-nav-category23.tg-nav-category23.tg-nav-category23 {
- background:var(--tg-header) center/100% 100% no-repeat!important; color:#e2eaff!important; border-color:transparent!important; border-image:none!important; box-shadow:inset 0 0 0 1px #536991!important;
+
+/* 1.2.24: keep the native grouped-list artwork identical in both states. */
+html.tg-v2 body .settings-window.settings-window .left-column :is(.label,.left-column-list-label) {
+ background:transparent!important; box-shadow:none!important; border-color:transparent!important;
 }
-html.tg-v2 body :is(.settings-window,.border-window:has(.settings-window)) .tg-nav-option23.tg-nav-option23.tg-nav-option23.tg-nav-option23 {
- background:#10182a!important; color:#bac9e0!important; border-color:#26344c!important; border-image:none!important; box-shadow:inset 0 -1px #26344c!important;
+html.tg-v2 body .settings-window.settings-window .left-column :is(.option,.option-row,.list-row,.row):not(:has(.main-header,.list-label-wrapper,.left-column-list-label)) {
+ background:#131b2d!important; box-shadow:none!important; border-color:#303b50!important;
 }
-html.tg-v2 body :is(.settings-window,.border-window:has(.settings-window)) :is(.tg-nav-category23,.tg-nav-option23).tg-nav-category23 .tg-nav-label23.tg-nav-label23,
-html.tg-v2 body :is(.settings-window,.border-window:has(.settings-window)) :is(.tg-nav-category23,.tg-nav-option23):is(.tg-nav-category23,.tg-nav-option23) :is(.tg-nav-label23,.tg-nav-layer23):is(.tg-nav-label23,.tg-nav-layer23) {
- background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; color:inherit!important;
+html.tg-v2 body .settings-window.settings-window .left-column :is(.category,.group-name,.section-name):has(.main-header,.list-label-wrapper,.left-column-list-label) {
+ background:transparent!important; box-shadow:none!important; border-color:transparent!important;
 }
-html.tg-v2 body :is(.settings-window,.border-window:has(.settings-window)) .tg-nav-option23.tg-nav-option23.tg-nav-option23.tg-nav-option23:hover {background:#19243a!important;color:#e3ecff!important;}

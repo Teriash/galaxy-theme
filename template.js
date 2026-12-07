@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.23
+// @version      1.2.24
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -91,28 +91,7 @@ function fixClanHeaders(){
 
 // Local visual detection, restricted to the settings navigation. No input values read.
 function fixSettingsMenu(){
- const cat=/^(Akcje|Wygląd|Dźwięki|Dźwięk)(?:\s*\d+)?$/i;
- const opt=/^(Interakcje z Graczami|Walka|Leczenie|Poruszanie się|Przedmioty|Filtr łupów|Minutnik|Interfejs|Łupy|Powiadomienia|Obszar rozgrywki|Ekwipunek|Podręczna mapa i widoczność|Czat|Dźwięki powiadomień|Głośność)$/i;
- for(const win of document.querySelectorAll('.settings-window,.border-window:has(.settings-window)')){
-  const wr=win.getBoundingClientRect(); if(wr.width<250||wr.height<120)continue;
-  for(const leaf of win.querySelectorAll('div,span,label,a,li')){
-   if(leaf.childElementCount)continue;
-   const t=leaf.textContent.trim(), category=cat.test(t); if(!category&&!opt.test(t))continue;
-   const r=leaf.getBoundingClientRect(); if(!r.width||!r.height||r.left>wr.left+wr.width*.5)continue;
-   let row=leaf;
-   for(let a=leaf.parentElement;a&&a!==win;a=a.parentElement){
-    const b=a.getBoundingClientRect();
-    if(b.height>40||b.width>wr.width*.6)break;
-    if(b.height>=12&&b.width>=r.width)row=a;
-   }
-   row.classList.add(category?'tg-nav-category23':'tg-nav-option23');
-   if(leaf!==row)leaf.classList.add('tg-nav-label23');
-   const rr=row.getBoundingClientRect();
-   for(const node of row.querySelectorAll('div,span,label')){
-    const b=node.getBoundingClientRect();
-    if(b.width>=rr.width*.65&&b.height>=rr.height*.55)node.classList.add('tg-nav-layer23');
-   }
-  }
+ for(const win of document.querySelectorAll('.settings-window')){
   for(const el of win.querySelectorAll('.card-button-test,.card-button-container-test > *')){
    if(/^(Ustawienia Gry|Sterowanie)$/i.test(el.textContent.trim()))el.classList.add('tg-settings-tab');
   }
