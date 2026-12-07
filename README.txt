@@ -16,3 +16,5 @@ Test skladni, bez testu w grze.
 1.1.5: Lupa wewnatrz pola wyszukiwania; zachowane wymiary kontenerow i natywna obsluga wyszukiwania.
 
 1.1.5: ciemne tlo zewnetrznej belki wyszukiwania, takze po aktywacji; pole i lupa bez zmian.
+
+1.1.6: poprawka przezroczystych widgetow i dolnej belki lupow.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.1.5
+// @version      1.1.6
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -184,12 +184,20 @@ function fixWidgetWindows(){
 
 
 function fixSpecialWidgets(){
- for(const win of document.querySelectorAll('.border-window:not(.transparent),.interface-element-border-window-frame')){
-  const header=(win.querySelector('.header-label-positioner')?.textContent||'').trim();
-  win.classList.remove('tg-widget-relog','tg-widget-char-eq','tg-widget-party');
-  if(/^Okno przelogowywania$/i.test(header)) win.classList.add('tg-widget-relog');
-  else if(/^Ekwipunek Postaci/i.test(header)) win.classList.add('tg-widget-char-eq');
-  else if(/^Grupa$/i.test(header)) win.classList.add('tg-widget-party');
+ const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa)(?:\s|$)/i;
+ for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
+  const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
+  if(!names.test(text))continue;
+  // Include transparent windows, previously excluded from the detector.
+  const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
+  if(!win)continue;
+  win.classList.add('tg-special-window');
+  const wr=win.getBoundingClientRect();
+  for(const n of win.querySelectorAll('.content,.border-image,.interface-element-border-window-frame,.interface-element-box-shadow-transparent-window,.background,.background-wrapper,.scroll-pane,.scroll-wrapper,.inner-content,.window-content,.wrapper,.container,.section,[class*="background"]')){
+   if(n===win||n.closest('.header-label-positioner,.header-label,.item,.eq-slot,.party-member,.party__member,button,.button,.widget-button,.icon,.search-component'))continue;
+   const r=n.getBoundingClientRect();
+   if(r.width>=wr.width*.75 && r.height>=Math.min(45,wr.height*.35)) n.classList.add('tg-special-surface');
+  }
  }
 }
 
