@@ -32,3 +32,5 @@ Test skladni, bez testu w grze.
 1.2.9: Low HP warning overlay recolor; no changes to HP orb geometry or animation. Overlay detection needs in-game verification.
 
 1.2.10: synchronous mutation delivery for notification color; no delayed scan throttle.
+
+1.2.11: Scoped native notification styling and wider independent HP warning detection, including CSS pseudo-elements.

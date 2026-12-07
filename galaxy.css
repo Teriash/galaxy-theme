@@ -1466,3 +1466,8 @@ html.tg-v2 body .tg-notice-text.tg-notice-text,
 html.tg-v2 body .tg-notice-text.tg-notice-text :is(span,b,strong,font){
  color:#b9caff!important; -webkit-text-fill-color:#b9caff!important; text-shadow:0 2px 3px #050818,0 0 7px #687dcc88!important;
 }
+
+/* 1.2.11: native message paint and independent HP vignette layers. */
+html.tg-v2 body .tg-notice-text.tg-notice-text {transition-property:none!important; color:#b9caff!important;-webkit-text-fill-color:#b9caff!important;}
+html.tg-v2 body .tg-hp-warning-before::before,html.tg-v2 body .tg-hp-warning-after::after {filter:hue-rotate(235deg) saturate(.85)!important;}
+html.tg-v2 body .tg-hp-warning-overlay.tg-hp-warning-overlay {filter:hue-rotate(235deg) saturate(.85)!important;}

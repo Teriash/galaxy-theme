@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.10
+// @version      1.2.11
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -288,45 +288,61 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-function fixGalaxyNotices(){
- if(!document.body||!active||!cfg.enabled)return;
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+// Style native nodes, including reused message nodes, before painting.
+const noticeExcluded='.border-window,.new-chat-window,.chat-layer,.chat-input-wrapper,.tip-wrapper,.t_item,.bottom-panel-of-bottom-positioner,button,input,textarea,script,style,svg';
+const yellowColor=v=>{const m=v.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i);return !!m&&+m[1]>=160&&+m[2]>=115&&+m[3]<120;};
+function fixGalaxyNotices(scope=document.body){
+ if(!scope||!active||!cfg.enabled)return;
+ if(scope.nodeType===3)scope=scope.parentElement;
+ if(!scope||scope.closest(noticeExcluded))return;
+ const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
  let node; while((node=walker.nextNode())){
   const el=node.parentElement;
-  if(!el||!node.textContent.trim()||el.closest('.border-window,.new-chat-window,.chat-layer,.chat-input-wrapper,.tip-wrapper,.t_item,.tg-notice-text,button,input,textarea,script,style,svg'))continue;
+  if(!el||!node.textContent.trim()||el.closest(noticeExcluded))continue;
+  const c=getComputedStyle(el);
+  if(parseFloat(c.fontSize)<18||(!yellowColor(c.color)&&!yellowColor(c.webkitTextFillColor)))continue;
   const r=el.getBoundingClientRect();
-  if(r.width<50||r.height<18||Math.abs((r.left+r.right)/2-innerWidth/2)>innerWidth*.22||r.top>innerHeight*.72||r.bottom<innerHeight*.15)continue;
-  const c=getComputedStyle(el); const rgb=c.color.match(/\d+/g)?.map(Number);
-  if(parseFloat(c.fontSize)<18||!rgb||rgb[0]<180||rgb[1]<140||rgb[2]>100)continue;
-  if(!el.closest('.interface-layer,.game-window-positioner,.layer')&&!/message|notice|notification|alert|msg/i.test(el.className||''))continue;
+  if(r.width<20||r.height<12||Math.abs((r.left+r.right)/2-innerWidth/2)>innerWidth*.36||r.top>innerHeight*.9||r.bottom<innerHeight*.08)continue;
   el.classList.add('tg-notice-text');
  }
 }
-
-// Recolor only an independent low-HP warning overlay; never the map or HUD.
+const hpHint=/(?:low[-_ ]?(?:hp|health|life)|(?:hp|health|life)[-_ ]?(?:warning|alert|low|critical|effect|overlay)|(?:death|dead|damage)[-_ ]?(?:overlay|effect|screen|warning)|vignette|red[-_ ]?(?:screen|overlay|flash)|(?:warning|alert)[-_ ]?(?:hp|health|life))/i;
+const redPaint=v=>Array.from((v||'').matchAll(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/gi)).some(m=>+m[1]>45&&+m[1]>+m[2]*1.55&&+m[1]>+m[3]*1.35);
+function edgePaint(c){return (c.boxShadow.includes('inset')&&redPaint(c.boxShadow))||(/gradient/i.test(c.backgroundImage)&&redPaint(c.backgroundImage));}
 function fixLowHpWarning(){
  if(!active||!cfg.enabled)return;
- const red=value=>Array.from(value.matchAll(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/gi)).some(m=>+m[1]>65&&+m[1]>+m[2]*1.65&&+m[1]>+m[3]*1.4);
- const hint=/(?:low[-_ ]?(?:hp|health|life)|(?:hp|health|life)[-_ ]?(?:warning|alert|low|critical)|(?:death|dead|damage)[-_ ]?(?:overlay|effect|screen|warning)|vignette|red[-_ ]?(?:screen|overlay|flash))/i;
  for(const el of document.querySelectorAll('div,span,img')){
-  if(el.childElementCount||el.closest('.border-window,.bottom-panel-of-bottom-positioner,.new-chat-window,.inventory_wrapper,.tg-special-window'))continue;
-  if(el.classList.contains('tg-hp-warning-overlay'))continue;
+  if(el.closest('.border-window,.bottom-panel-of-bottom-positioner,.new-chat-window,.inventory_wrapper,.tg-special-window'))continue;
   const r=el.getBoundingClientRect();
-  if(r.width<innerWidth*.45||r.height<innerHeight*.45)continue;
-  const c=getComputedStyle(el);
-  if(!['absolute','fixed'].includes(c.position))continue;
-  const signature=[el.id,el.className,c.backgroundImage,el.getAttribute('src')||''].join(' ');
-  const edge=(c.boxShadow.includes('inset')&&red(c.boxShadow))||(/gradient/i.test(c.backgroundImage)&&red(c.backgroundImage));
-  if(!edge&&!hint.test(signature))continue;
-  if(c.pointerEvents!=='none'&&!hint.test(signature))continue;
-  el.classList.add('tg-hp-warning-overlay');
+  if(r.width<innerWidth*.35||r.height<innerHeight*.25)continue;
+  const c=getComputedStyle(el), name=[el.id,el.className,el.getAttribute('src')||'',c.backgroundImage].join(' ');
+  const hinted=hpHint.test(name);
+  // Pseudo-elements can paint the warning on a map container; filter only the pseudo-element.
+  for(const pseudo of ['before','after']){
+   const pc=getComputedStyle(el,'::'+pseudo);
+   if(pc.content!=='none'&&pc.content!=='normal'&&edgePaint(pc))el.classList.add('tg-hp-warning-'+pseudo);
+  }
+  // Only filter an independent visual layer, never a container of map graphics.
+  if(el.childElementCount||el.querySelector('canvas')||el.matches('canvas')||!['absolute','fixed'].includes(c.position))continue;
+  if(edgePaint(c)||(hinted&&(c.backgroundImage!=='none'||el.tagName==='IMG')))el.classList.add('tg-hp-warning-overlay');
  }
 }
-setInterval(()=>{if(active&&cfg.enabled)fixLowHpWarning();},750);
-
+let hpScanQueued=false;
+function queueHpScan(){if(hpScanQueued)return;hpScanQueued=true;requestAnimationFrame(()=>{hpScanQueued=false;fixLowHpWarning();});}
+setInterval(queueHpScan,250);
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
-(document.head||root).append(style);detect();fixGalaxyNotices();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(active&&cfg.enabled)fixGalaxyNotices();if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
-const noticeObserver=new MutationObserver(records=>{if(active&&cfg.enabled&&records.some(r=>r.type==='characterData'||(r.target instanceof Element&&!r.target.closest('.border-window,.new-chat-window,.chat-layer,.bottom-panel-of-bottom-positioner')&&!r.target.classList.contains('tg-notice-text'))))fixGalaxyNotices();});
-noticeObserver.observe(root,{subtree:true,characterData:true,attributes:true,attributeFilter:['style','class']});
+(document.head||root).append(style);detect();fixGalaxyNotices();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
+const noticeObserver=new MutationObserver(records=>{
+ if(!active||!cfg.enabled)return;
+ const scopes=new Set();
+ for(const r of records){
+  if(r.type==='childList'){for(const n of r.addedNodes)if(n.nodeType===1||n.nodeType===3)scopes.add(n);}
+  else if(r.type==='characterData')scopes.add(r.target);
+  else if(r.target instanceof Element&&!r.target.closest(noticeExcluded))scopes.add(r.target);
+ }
+ for(const n of scopes)if(n.isConnected)fixGalaxyNotices(n);
+ queueHpScan();
+});
+noticeObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','class']});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();syncLootFilter();}});
 })();
