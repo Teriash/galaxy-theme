@@ -1124,3 +1124,84 @@ html.tg-v2 body .border-window .header-label-positioner .header-label.header-lab
  background:linear-gradient(90deg,transparent,#789bd7); right:100%;
 }
 html.tg-v2 body .border-window .header-label-positioner .header-label.header-label .text::after {right:auto;left:100%;background:linear-gradient(90deg,#789bd7,transparent);}
+
+
+/* Galaxy 1.0.5 — darker settings lists, refined search, centered labels */
+/* significantly darken settings categories/options */
+html.tg-v2 body .settings-window :is(.left-column,.left-column .scroll-wrapper,.left-column .scroll-pane,.content,.right-column){
+  background:#0d1527!important;
+}
+html.tg-v2 body .settings-window :is(.left-column .category,.left-column .option,.left-column .row,.left-column .label,.normal-tr > div,.thin-tr > div,.option-row,.list-row){
+  background:linear-gradient(180deg,#16223a,#101a2e)!important;
+  color:#b7c7e4!important;
+  border-color:#283a59!important;
+  box-shadow:inset 0 -1px 0 #0a1120,inset 0 1px 0 #243550!important;
+}
+html.tg-v2 body .settings-window :is(.left-column .category.active,.left-column .option.active,.left-column .row.active,.left-column .selected,.left-column .current,.normal-tr.active > div){
+  background:linear-gradient(180deg,#243a62,#172642)!important;
+  color:#eef4ff!important;
+  border-color:#5f7fb3!important;
+  box-shadow:inset 3px 0 0 var(--tg-accent), inset 0 0 0 1px #36527b!important;
+}
+html.tg-v2 body .settings-window :is(.left-column .category:hover,.left-column .option:hover,.left-column .row:hover){
+  background:linear-gradient(180deg,#1c2c49,#13203a)!important;
+  color:#dfe8ff!important;
+}
+html.tg-v2 body .settings-window :is(.left-column .disabled,.left-column .option.disabled,.left-column .row.disabled){
+  color:#7f8eab!important;
+}
+
+/* search field — unify icon strip + input field */
+html.tg-v2 body .settings-window :is(.search-component,.search-wrapper,.search-input-wrapper,.search-panel){
+  background:linear-gradient(180deg,#111c31,#0b1426)!important;
+  border:1px solid #4e6896!important;
+  border-radius:6px!important;
+  box-shadow:inset 0 0 0 1px #1e2d48,0 0 10px #0005!important;
+  overflow:hidden!important;
+}
+html.tg-v2 body .settings-window :is(.search-component .default,.search-component input,.search-wrapper input,.search-input-wrapper input,.search-component .magic-input-wrapper){
+  background:transparent!important;
+  background-color:transparent!important;
+  border:none!important;
+  color:#e8efff!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  padding-left:30px!important;
+  padding-right:12px!important;
+  line-height:28px!important;
+  height:28px!important;
+}
+html.tg-v2 body .settings-window :is(.search-component .default::placeholder,.search-component input::placeholder,.search-wrapper input::placeholder,.search-input-wrapper input::placeholder){
+  color:#b4c6ea!important;
+  opacity:1!important;
+  text-align:center!important;
+}
+html.tg-v2 body .settings-window :is(.search-component .search-x,.search-component .ni-input .clear-cross,.search-component .search-clear,.search-component .clear-cross){
+  background-color:transparent!important;
+}
+html.tg-v2 body .settings-window :is(.search-component .search-icon,.search-component .icon,.search-wrapper .icon,.search-input-wrapper .icon,.search-component .loupe,.search-component .magnifier){
+  background-color:#16223b!important;
+  border-right:1px solid #31486e!important;
+  box-shadow:inset -1px 0 0 #0c1424!important;
+}
+html.tg-v2 body .settings-window :is(.search-component:focus-within,.search-wrapper:focus-within,.search-input-wrapper:focus-within){
+  border-color:#88a5df!important;
+  box-shadow:0 0 0 1px #88a5df, inset 0 0 0 1px #223453, 0 0 12px #6f8eff44!important;
+}
+
+/* center text on bar-like headers in clan treasury */
+html.tg-v2 body .clan-treasury-content :is(th,.content-header,.sub-header,.group-name,.section-name,[class*="header-title"],.table-header,.label-background,.val-background){
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+/* keep numbers aligned where needed */
+html.tg-v2 body .clan-treasury-content :is(th,.content-header,.table-header) :is(.amount,.value,.count,.currency,.number,.right,.left){
+  display:block!important;
+}
+
+/* if treasury text labels are separate elements, center them too */
+html.tg-v2 body .clan-treasury-content :is(.section-name,.group-name,.label,.title,.caption){
+  text-align:center!important;
+}
