@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.40
+// @version      1.2.41
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -291,7 +291,50 @@ function markCleanFooterWindows(){
   if(win)win.classList.add('tg-clean-footer-window');
  }
 }
+function alignGalaxyTopHud(){
+ for(const hud of document.querySelectorAll('.layer.interface-layer .positioner.top .hud-container')){
+  // Measure original controls first. Do not reparent or overwrite native positioning.
+  hud.classList.remove('tg-hud41','tg-hud41-static');
+  for(const e of hud.querySelectorAll('[data-tg41-role]'))e.removeAttribute('data-tg41-role');
+  if(!cfg.hud)continue;
+  const b=hud.getBoundingClientRect(); if(b.width<200||b.height<28)continue;
+  const W=Math.min(b.width*1.16,window.innerWidth*.82), H=Math.max(b.height*1.48,88), L=(b.width-W)/2, T=-Math.max(0,b.top);
+  const norm=e=>{const r=e.getBoundingClientRect();return {x:(r.left+r.width/2-b.left)/b.width,y:(r.top+r.height/2-b.top)/b.height,w:r.width,h:r.height};};
+  const all=[...hud.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect(),st=getComputedStyle(e);return r.width>2&&r.height>2&&r.width<b.width*.96&&r.height<b.height*.85&&st.display!=='none'&&st.visibility!=='hidden';});
+  const leaves=all.filter(e=>e.textContent.trim()&&!Array.from(e.children).some(c=>c.textContent.trim()));
+  const used=new Set();
+  const choose=(arr,x,y)=>arr.filter(e=>!used.has(e)&&![...used].some(u=>u.contains(e)||e.contains(u))).sort((a,c)=>{const d=e=>{const p=norm(e);return Math.abs(p.x-x)+1.4*Math.abs(p.y-y);};return d(a)-d(c);})[0];
+  const put=(e,role,x,y)=>{if(!e)return;const r=e.getBoundingClientRect();used.add(e);e.style.setProperty('--tg41-x',`${b.left+L+W*x-r.left-r.width/2}px`);e.style.setProperty('--tg41-y',`${b.top+T+H*y-r.top-r.height/2}px`);e.dataset.tg41Role=role;};
+  const text=e=>e.textContent.trim();
+  const numeric=e=>/^\d[\d\s.,]*$/.test(text(e));
+  const coords=leaves.find(e=>/^\(\s*\d+\s*,\s*\d+\s*\)$/.test(text(e)));
+  const nick=choose(leaves.filter(e=>norm(e).y<.38&&!numeric(e)&&text(e).length>2),.5,.18);
+  const middle=leaves.filter(e=>norm(e).y>.25&&norm(e).y<.75&&!numeric(e)&&e!==coords&&e!==nick&&text(e).length>1);
+  const map=choose(middle.filter(e=>norm(e).x<.58),.34,.52);
+  const world=choose(middle.filter(e=>norm(e).x>.60),.79,.52);
+  const gold=choose(leaves.filter(e=>numeric(e)&&norm(e).y>.55&&norm(e).x<.57),.40,.84);
+  const credits=choose(leaves.filter(e=>numeric(e)&&norm(e).y>.55&&norm(e).x>.57),.75,.84);
+  if(!nick||!map||!coords||!world||!gold||!credits)continue; // keep native fallback if DOM is unfamiliar
+  const controls=all.filter(e=>{const p=norm(e),cl=typeof e.className==='string'?e.className:'';return p.w>=10&&p.w<=36&&p.h>=10&&p.h<=36&&p.y>.53&&(/plus|button|btn|add|credit|gold/i.test(cl)||e.matches('button,[role=button]')||text(e)==='+');});
+  const plus1=choose(controls,.25,.83), plus2=choose(controls.filter(e=>e!==plus1),.59,.83);
+  const dots=all.filter(e=>{const p=norm(e);return !text(e)&&p.x<.22&&p.y>.28&&p.y<.75&&p.w>=8&&p.w<=25&&p.h>=8&&p.h<=25;});
+  const dot=choose(dots,.10,.53);
+  // Do not display baked icons or move controls unless every live field was identified.
+  if(!plus1||!plus2||!dot)continue;
+  hud.style.setProperty('--tg41-width',W+'px');hud.style.setProperty('--tg41-height',H+'px');hud.style.setProperty('--tg41-left',L+'px');hud.style.setProperty('--tg41-top',T+'px');hud.style.setProperty('--tg41-map-width',Math.round(W*.25)+'px');
+  const isStatic=getComputedStyle(hud).position==='static';
+  put(nick,'nick',.50,.175);put(map,'map',.273,.435);put(coords,'coords',.505,.44);put(world,'world',.75,.435);
+  put(gold,'gold',.328,.67);put(credits,'credits',.754,.67);put(plus1,'plus1',.169,.665);put(plus2,'plus2',.598,.665);put(dot,'dot',.123,.435);
+  hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
+ }
+}
+
+let tg41Frame=0;
+function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
+const tg41TextObserver=new MutationObserver(records=>{if(records.some(r=>r.target.parentElement?.closest('.hud-container')))queueGalaxyTopHud();});
+tg41TextObserver.observe(root,{subtree:true,characterData:true});
 function fixHudBackdrop(){
+ queueGalaxyTopHud();
  for(const el of document.querySelectorAll('.bottom-panel-of-bottom-positioner .bottom-panel-graphic')){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }

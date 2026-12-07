@@ -1693,3 +1693,20 @@ html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container {
  border-radius:0!important;
  box-shadow:none!important;
 }
+
+/* 1.2.41: separate artwork and original live controls. No global layout rules. */
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41 {
+ background:transparent!important; box-shadow:none!important; border-color:transparent!important;
+ overflow:visible!important; isolation:isolate;
+}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41.tg-hud41-static {position:relative;}
+html.tg-v2.tg-hud body .layer.interface-layer .positioner.top .hud-container.tg-hud41::before {
+ content:""; position:absolute; pointer-events:none; z-index:-1;
+ left:var(--tg41-left,0px); top:var(--tg41-top,0px); width:var(--tg41-width,100%); height:var(--tg41-height,100%);
+ background:var(--tg-galaxy-hud-fields) center/100% 100% no-repeat;
+}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role] {translate:var(--tg41-x,0px) var(--tg41-y,0px)!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="nick"] {color:#ffe28a!important;text-shadow:0 1px 3px #000,0 0 5px #000!important;}
+html.tg-v2.tg-hud .tg-hud41 :is([data-tg41-role="map"],[data-tg41-role="coords"],[data-tg41-role="world"],[data-tg41-role="gold"],[data-tg41-role="credits"]) {color:#e5eeff!important;text-shadow:0 1px 3px #000!important;}
+html.tg-v2.tg-hud .tg-hud41 :is(.herogold,.herocredits) {background:transparent!important;box-shadow:none!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="map"] {max-width:var(--tg41-map-width,130px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
