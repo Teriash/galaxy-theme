@@ -1627,3 +1627,17 @@ html.tg-v2 body .trade-window.trade-window :is(.interface-element-bottom-bar-bac
 html.tg-v2 body .trade-window.trade-window :is(.bottom-bar,.bottom-bar-wrapper,.bottom-row-panel) {
  border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
 }
+
+/* 1.2.28: deposit payment/footer outlines and confirmation dialog inset surfaces. */
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.bottom-bar,.bottom-bar-wrapper,.bottom-row-panel,.payments-bar-wrapper,.manage-money-wrapper),
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch),
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.payments-bar-wrapper,.manage-money-wrapper) :is(.interface-element-header-1-background,.interface-element-header-1-background-stretch,.interface-element-header-2-background,.interface-element-header-2-background-stretch,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.background-wrapper,.background,.panel-background),
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.bottom-bar,.bottom-bar-wrapper,.payments-bar-wrapper,.manage-money-wrapper)::before,
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.bottom-bar,.bottom-bar-wrapper,.payments-bar-wrapper,.manage-money-wrapper)::after,
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::before,
+html.tg-v2 body :is(.depo.depo,.depo-window.depo-window) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch)::after {
+ border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
+html.tg-v2 body .tg-clean-dialog-inset.tg-clean-dialog-inset :is(.content,.content > .wrapper,.content > .container,.content > .section,.content > .content,.inner-content,.window-content,.background-wrapper,.paper-background,.content-background,.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.interface-element-middle-4-background,.interface-element-background-color-1,.interface-element-background-color-2,.interface-element-background-color-3,.interface-element-background-color-4):not(:is(button,.button,.widget-button,input,.header-label-positioner,.header-label-positioner *, .button *, .widget-button *,button *)) {
+ background:transparent!important; border-color:transparent!important; border-image:none!important; box-shadow:none!important; outline:none!important;
+}
