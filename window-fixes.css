@@ -33,3 +33,115 @@ html.tg-v2 body .skills-window :is(.left-column,.right-column,.description-wrapp
 html.tg-v2 body .border-window :is(.interface-element-vertical-wood){background:linear-gradient(90deg,#101728,#344665,#101728) center/3px 100% no-repeat border-box!important;border-color:transparent!important;}
 html.tg-v2 body .border-window :is(.interface-element-line-1-background){background:linear-gradient(90deg,transparent,#526b9a,transparent) center/100% 1px no-repeat border-box!important;border-color:transparent!important;}
 /* Native checkbox glyphs, item images, clan artwork and status colours remain intact. */
+
+
+/* Galaxy 1.0.8 — settings headers and search restoration */
+/* transparent-looking section headers (Akcje / Wygląd / Dźwięki) */
+html.tg-v2 body .settings-window .left-column :is(
+  .group-name,.section-name,.sub-header,.content-header,.list-label,.list-label-wrapper,
+  .interface-element-table-header-1-background,.interface-element-table-header-3-background,
+  .interface-element-header-1-background,.interface-element-header-1-background-stretch,
+  .interface-element-header-2-background,.interface-element-header-2-background-stretch,
+  th
+){
+  background:transparent!important;
+  background-image:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  color:#eef4ff!important;
+}
+html.tg-v2 body .settings-window .left-column :is(
+  .group-name,.section-name,.sub-header,.content-header,.list-label,.list-label-wrapper,
+  .interface-element-table-header-1-background,.interface-element-table-header-3-background,
+  .interface-element-header-1-background,.interface-element-header-1-background-stretch,
+  .interface-element-header-2-background,.interface-element-header-2-background-stretch,
+  th
+){
+  display:flex!important;
+  align-items:center!important;
+  min-height:24px!important;
+}
+/* kill extra dark blocks sitting behind header labels */
+html.tg-v2 body .settings-window .left-column :is(
+  .header-background,.header-wrapper,.background-wrapper,.paper-background,.content-background,
+  [class*="header-left"],[class*="header-right"],[class*="header-middle"],
+  [class*="table-header-left"],[class*="table-header-right"],[class*="table-header-middle"],
+  [class*="left-cap"],[class*="right-cap"]
+){
+  background:transparent!important;
+  background-image:none!important;
+  border-image:none!important;
+  box-shadow:none!important;
+}
+/* subtle underline only for section separators */
+html.tg-v2 body .settings-window .left-column :is(.group-name,.section-name,.sub-header,.content-header,.list-label){
+  border-bottom:1px solid #5e79ab55!important;
+  padding:2px 0!important;
+}
+/* keep category text/counter readable but not too bright */
+html.tg-v2 body .settings-window .left-column :is(.group-name,.section-name,.sub-header,.content-header,.list-label,th),
+html.tg-v2 body .settings-window .left-column :is(.group-name,.section-name,.sub-header,.content-header,.list-label,th) *{
+  color:#dfe8ff!important;
+  text-shadow:0 1px 2px #0009!important;
+}
+
+/* restore visible search field */
+html.tg-v2 body .settings-window :is(.search-component,.search-wrapper,.search-input-wrapper,.search-panel){
+  display:flex!important;
+  align-items:center!important;
+  height:30px!important;
+  min-height:30px!important;
+  background:linear-gradient(180deg,#121d34,#0b1427)!important;
+  background-image:none!important;
+  border:1px solid #4e6999!important;
+  border-radius:6px!important;
+  box-shadow:inset 0 0 0 1px #1b2a45, 0 0 0 1px #0a1120!important;
+  overflow:hidden!important;
+}
+html.tg-v2 body .settings-window :is(.search-component .search-icon,.search-component .icon,.search-wrapper .icon,.search-input-wrapper .icon,.search-component .loupe,.search-component .magnifier){
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#15233d!important;
+  border-right:1px solid #32496f!important;
+  box-shadow:inset -1px 0 0 #09111f!important;
+}
+html.tg-v2 body .settings-window :is(.search-component input,.search-wrapper input,.search-input-wrapper input,.search-component .default,.search-component .magic-input-wrapper){
+  display:block!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  height:28px!important;
+  line-height:28px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  background:transparent!important;
+  background-image:none!important;
+  color:#edf3ff!important;
+  border:none!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+html.tg-v2 body .settings-window :is(.search-component input::placeholder,.search-wrapper input::placeholder,.search-input-wrapper input::placeholder,.search-component .default::placeholder){
+  color:#b7caef!important;
+  opacity:1!important;
+  text-align:left!important;
+}
+html.tg-v2 body .settings-window :is(.search-component .search-x,.search-component .ni-input .clear-cross,.search-component .search-clear,.search-component .clear-cross){
+  flex:0 0 24px!important;
+  width:24px!important;
+  height:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+}
+html.tg-v2 body .settings-window :is(.search-component:focus-within,.search-wrapper:focus-within,.search-input-wrapper:focus-within){
+  border-color:#88a5df!important;
+  box-shadow:0 0 0 1px #88a5df, inset 0 0 0 1px #223453, 0 0 10px #6f8eff33!important;
+}
