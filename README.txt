@@ -118,3 +118,5 @@ Test skladni, bez testu w grze.
 1.2.64: six Galaxy lag icon PNGs; native six-frame sprite detection, original icon fallback if unrecognized. Restored pre-1.2.63 ping background.
 
 1.2.66: Direct CSS mapping of native lag-0 through lag-5 classes. Only lag-0 confirmed in live diagnostics; other classes and ordering need in-game verification.
+
+1.2.67: Ping icon visual scale 150%, native layout and six states retained.
