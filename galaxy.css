@@ -1859,3 +1859,13 @@ html.tg-v2.tg-chat body :is(.new-chat-window,.chat-message-wrapper) [data-tg-loc
 /* 1.2.60: independent map separator palette, including nested text. */
 html.tg-v2.tg-chat body .new-chat-window :is([data-tg-location-label][data-tg-location-label],[data-tg-chat-kind="location"][data-tg-chat-kind="location"]),
 html.tg-v2.tg-chat body .new-chat-window :is([data-tg-location-label][data-tg-location-label],[data-tg-chat-kind="location"][data-tg-chat-kind="location"]) * {--tg-chat-tone:#aeb5c0!important;color:#aeb5c0!important;-webkit-text-fill-color:#aeb5c0!important;}
+
+/* 1.2.62: native map status replacement, no changes to hitbox or tooltip. */
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="dot"][data-tg-orb="green"] {background:var(--tg-map-orb-green) center/100% 100% no-repeat!important;box-shadow:none!important;border-color:transparent!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="dot"][data-tg-orb="yellow"] {background:var(--tg-map-orb-yellow) center/100% 100% no-repeat!important;box-shadow:none!important;border-color:transparent!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="dot"][data-tg-orb="red"] {background:var(--tg-map-orb-red) center/100% 100% no-repeat!important;box-shadow:none!important;border-color:transparent!important;}
+html.tg-v2.tg-hud .tg-hud41 [data-tg41-role="dot"][data-tg-orb="orange"] {background:var(--tg-map-orb-orange) center/100% 100% no-repeat!important;box-shadow:none!important;border-color:transparent!important;}
+html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="green"] {content:var(--tg-map-orb-green)!important;}
+html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="yellow"] {content:var(--tg-map-orb-yellow)!important;}
+html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="red"] {content:var(--tg-map-orb-red)!important;}
+html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="orange"] {content:var(--tg-map-orb-orange)!important;}

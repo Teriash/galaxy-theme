@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Teriash Themes - Galaxy 2.0
+// @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.61
-// @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
+// @version      1.2.62
+// @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
 // @exclude      https://forum.margonem.pl/*
@@ -487,8 +487,48 @@ const tgComposerObserver=new MutationObserver(records=>{if(records.some(r=>{cons
 tgComposerObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','aria-selected','data-channel']});
 document.addEventListener('click',tgComposerQueue,true);document.addEventListener('focusin',tgComposerQueue,true);document.addEventListener('input',tgComposerQueue,true);tgComposerQueue();
 
+
+// 1.2.62: read the native PvP indicator; never infer PvP from local clock.
+const tgOrbImages=new Map(),tgOrbCache=new Map();
+function tgOrbHue(r,g,b){
+ const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+ if(max<65||d<35||d/max<.38)return null;
+ let h=max===r?60*((g-b)/d):max===g?60*((b-r)/d+2):60*((r-g)/d+4);h=(h+360)%360;
+ return h<12||h>=345?'red':h<39?'orange':h<78?'yellow':h<165?'green':null;
+}
+function tgOrbNative(el){
+ const st=getComputedStyle(el), cls=String(el.className||'');
+ const named=cls.match(/(?:^|[\s_-])(?:pvp|map|zone|color)[_-]?(green|yellow|red|orange)(?:$|[\s_-])/i)||cls.match(/(?:^|\s)(green|yellow|red|orange)(?:$|\s)/i);
+ if(named)return named[1].toLowerCase();
+ const url=(el.tagName==='IMG'?el.currentSrc||el.src:st.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1]);
+ if(!url){const rgb=st.backgroundColor.match(/\d+/g);return rgb?tgOrbHue(...rgb.slice(0,3).map(Number)):null;}
+ const key=[url,st.backgroundPosition,st.backgroundSize,el.clientWidth,el.clientHeight].join('|');
+ if(tgOrbCache.has(key))return tgOrbCache.get(key);
+ let img=tgOrbImages.get(url);if(!img){img=new Image();img.crossOrigin='anonymous';img.src=url;tgOrbImages.set(url,img);return null;}
+ if(!img.complete||!img.naturalWidth)return null;
+ try{
+ const w=el.clientWidth||el.offsetWidth,h=el.clientHeight||el.offsetHeight;if(!w||!h)return null;
+ const dim=(v,base,n)=>v.endsWith('%')?parseFloat(v)*base/100:v.endsWith('px')?parseFloat(v):n;
+ const sizes=st.backgroundSize.split(/\s+/);let iw=dim(sizes[0],w,img.naturalWidth),ih=dim(sizes[1]||'auto',h,img.naturalHeight*iw/img.naturalWidth);
+ if(sizes[0]==='auto'&&sizes[1]&&sizes[1]!=='auto')iw=img.naturalWidth*ih/img.naturalHeight;
+ if(el.tagName==='IMG'){iw=w;ih=h;}
+ const pos=st.backgroundPosition.split(/\s+/),offset=(v,space)=>v?.endsWith('%')?parseFloat(v)*space/100:parseFloat(v)||0;
+ const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,el.tagName==='IMG'?0:offset(pos[0],w-iw),el.tagName==='IMG'?0:offset(pos[1],h-ih),iw,ih);
+ const pixels=ctx.getImageData(0,0,w,h).data,counts={green:0,yellow:0,red:0,orange:0};
+ for(let y=Math.floor(h*.2);y<Math.ceil(h*.8);y++)for(let x=Math.floor(w*.2);x<Math.ceil(w*.8);x++){const i=(y*w+x)*4;if(pixels[i+3]<150)continue;const tone=tgOrbHue(pixels[i],pixels[i+1],pixels[i+2]);if(tone)counts[tone]++;}
+ const rank=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const result=rank[0][1]>=3&&rank[0][1]>rank[1][1]*1.3?rank[0][0]:null;tgOrbCache.set(key,result);return result;
+ }catch{tgOrbCache.set(key,null);return null;}
+}
+function tgOrbSync(){
+ for(const el of document.querySelectorAll('.hud-container [data-tg41-role="dot"],.hud-container [data-tg-orb]')){
+  el.removeAttribute('data-tg-orb');if(!active||!cfg.enabled||!cfg.hud||el.dataset.tg41Role!=='dot')continue;
+  const tone=tgOrbNative(el);if(tone)el.dataset.tgOrb=tone;
+ }
+}
+setInterval(tgOrbSync,250);
+
 let tg41Frame=0;
-function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
+function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled){alignGalaxyTopHud();tgOrbSync();}});}
 const tg41TextObserver=new MutationObserver(records=>{if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest('.hud-container')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('.hud-container')||n.querySelector('.hud-container')));}))queueGalaxyTopHud();});
 tg41TextObserver.observe(root,{subtree:true,characterData:true,childList:true});
 window.addEventListener('resize',queueGalaxyTopHud);
