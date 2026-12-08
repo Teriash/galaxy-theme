@@ -1871,10 +1871,10 @@ html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="red"] {content:var(--tg-map-orb-red
 html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="orange"] {content:var(--tg-map-orb-orange)!important;}
 
 
-/* 1.2.64: replace only the native lag icon, not its tooltip. */
-html.tg-v2.tg-hud [data-tg-ping="1"] {background:var(--tg-ping-state-1) center / contain no-repeat!important;}
-html.tg-v2.tg-hud [data-tg-ping="2"] {background:var(--tg-ping-state-2) center / contain no-repeat!important;}
-html.tg-v2.tg-hud [data-tg-ping="3"] {background:var(--tg-ping-state-3) center / contain no-repeat!important;}
-html.tg-v2.tg-hud [data-tg-ping="4"] {background:var(--tg-ping-state-4) center / contain no-repeat!important;}
-html.tg-v2.tg-hud [data-tg-ping="5"] {background:var(--tg-ping-state-5) center / contain no-repeat!important;}
-html.tg-v2.tg-hud [data-tg-ping="6"] {background:var(--tg-ping-state-6) center / contain no-repeat!important;}
+/* 1.2.66: native lag classes; preserve native hitbox and tooltip. */
+html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-0 {background-image:var(--tg-ping-state-1)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
+html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-1 {background-image:var(--tg-ping-state-2)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
+html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-2 {background-image:var(--tg-ping-state-3)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
+html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-3 {background-image:var(--tg-ping-state-4)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
+html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-4 {background-image:var(--tg-ping-state-5)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
+html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-5 {background-image:var(--tg-ping-state-6)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}

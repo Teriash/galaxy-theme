@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.65
+// @version      1.2.66
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -528,52 +528,8 @@ function tgOrbSync(){
 setInterval(tgOrbSync,250);
 
 
-// 1.2.65: read original sprite even when the lagmeter itself is the icon.
-const tgPingImages=new Map(),tgPingOrders=new Map();
-const tgPingSelector='.lagmeter,.lagmeter *, .bottom-panel-of-bottom-positioner [class*="ping" i], .bottom-panel-of-bottom-positioner [class*="lag" i]';
-function tgPingFrame(el){
- const st=getComputedStyle(el),w=el.clientWidth||el.offsetWidth,h=el.clientHeight||el.offsetHeight;
- if(w<8||h<8||w>55||h>55||w/h>2||h/w>3)return null;
- const url=st.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
- if(!url||url.startsWith('data:'))return null;
- let im=tgPingImages.get(url);if(!im){im=new Image();im.crossOrigin='anonymous';im.src=url;tgPingImages.set(url,im);return null;}
- if(!im.complete||!im.naturalWidth)return null;
- const size=st.backgroundSize.split(/\s+/),dim=(v,base,n)=>v?.endsWith('%')?parseFloat(v)*base/100:v?.endsWith('px')?parseFloat(v):n;
- let iw=dim(size[0],w,im.naturalWidth),ih=dim(size[1],h,im.naturalHeight*iw/im.naturalWidth);
- if(size[0]==='auto'&&size[1]&&size[1]!=='auto')iw=im.naturalWidth*ih/im.naturalHeight;
- const horizontal=iw>=5.8*w&&iw<=7.2*w&&ih>=h*.85&&ih<=h*1.25,vertical=ih>=5.8*h&&ih<=7.2*h&&iw>=w*.85&&iw<=w*1.25;
- if(!horizontal&&!vertical)return null;
- const pos=st.backgroundPosition.split(/\s+/),off=(v,space)=>v?.endsWith('%')?parseFloat(v)*space/100:v==='right'||v==='bottom'?space:v==='center'?space/2:parseFloat(v)||0;
- const offset=horizontal?off(pos[0],w-iw):off(pos[1],h-ih);
- const span=horizontal?iw:ih,visible=horizontal?w:h;
- const candidates=[visible,span/6,(span-visible)/5].filter(x=>x>0);
- const step=candidates.sort((a,b)=>Math.abs(-offset/a-Math.round(-offset/a))-Math.abs(-offset/b-Math.round(-offset/b)))[0];
- const index=Math.round(-offset/step);if(index<0||index>5||Math.abs(-offset-index*step)>1.5)return null;
- const key=[url,iw,ih,w,h,step,horizontal].join('|');
- if(!tgPingOrders.has(key)){
-  try{
-   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});const scores=[];
-   for(let j=0;j<6;j++){
-    ctx.clearRect(0,0,w,h);ctx.drawImage(im,horizontal?-j*step:0,vertical?-j*step:0,iw,ih);
-    const px=ctx.getImageData(0,0,w,h).data;let score=0,red=0;
-    for(let k=0;k<px.length;k+=4){const r=px[k],g=px[k+1],b=px[k+2],a=px[k+3];if(a<120)continue;const hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(hi<60||hi-lo<24)continue;if(r>g*1.3&&r>b*1.2){red++;score+=3;}else if(r>b*1.35&&g>b*1.25)score+=2;else if(g>r*1.1&&g>b*1.1)score++;}
-    scores.push({red,score});
-   }
-   const a=scores[0],b=scores[5];let order=null;
-   if(b.red>a.red)order=1;else if(a.red>b.red)order=-1;else if(b.score>a.score+3)order=1;else if(a.score>b.score+3)order=-1;
-   tgPingOrders.set(key,order);
-  }catch{tgPingOrders.set(key,null);}
- }
- const order=tgPingOrders.get(key);return order===1?index+1:order===-1?6-index:null;
-}
-function tgPingSync(){
- for(const el of document.querySelectorAll(tgPingSelector)){
-  const old=el.getAttribute('data-tg-ping');if(old!==null)el.removeAttribute('data-tg-ping');
-  if(!active||!cfg.enabled||!cfg.hud)continue;
-  const frame=tgPingFrame(el);if(frame!==null)el.setAttribute('data-tg-ping',String(frame));
- }
-}
-setInterval(tgPingSync,250);
+// 1.2.66: native lag-N classes select the icon directly in CSS.
+
 
 let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled){alignGalaxyTopHud();tgOrbSync();}});}
