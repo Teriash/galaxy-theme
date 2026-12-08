@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.62
+// @version      1.2.64
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -526,6 +526,52 @@ function tgOrbSync(){
  }
 }
 setInterval(tgOrbSync,250);
+
+
+// 1.2.64: native six-frame lag sprite. No invented millisecond thresholds.
+const tgPingImages=new Map(),tgPingOrders=new Map();
+function tgPingFrame(el){
+ const st=getComputedStyle(el), w=el.clientWidth,h=el.clientHeight;
+ const url=st.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+ if(!url||!w||!h)return null;
+ let im=tgPingImages.get(url);if(!im){im=new Image();im.crossOrigin='anonymous';im.src=url;tgPingImages.set(url,im);return null;}
+ if(!im.complete||!im.naturalWidth)return null;
+ const size=st.backgroundSize.split(/\s+/),dim=(v,base,n)=>v?.endsWith('%')?parseFloat(v)*base/100:v?.endsWith('px')?parseFloat(v):n;
+ let iw=dim(size[0],w,im.naturalWidth),ih=dim(size[1],h,im.naturalHeight*iw/im.naturalWidth);
+ if(size[0]==='auto'&&size[1]&&size[1]!=='auto')iw=im.naturalWidth*ih/im.naturalHeight;
+ const near=(a,b)=>Math.abs(a-b)<.7;
+ const horizontal=near(iw,6*w)&&near(ih,h),vertical=near(ih,6*h)&&near(iw,w);
+ if(!horizontal&&!vertical)return null;
+ const pos=st.backgroundPosition.split(/\s+/),off=(v,space)=>v?.endsWith('%')?parseFloat(v)*space/100:parseFloat(v)||0;
+ const offset=horizontal?off(pos[0],w-iw):off(pos[1],h-ih),step=horizontal?w:h,index=Math.round(-offset/step);
+ if(index<0||index>5||!near(-offset,index*step))return null;
+ const key=[url,iw,ih,w,h].join('|');
+ if(!tgPingOrders.has(key)){
+  try{
+   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});
+   const scores=[];
+   for(let j=0;j<6;j++){
+    ctx.clearRect(0,0,w,h);ctx.drawImage(im,horizontal?-j*w:0,vertical?-j*h:0,iw,ih);
+    const px=ctx.getImageData(0,0,w,h).data;let red=0,green=0,lit=0;
+    for(let k=0;k<px.length;k+=4){const [r,g,b,a]=px.subarray(k,k+4);if(a<120)continue;const hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(hi<65||hi-lo<35)continue;if(r>g*1.35&&r>b*1.3)red++;if(g>r*1.2&&g>b*1.15)green++;if((r>g*1.35&&r>b*1.3)||(g>r*1.2&&g>b*1.15)||(r>b*1.5&&g>b*1.5))lit++;}
+    scores.push({red,green,lit});
+   }
+   const a=scores[0],b=scores[5];let order=null;
+   if(b.red>a.red+2&&b.lit>=a.lit)order=1;
+   else if(a.red>b.red+2&&a.lit>=b.lit)order=-1;
+   tgPingOrders.set(key,order);
+  }catch{tgPingOrders.set(key,null);}
+ }
+ const order=tgPingOrders.get(key);return order===1?index+1:order===-1?6-index:null;
+}
+function tgPingSync(){
+ for(const el of document.querySelectorAll('.bottom-panel .lagmeter .lag,.bottom-panel-of-bottom-positioner .lagmeter .lag')){
+  const old=el.getAttribute('data-tg-ping');if(old!==null)el.removeAttribute('data-tg-ping');
+  if(!active||!cfg.enabled||!cfg.hud)continue;
+  const frame=tgPingFrame(el);if(frame!==null)el.setAttribute('data-tg-ping',String(frame));
+ }
+}
+setInterval(tgPingSync,250);
 
 let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled){alignGalaxyTopHud();tgOrbSync();}});}

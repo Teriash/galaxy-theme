@@ -112,3 +112,7 @@ Test skladni, bez testu w grze.
 1.2.57: Neutral gray location separators in chat.
 
 1.2.58: location separators recognize optional spaces, unicode dashes and nested labels; gray text.
+
+1.2.63: Galaxy ping meter PNG, native positioning and value retained.
+
+1.2.64: six Galaxy lag icon PNGs; native six-frame sprite detection, original icon fallback if unrecognized. Restored pre-1.2.63 ping background.

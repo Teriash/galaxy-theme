@@ -1869,3 +1869,12 @@ html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="green"] {content:var(--tg-map-orb-g
 html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="yellow"] {content:var(--tg-map-orb-yellow)!important;}
 html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="red"] {content:var(--tg-map-orb-red)!important;}
 html.tg-v2.tg-hud .tg-hud41 img[data-tg-orb="orange"] {content:var(--tg-map-orb-orange)!important;}
+
+
+/* 1.2.64: replace only the native lag icon, not its tooltip. */
+html.tg-v2.tg-hud .bottom-panel .lagmeter .lag[data-tg-ping="1"], html.tg-v2.tg-hud .bottom-panel-of-bottom-positioner .lagmeter .lag[data-tg-ping="1"] {background:var(--tg-ping-state-1) center / contain no-repeat!important;}
+html.tg-v2.tg-hud .bottom-panel .lagmeter .lag[data-tg-ping="2"], html.tg-v2.tg-hud .bottom-panel-of-bottom-positioner .lagmeter .lag[data-tg-ping="2"] {background:var(--tg-ping-state-2) center / contain no-repeat!important;}
+html.tg-v2.tg-hud .bottom-panel .lagmeter .lag[data-tg-ping="3"], html.tg-v2.tg-hud .bottom-panel-of-bottom-positioner .lagmeter .lag[data-tg-ping="3"] {background:var(--tg-ping-state-3) center / contain no-repeat!important;}
+html.tg-v2.tg-hud .bottom-panel .lagmeter .lag[data-tg-ping="4"], html.tg-v2.tg-hud .bottom-panel-of-bottom-positioner .lagmeter .lag[data-tg-ping="4"] {background:var(--tg-ping-state-4) center / contain no-repeat!important;}
+html.tg-v2.tg-hud .bottom-panel .lagmeter .lag[data-tg-ping="5"], html.tg-v2.tg-hud .bottom-panel-of-bottom-positioner .lagmeter .lag[data-tg-ping="5"] {background:var(--tg-ping-state-5) center / contain no-repeat!important;}
+html.tg-v2.tg-hud .bottom-panel .lagmeter .lag[data-tg-ping="6"], html.tg-v2.tg-hud .bottom-panel-of-bottom-positioner .lagmeter .lag[data-tg-ping="6"] {background:var(--tg-ping-state-6) center / contain no-repeat!important;}
