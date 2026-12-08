@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.73
+// @version      1.2.74
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -195,23 +195,28 @@ function fixLootWindows(){
    }
   }
   for(const card of pane.querySelectorAll('.loot-item-wrapper')){
-   const all=[...card.querySelectorAll('button,.button,.widget-button,[role="button"],.btn-min')];
-   const controls=all.filter(e=>!all.some(a=>a!==e&&a.contains(e)));
-   for(const e of controls){
-    const hint=[e.getAttribute('title'),e.getAttribute('aria-label'),e.getAttribute('data-tip'),e.getAttribute('tip'),e.className,e.textContent].join(' ').toLowerCase();
-    let kind=/koniecznie|bardzo|must|need|double.check/.test(hint)?'need':/nie chc|pass|reject|decline|disagree|negative/.test(hint)?'pass':/chcę|chce|want|accept|agree|positive/.test(hint)?'want':'';
-    if(kind)e.dataset.tgLootChoice=kind;
-   }
-   // Native cards use the pair check/cross, with optional third priority button below.
-   if(controls.length===2||controls.length===3){
-    const ordered=controls.slice().sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)>8?x.top-y.top:x.left-y.left;});
-    ordered.forEach((e,i)=>{if(!e.dataset.tgLootChoice)e.dataset.tgLootChoice=['want','pass','need'][i];});
-   }
+   classifyLootControls(card);
   }
  }
 }
 
 
+// 1.2.74: classify check/cross/priority independently of their current state.
+function classifyLootControls(card){
+ const all=[...card.querySelectorAll('button,.button,.widget-button,[role="button"],.btn-min')];
+ const controls=all.filter(e=>!all.some(a=>a!==e&&a.contains(e)));
+ const ordered=controls.slice().sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)>8?x.top-y.top:x.left-y.left;});
+ for(const e of card.querySelectorAll('[data-tg-loot-choice]'))if(!controls.includes(e)){delete e.dataset.tgLootChoice;delete e.dataset.tgFilterState;}
+ if(ordered.length===2||ordered.length===3){
+  ordered.forEach((e,i)=>{const kind=['want','pass','need'][i];if(e.dataset.tgLootChoice!==kind)e.dataset.tgLootChoice=kind;});
+ }else for(const e of controls){
+  const hint=[e.getAttribute('title'),e.getAttribute('aria-label'),e.getAttribute('data-tip'),e.getAttribute('tip'),e.className,e.textContent].join(' ').toLowerCase();
+  const kind=/nie\s*chc|pass|reject|decline|disagree|negative|cross|cancel|\bred\b/.test(hint)?'pass':/koniecznie|bardzo|must|need|double.check/.test(hint)?'need':/chcę|chce|want|accept|agree|positive/.test(hint)?'want':'';
+  if(kind&&e.dataset.tgLootChoice!==kind)e.dataset.tgLootChoice=kind;
+ }
+ return controls.filter(e=>e.dataset.tgLootChoice);
+}
+const lootPending=new WeakMap();
 // The game's displayed loot decision is authoritative, including automatic filters.
 function lootDecision(text){
  const t=text.trim().toLowerCase().replace(/\s+/g,' ');
@@ -236,7 +241,7 @@ function setLootChoice(card,choice,remember=true){
 }
 function syncLootFilter(){
  for(const card of document.querySelectorAll('.loot-window .loot-item-wrapper')){
-  const controls=[...card.querySelectorAll('[data-tg-loot-choice]')];
+  const controls=classifyLootControls(card);
   if(!controls.length)continue;
   const labels=[...card.querySelectorAll('div,span,label,p,.info')].filter(e=>!e.closest('[data-tg-loot-choice],button,[role=button],.button,.widget-button')&&!e.querySelector('[data-tg-loot-choice]')&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
   const decisions=[...new Set(labels.map(e=>lootDecision(e.textContent)).filter(Boolean))];
@@ -245,18 +250,31 @@ function syncLootFilter(){
    const native=controls.filter(e=>e.matches('.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed=true],[aria-checked=true],[data-selected=true],:has(input:checked)'));
    if(native.length===1)choice=native[0].dataset.tgLootChoice;
   }
+  const pending=lootPending.get(card);
+  if(pending){
+   if(choice===pending.choice){lootPending.delete(card);}
+   else if(performance.now()<pending.until){choice=pending.choice;}
+   else {lootPending.delete(card);}
+  }
   if(!choice) choice=card.dataset.tgManualChoice || card.dataset.tgCurrentLootChoice || '';
   setLootChoice(card,choice,false);
  }
 }
 root.addEventListener('click',ev=>{
- const btn=ev.target.closest('[data-tg-loot-choice]');
- if(!btn || !root.contains(btn)) return;
- const card=btn.closest('.loot-item-wrapper');
- if(!card) return;
- setLootChoice(card,btn.dataset.tgLootChoice||'',true);
+ if(!active||!cfg.enabled)return;
+ const target=ev.target instanceof Element?ev.target:null;
+ const card=target?.closest('.loot-window .loot-item-wrapper');
+ if(!card)return;
+ classifyLootControls(card);
+ const btn=target.closest('[data-tg-loot-choice]');
+ if(!btn||!card.contains(btn)||btn.matches('.disabled,.disable,:disabled,[aria-disabled="true"]'))return;
+ const choice=btn.dataset.tgLootChoice;
+ if(!choice)return;
+ lootPending.set(card,{choice,until:performance.now()+800});
+ setLootChoice(card,choice,true);
  requestAnimationFrame(()=>{if(active&&cfg.enabled)syncLootFilter();});
-});
+ setTimeout(()=>{if(active&&cfg.enabled&&card.isConnected)syncLootFilter();},850);
+},true);
 const lootStateObserver=new MutationObserver(()=>{if(active&&cfg.enabled)syncLootFilter();});
 lootStateObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','data-selected','checked']});
 function styleMessageInset(win){

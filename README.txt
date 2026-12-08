@@ -124,3 +124,5 @@ Test skladni, bez testu w grze.
 1.2.72: darker bag slot backgrounds and borders only.
 
 1.2.73: inventory-only grid texture override; Observed quests uses existing translucent small-widget styling.
+
+1.2.74: loot choice classification and click-state synchronization; preserve native game decisions.
