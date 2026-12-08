@@ -1885,14 +1885,17 @@ html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag:is(.lag-0,.lag-1,.lag
   transform-origin:center center!important;
 }
 
-/* 1.2.72: darken only the inventory item grid, not the bag selectors. */
-html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper .inventory-grid-bg,
-html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper .inventory-grid :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat),
-html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper .inventory-grid-bg :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat) {
+
+/* 1.2.73: override the actual grid texture at its inventory-only hosts.
+   Do not alter item sprites, equipped slots or bag navigation. */
+html.tg-v2.tg-inventory body :is(.inventory_wrapper,.inventory-wrapper,.inventory-grid,.inventory-grid-bg) :is(.inventory-grid-bg,.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat):not(:is(.bags-navigation,.bags-navigation-bg,.bag-slot-wrapper,.eq-slot,.equipment-wrapper-outline,.item) *),
+html.tg-v2.tg-inventory body :is(.inventory-grid-bg,.inventory-grid.interface-element-item-slot-grid-stretch):not(:is(.bags-navigation,.bag-slot-wrapper,.eq-slot,.item) *) {
+ --tg-grid:var(--tg-bag-grid-dark);
  background:var(--tg-bag-grid-dark) 0 0/33px 33px repeat!important;
 }
-html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper :is(.inventory-grid,.inventory-grid-bg) :is(.interface-element-one-item-slot,.interface-element-one-item-slot-2,.interface-element-one-black-tile,.interface-element-one-gray-tile):not(.item):not(.eq-slot):not(.bag-slot-wrapper):not(.bag-slot-wrapper *):not(.item *) {
+html.tg-v2.tg-inventory body :is(.inventory-grid,.inventory-grid-bg,.inventory_wrapper,.inventory-wrapper) :is(.interface-element-one-item-slot,.interface-element-one-item-slot-2,.interface-element-one-black-tile,.interface-element-one-gray-tile):not(:is(.item,.eq-slot,.bag-slot-wrapper,.bags-navigation,.bags-navigation-bg)):not(:is(.item,.eq-slot,.bag-slot-wrapper,.bags-navigation,.bags-navigation-bg,.equipment-wrapper-outline) *) {
+ --tg-slot:var(--tg-bag-slot-dark);
  background:var(--tg-bag-slot-dark) center/100% 100% no-repeat!important;
- box-shadow:inset 0 0 0 1px #35425c!important;
+ box-shadow:inset 0 0 0 1px #28354c!important;
  border-image:none!important;
 }

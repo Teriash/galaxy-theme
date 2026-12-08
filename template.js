@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.72
+// @version      1.2.73
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -159,7 +159,7 @@ function fixWidgetWindows(){
 
 
 function fixSpecialWidgets(){
- const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze|Zagadka)(?:\s|$)/i;
+ const names=/^(Okno przelogowywania|Ekwipunek Postaci|Grupa|Gracze na mapie|Sortownik|Podgląd|Szczegóły|Podręczna mapa|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze|Obserwowane zadania|Zagadka)(?:\s|$)/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   if(!names.test(text))continue;
@@ -168,7 +168,7 @@ function fixSpecialWidgets(){
   if(!win)continue;
   win.classList.add('tg-special-window');
   if(/^Zagadka$/i.test(text))win.classList.add('tg-riddle-window');
-  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze|Zagadka)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
+  if(/^(Gracze na mapie|Sortownik|Podgląd|Szczegóły|Minutnik|Wykrywanie na mapie|Poszukiwani Gracze|Obserwowane zadania|Zagadka)(?:\s|$)/i.test(text))win.classList.add('tg-new-small-window');
   if(/^Podręczna mapa(?:\s|$)/i.test(text))win.classList.add('tg-map-window');
   if(/^Minutnik(?:\s|$)/i.test(text))win.classList.add('tg-minutnik-window');
   const wr=win.getBoundingClientRect();

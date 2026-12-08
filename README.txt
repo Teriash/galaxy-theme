@@ -122,3 +122,5 @@ Test skladni, bez testu w grze.
 1.2.72: Ping icon visual scale 150%, native layout and six states retained.
 
 1.2.72: darker bag slot backgrounds and borders only.
+
+1.2.73: inventory-only grid texture override; Observed quests uses existing translucent small-widget styling.
