@@ -1879,8 +1879,8 @@ html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-3 {background-ima
 html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-4 {background-image:var(--tg-ping-state-5)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
 html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag.lag-5 {background-image:var(--tg-ping-state-6)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;}
 
-/* 1.2.67: enlarge only the six known ping icons, keeping the layout unchanged. */
+/* 1.2.68: enlarge only the six known ping icons, keeping the layout unchanged. */
 html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag:is(.lag-0,.lag-1,.lag-2,.lag-3,.lag-4,.lag-5) {
-  transform:scale(1.5)!important;
+  transform:translate(-1px,1px) scale(1.62)!important;
   transform-origin:center center!important;
 }
