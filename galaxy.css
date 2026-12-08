@@ -1885,11 +1885,13 @@ html.tg-v2.tg-hud body .bottom.positioner .lagmeter > .lag:is(.lag-0,.lag-1,.lag
   transform-origin:center center!important;
 }
 
-/* 1.2.71: darker bag slot artwork only; keep item rarity graphics untouched. */
-html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper :is(.inventory-grid-bg,.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat) {
+/* 1.2.72: darken only the inventory item grid, not the bag selectors. */
+html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper .inventory-grid-bg,
+html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper .inventory-grid :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat),
+html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper .inventory-grid-bg :is(.interface-element-item-slot-grid-stretch,.interface-element-one-item-slot-background-to-repeat) {
  background:var(--tg-bag-grid-dark) 0 0/33px 33px repeat!important;
 }
-html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper :is(.interface-element-one-item-slot,.interface-element-one-item-slot-2,.interface-element-one-black-tile,.interface-element-one-gray-tile,.bag-slot-wrapper):not(.item):not(.eq-slot) {
+html.tg-v2.tg-inventory body .game-window-positioner .inventory_wrapper :is(.inventory-grid,.inventory-grid-bg) :is(.interface-element-one-item-slot,.interface-element-one-item-slot-2,.interface-element-one-black-tile,.interface-element-one-gray-tile):not(.item):not(.eq-slot):not(.bag-slot-wrapper):not(.bag-slot-wrapper *):not(.item *) {
  background:var(--tg-bag-slot-dark) center/100% 100% no-repeat!important;
  box-shadow:inset 0 0 0 1px #35425c!important;
  border-image:none!important;
