@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes - Galaxy 2.0
 // @namespace    teriash.themes
-// @version      1.2.60
+// @version      1.2.61
 // @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -305,23 +305,25 @@ function alignGalaxyTopHud(){
   const leaves=all.filter(e=>e.textContent.trim()&&!Array.from(e.children).some(c=>c.textContent.trim()));
   const used=new Set();
   const choose=(arr,x,y)=>arr.filter(e=>!used.has(e)&&![...used].some(u=>u.contains(e)||e.contains(u))).sort((a,c)=>{const d=e=>{const p=norm(e);return Math.abs(p.x-x)+1.4*Math.abs(p.y-y);};return d(a)-d(c);})[0];
-  const put=(e,role,x,y)=>{if(!e)return;e.style.setProperty('--tg41-x','0px');e.style.setProperty('--tg41-y','0px');e.dataset.tg41Role=role;const r=e.getBoundingClientRect();used.add(e);e.style.setProperty('--tg41-x',`${b.left+L+W*x-r.left-r.width/2}px`);e.style.setProperty('--tg41-y',`${b.top+T+H*y-r.top-r.height/2}px`);e.dataset.tg41Role=role;};
+  const put=(e,role,x,y)=>{if(!e||used.has(e)||[...used].some(u=>u.contains(e)||e.contains(u)))return;e.style.setProperty('--tg41-x','0px');e.style.setProperty('--tg41-y','0px');e.dataset.tg41Role=role;const r=e.getBoundingClientRect();used.add(e);e.style.setProperty('--tg41-x',`${b.left+L+W*x-r.left-r.width/2}px`);e.style.setProperty('--tg41-y',`${b.top+T+H*y-r.top-r.height/2}px`);e.dataset.tg41Role=role;};
   const text=e=>e.textContent.trim();
-  const numeric=e=>/^\d[\d\s.,]*$/.test(text(e));
+  const numeric=e=>/^[+-]?\s*\d(?:[\d\s.,’']*\d)?\s*(?:g|k|m|b|t|kk|mln|mld|zł|sł|sl)?$/iu.test(text(e));
   const coords=leaves.find(e=>/^\(\s*\d+\s*,\s*\d+\s*\)$/.test(text(e)));
   const nick=choose(leaves.filter(e=>norm(e).y<.38&&!numeric(e)&&text(e).length>2),.5,.18);
   const middle=leaves.filter(e=>norm(e).y>.25&&norm(e).y<.75&&!numeric(e)&&e!==coords&&e!==nick&&text(e).length>1);
   const map=choose(middle.filter(e=>norm(e).x<.58),.34,.52);
   const world=choose(middle.filter(e=>norm(e).x>.60),.79,.52);
-  const gold=choose(leaves.filter(e=>numeric(e)&&norm(e).y>.55&&norm(e).x<.57),.40,.84);
-  const credits=choose(leaves.filter(e=>numeric(e)&&norm(e).y>.55&&norm(e).x>.57),.75,.84);
-  if(!nick||!map||!coords||!world||!gold||!credits)continue; // keep native fallback if DOM is unfamiliar
-  const controls=all.filter(e=>{const p=norm(e),cl=typeof e.className==='string'?e.className:'';return p.w>=10&&p.w<=36&&p.h>=10&&p.h<=36&&p.y>.53&&(/plus|button|btn|add|credit|gold/i.test(cl)||e.matches('button,[role=button]')||text(e)==='+');});
-  const plus1=choose(controls,.25,.83), plus2=choose(controls.filter(e=>e!==plus1),.59,.83);
+  const currency=(selector,left)=>choose(leaves.filter(e=>e.closest(selector)&&numeric(e)),left?.40:.75,.84)||choose(leaves.filter(e=>numeric(e)&&norm(e).y>.55&&(left?norm(e).x<.57:norm(e).x>.57)),left?.40:.75,.84);
+  const gold=currency('.herogold',true), credits=currency('.herocredits',false);
+  // Use native layout with neutral artwork only when the main text anchors are unknown.
+  if(!nick||!map||!coords||!world)continue;
+  const reserved=[nick,map,coords,world,gold,credits].filter(Boolean);
+  const controls=all.filter(e=>{if(reserved.some(u=>u===e||u.contains(e)||e.contains(u)))return false;const p=norm(e),cl=typeof e.className==='string'?e.className:'';return p.w>=10&&p.w<=36&&p.h>=10&&p.h<=36&&p.y>.53&&(/plus|button|btn|add|credit|gold/i.test(cl)||e.matches('button,[role=button]')||text(e)==='+');});
+  const plus1=choose(controls.filter(e=>norm(e).x<.55),.25,.83), plus2=choose(controls.filter(e=>norm(e).x>=.55),.59,.83);
   const dots=all.filter(e=>{const p=norm(e);return !text(e)&&p.x<.22&&p.y>.28&&p.y<.75&&p.w>=8&&p.w<=25&&p.h>=8&&p.h<=25;});
   const dot=choose(dots,.10,.53);
   // Do not display baked icons or move controls unless every live field was identified.
-  if(!plus1||!plus2||!dot)continue;
+  // Missing optional controls must not prevent alignment of the other fields.
   hud.style.setProperty('--tg41-currency-width',Math.round(W*.215)+'px');hud.style.setProperty('--tg41-width',W+'px');hud.style.setProperty('--tg41-height',H+'px');hud.style.setProperty('--tg41-left',L+'px');hud.style.setProperty('--tg41-top',T+'px');hud.style.setProperty('--tg41-map-width',Math.round(W*.245)+'px');
   const isStatic=getComputedStyle(hud).position==='static';
   hud.classList.toggle('tg-hud41-static',isStatic);hud.classList.add('tg-hud41');
@@ -487,8 +489,10 @@ document.addEventListener('click',tgComposerQueue,true);document.addEventListene
 
 let tg41Frame=0;
 function queueGalaxyTopHud(){if(!tg41Frame)tg41Frame=requestAnimationFrame(()=>{tg41Frame=0;if(active&&cfg.enabled)alignGalaxyTopHud();});}
-const tg41TextObserver=new MutationObserver(records=>{if(records.some(r=>r.target.parentElement?.closest('.hud-container')))queueGalaxyTopHud();});
-tg41TextObserver.observe(root,{subtree:true,characterData:true});
+const tg41TextObserver=new MutationObserver(records=>{if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest('.hud-container')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('.hud-container')||n.querySelector('.hud-container')));}))queueGalaxyTopHud();});
+tg41TextObserver.observe(root,{subtree:true,characterData:true,childList:true});
+window.addEventListener('resize',queueGalaxyTopHud);
+window.addEventListener('pageshow',queueGalaxyTopHud);
 
 // Shop footer: raise the native stacking branches, never move or reparent controls.
 function fixShopFooter(){
