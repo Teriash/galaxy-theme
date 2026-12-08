@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Teriash Themes - Galaxy 2.0
+// @name         Teriash Themes
 // @namespace    teriash.themes
 // @version      1.2.61
-// @description  Lokalny motyw nowego interfejsu Margonem; bez sieci i telemetrii.
+// @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
 // @exclude      https://forum.margonem.pl/*
