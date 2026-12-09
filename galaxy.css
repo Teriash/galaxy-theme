@@ -1925,15 +1925,23 @@ html.tg-v2.tg-hud body .tg-tray79.tg-tray79 {
  background-position:0 0,var(--tg-tray-texture-position,center)!important;
  background-repeat:no-repeat,repeat!important;
  clip-path:var(--tg-tray-clip,none)!important;
- box-shadow:none!important;filter:none!important;
+ border:none!important;
+ border-image:none!important;
+ outline:none!important;
+ box-shadow:none!important;
+ filter:none!important;
+ overflow:hidden!important;
 }
 html.tg-v2.tg-hud body .tg-tray-slot79.tg-tray-slot79 {background:var(--tg-slot) center/100% 100% no-repeat!important;filter:none!important;}
 
 /* 1.2.82: common screen-space texture for the base and extended trays. */
 html.tg-v2.tg-hud.tg-tray82-expanded body .layer.interface-layer .positioner.bottom .bg {
- background-image:linear-gradient(180deg,#51668d 0 1px,#202d4b 1px 2px,transparent 2px),var(--tg-galaxy-bottom)!important;
- background-size:100% 100%,var(--tg-tray82-base-size,cover)!important;
- background-position:0 0,var(--tg-tray82-base-pos,center)!important;
- background-repeat:no-repeat,repeat!important;
+ background-image:var(--tg-galaxy-bottom)!important;
+ background-size:var(--tg-tray82-base-size,cover)!important;
+ background-position:var(--tg-tray82-base-pos,center)!important;
+ background-repeat:repeat!important;
  box-shadow:none!important;
 }
+
+
+/* 1.2.83: remove stray horizontal seam on the right tray by neutralizing native borders and the base top stripe. */

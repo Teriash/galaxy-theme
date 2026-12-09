@@ -139,4 +139,4 @@ Test skladni, bez testu w grze.
 
 1.2.81: correct tray outline for mirrored native transforms; thinner, darker edge.
 
-1.2.82: shared texture coordinates and mirrored texture compensation; profile preview footer cleanup.
+1.2.83: shared texture coordinates and mirrored texture compensation; profile preview footer cleanup.
