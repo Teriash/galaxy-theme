@@ -1916,3 +1916,8 @@ html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :
 html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :is(.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.console-content,.console-output,.console-wrapper,.content-wrapper,.scroll-wrapper,.scroll-pane) {border-left-color:transparent!important;border-right-color:transparent!important;border-image:none!important;box-shadow:none!important;outline:none!important;}
 html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :is(.left-decor,.right-decor,.left-border,.right-border,.border-left,.border-right,.left-cap,.right-cap):not(.header-label *):not(.header-label-positioner *):not(.button *):not(.widget-button *):not(.scrollbar-wrapper *) {background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
 html.tg-v2 body .tg-console76.tg-console76 > .content {border-left-color:transparent!important;border-right-color:transparent!important;border-image:none!important;box-shadow:none!important;}
+
+/* 1.2.77: preserve the native curved widget tray sprite silhouette and slot geometry. */
+html.tg-v2.tg-hud body .tg-widget-editor77-sprite.tg-widget-editor77-sprite {
+ filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(1.7) brightness(.78) contrast(1.08)!important;
+}

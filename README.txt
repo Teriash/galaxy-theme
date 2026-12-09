@@ -130,3 +130,5 @@ Test skladni, bez testu w grze.
 1.2.75: synchronize channel picker colours, including slash shortcuts.
 
 1.2.76: Konsola - usuniecie obrysu dolnej belki i bocznych dekoracji.
+
+1.2.77: Galaxy palette for the expanded native widget editor tray; original sprite geometry retained.

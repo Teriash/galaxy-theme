@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.76
+// @version      1.2.77
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -600,7 +600,31 @@ function fixShopFooter(){
  }
 }
 
+// 1.2.77: recolor native widget editor sprites without changing their alpha or geometry.
+function fixWidgetEditorBar(){
+ const activeEditor=[...document.querySelectorAll('.settings-window,.border-window')].some(w=>w.getClientRects().length && w.textContent.includes('Ustaw domyślne widgety') && [...w.querySelectorAll('.button,.widget-button,button')].some(b=>b.getClientRects().length && b.textContent.trim()==='Ustaw domyślne widgety'));
+ const marked=new Set();
+ if(activeEditor){
+  const bottom=document.querySelector('.layer.interface-layer .positioner.bottom,.bottom.positioner');
+  const roots=bottom?[bottom,...document.querySelectorAll('.layer.interface-layer .main-column')]:[];
+  for(const scope of roots) for(const e of scope.querySelectorAll('div,span')){
+   if(e.closest('.bottom-panel-of-bottom-positioner,.lagmeter,.hp-indicator-wrapper,.usable-slot,.item,.border-window,.new-chat-window,.inventory_wrapper,.widget-button,.button'))continue;
+   const r=e.getBoundingClientRect();
+   if(r.width<20||r.height<15||r.height>145||r.bottom<innerHeight-115||r.top<innerHeight-155)continue;
+   const st=getComputedStyle(e), cls=String(e.className||'');
+   if(st.backgroundImage==='none'||!st.backgroundImage.includes('url(')||st.backgroundImage.includes('data:image'))continue;
+   const decor=/background|graphic|wood|frame|decor|slot|(?:^|[-_ ])bg(?:$|[-_ ])/i.test(cls);
+   if(!decor && !(r.width>=100 && !e.textContent.trim()))continue;
+   // Only graphic-only surfaces: never recolor an ancestor of interactive widget icons.
+   if(e.children.length||e.textContent.trim())continue;
+   marked.add(e);
+  }
+ }
+ for(const e of document.querySelectorAll('.tg-widget-editor77-sprite'))if(!marked.has(e))e.classList.remove('tg-widget-editor77-sprite');
+ for(const e of marked)e.classList.add('tg-widget-editor77-sprite');
+}
 function fixHudBackdrop(){
+ fixWidgetEditorBar();
  fixShopFooter();
  queueGalaxyTopHud();
  for(const el of document.querySelectorAll('.bottom-panel-of-bottom-positioner .bottom-panel-graphic')){
