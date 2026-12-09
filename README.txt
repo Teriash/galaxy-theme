@@ -132,3 +132,5 @@ Test skladni, bez testu w grze.
 1.2.76: Konsola - usuniecie obrysu dolnej belki i bocznych dekoracji.
 
 1.2.77: Galaxy palette for the expanded native widget editor tray; original sprite geometry retained.
+
+1.2.79: stable widget tray markers, original Galaxy bottom texture on both sides; no editor-only gating.
