@@ -1971,3 +1971,25 @@ html.tg-v2.tg-cursor body :is(.do-action-cursor,.popup-menu .menu-item) {cursor:
 /* 1.2.91: native cursor substitution without per-frame global style invalidation. */
 html.tg-v2.tg-cursor {--tg-native-pointer91:var(--tg-cursor-interact) 1 1,pointer;}
 html.tg-v2.tg-cursor body :is(.do-action-cursor,.popup-menu .menu-item,.menu-item,.button,.widget-button,.card-button-test,button,[role="button"]):not(:disabled):not(.disabled):not(.disable):not(.attack-cursor):not(.gather-cursor) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
+
+/* 1.2.92: static graphics only, no extra polling or DOM observers. */
+html.tg-v2.tg-map .game-layer :is(.move-marker,.movement-marker,.map-click-marker,.click-marker,.destination-marker,.walk-marker,.walk-point,.target-cross,.move-cross,.click-cross,.click-point,.map-click-point) {
+ background-image:var(--tg-move-cross)!important;
+ background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+html.tg-v2.tg-map .game-layer img:is(.move-marker,.movement-marker,.map-click-marker,.click-marker,.destination-marker,.walk-marker,.walk-point,.target-cross,.move-cross,.click-cross,.click-point,.map-click-point) {
+ content:var(--tg-move-cross)!important;
+}
+/* Native item rarity borders are intentionally excluded. Nine-slice frame keeps
+   the corners proportional on different tooltip sizes without changing layout. */
+html.tg-v2.tg-tips body :is(.tip-wrapper,.tooltip-wrapper,.tip-window):not(.t_item):not([data-type="t_item"]):not([data-item-type]):not(:has(.t_item,.item-head,[data-type="t_item"],[data-item-type])) {
+ border-color:transparent!important;
+ border-image:var(--tg-tooltip-galaxy-frame) 12 / 5px / 0 stretch!important;
+ box-shadow:0 2px 6px #05081799!important;
+ background-color:#10172b!important;
+}
+html.tg-v2.tg-tips body :is(.tip-wrapper,.tooltip-wrapper,.tip-window):not(.t_item):not([data-type="t_item"]):not([data-item-type]):not(:has(.t_item,.item-head,[data-type="t_item"],[data-item-type])) > :is(.tip-border,.tooltip-border,.border-image,.tip-frame) {
+ border-color:transparent!important;
+ border-image:var(--tg-tooltip-galaxy-frame) 12 / 5px / 0 stretch!important;
+ background-image:none!important;box-shadow:none!important;
+}

@@ -154,3 +154,5 @@ Test skladni, bez testu w grze.
 1.2.90: Confirmed 5n.cur interaction cursor, action canvas and context menu.
 
 1.2.91: native 5n.cur CSS substitution; removed pointer polling and whole-page cursor toggles; scoped loot observer; throttled layout refresh.
+
+1.2.92: Galaxy move cross and non-item tooltip frame. CSS selectors for movement marker require in-game confirmation; canvas-rendered markers need a separate native asset integration. No new timers or observers.
