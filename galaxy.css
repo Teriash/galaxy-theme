@@ -2013,3 +2013,10 @@ html.tg-v2.tg-tips body .tip-wrapper.normal-tip.normal-tip.normal-tip:not(.t_ite
  border-radius:3px!important;
 }
 html.tg-v2.tg-map body img[src*="cross.gif"] {content:var(--tg-move-cross)!important;}
+
+/* 1.2.95: confirmed normal tooltip and cross resource. */
+html.tg-v2.tg-tips {--tg-normal-shadow95:0 0 0 1px #11192f,0 0 0 2px #526b9a,0 0 0 3px #253657,0 0 0 4px #11192f,0 3px 8px 4px #05081799;}
+html.tg-v2.tg-tips .tip-wrapper.normal-tip:not(.t_item):not([data-type="t_item"]):not(:has(.item-head,.t_item)) {box-shadow:var(--tg-normal-shadow95)!important;border-image:none!important;outline:none!important;}
+html.tg-v2.tg-map {--tg-cross95:var(--tg-move-cross);}
+html.tg-v2.tg-map [style*="cross.gif"]:not(img) {background-image:var(--tg-move-cross)!important;}
+html.tg-v2.tg-map img[src*="cross.gif"] {content:var(--tg-move-cross)!important;}

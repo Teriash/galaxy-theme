@@ -160,3 +160,5 @@ Test skladni, bez testu w grze.
 1.2.93: Potwierdzony normal-tip (box-shadow) oraz podmiana /img/cross.gif przy ustawianiu src. Po zmianie opcji Minimapa odswiez gre, aby przeladowac zasoby Canvas.
 
 1.2.94: normal tooltip shadow; targeted Canvas 2D cross.gif replacement.
+
+1.2.95: source-level cross replacement; normal tooltip shadow; no canvas draw hook.

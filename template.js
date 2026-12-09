@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.94
+// @version      1.2.95
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -15,32 +15,19 @@
 (() => {
 'use strict';
 const ASSETS = /* ASSETS */;
-// 1.2.94: preserve native source, replace only the confirmed cross during drawing.
+// 1.2.95: replace only the confirmed source at image assignment, not every canvas draw.
 let tgCrossEnabled93=true;
 try {
  const saved=GM_getValue('galaxy-v125',GM_getValue('galaxy-v04',{}))||{};
  tgCrossEnabled93=saved.enabled!==false&&saved.map!==false;
  const page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
- const replacement=new page.Image();
- replacement.src=ASSETS['move-cross'];
- const native=page.CanvasRenderingContext2D.prototype.drawImage;
- const cache=new WeakMap();
- const matches=v=>/(?:^|\/)img\/cross\.gif(?:[?#]|$)/i.test(v||'');
- page.CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
-  if(tgCrossEnabled93&&replacement.complete&&replacement.naturalWidth&&image&&image.tagName==='IMG'){
-   let known=cache.get(image);
-   const src=image.currentSrc||image.src;
-   if(!known||known.src!==src){known={src,cross:matches(src)};cache.set(image,known);}
-   if(known.cross){
-    const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;
-    if(args.length===2)return native.call(this,replacement,args[0],args[1],w,h);
-    if(args.length===4)return native.call(this,replacement,...args);
-    if(args.length===8&&w&&h)return native.call(this,replacement,args[0]*replacement.naturalWidth/w,args[1]*replacement.naturalHeight/h,args[2]*replacement.naturalWidth/w,args[3]*replacement.naturalHeight/h,...args.slice(4));
-   }
-  }
-  return native.apply(this,arguments);
- };
-}catch(_){}
+ const proto=page.HTMLImageElement.prototype;
+ const desc=Object.getOwnPropertyDescriptor(proto,'src');
+ const isCross=v=>typeof v==='string'&&/(?:^|\/)img\/cross\.gif(?:[?#]|$)/i.test(v);
+ if(desc?.set&&desc.configurable){
+  Object.defineProperty(proto,'src',{...desc,set:function(v){return desc.set.call(this,tgCrossEnabled93&&isCross(v)?ASSETS['move-cross']:v);}});
+ }
+}catch(_){ /* DOM/CSS fallback below. */ }
 function initGalaxy(){
 const CSS = /* CSS */;
 const root = document.documentElement;
@@ -387,6 +374,14 @@ function alignGalaxyTopHud(){
 const tgTipRoot = '.tip-wrapper[data-type="t_item"],.t_item,.tip-wrapper:has(.item-head)';
 let tgTipFrame=0;
 function tgTipPalette(){
+ for(const tip of document.querySelectorAll('.tip-wrapper.normal-tip')){
+  if(tip.matches('.t_item,.t-leg,.t-her,.t-uni,.t-art')||tip.getAttribute('data-type')==='t_item'||tip.querySelector('.item-head,.t_item'))continue;
+  const old=tip.style.getPropertyValue('box-shadow');
+  if(!old.includes('--tg-normal-shadow95')){
+   const fallback=old||getComputedStyle(tip).boxShadow||'none';
+   tip.style.setProperty('box-shadow',`var(--tg-normal-shadow95, ${fallback})`,'important');
+  }
+ }
  const roots=[...document.querySelectorAll(tgTipRoot)].filter(e=>!e.parentElement?.closest(tgTipRoot));
  for(const tip of roots){
   const marked=tip.querySelectorAll('[data-tg-tip-tone]');
@@ -419,8 +414,9 @@ function tgTipPalette(){
  }
 }
 function queueTgTipPalette(){if(!tgTipFrame)tgTipFrame=requestAnimationFrame(()=>{tgTipFrame=0;tgTipPalette();});}
+const tgTipWatch=tgTipRoot+',.tip-wrapper.normal-tip';
 const tgTipObserver=new MutationObserver(records=>{
- if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest(tgTipRoot)||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(tgTipRoot)||n.querySelector(tgTipRoot)));}))queueTgTipPalette();
+ if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest(tgTipWatch)||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(tgTipWatch)||n.querySelector(tgTipWatch)));}))queueTgTipPalette();
 });
 tgTipObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','data-type','data-item-type','color']});
 // Tooltip observer handles actual tooltip changes; no full tooltip scan on pointerover.
@@ -725,6 +721,13 @@ const tgPointerFile=/(?:^|\/)5n\.cur(?:[?#"')]|$)/i;
 function tgPatchPointerRules(rules){
  for(const rule of rules){
   if(rule.style){
+   for(const prop of ['background-image','background']){
+    const bg=rule.style.getPropertyValue(prop);
+    if(bg&&!bg.includes('--tg-cross95')&&/img\/cross\.gif(?:[?#"')]|$)/i.test(bg)){
+     const replaced=bg.replace(/url\(\s*(?:"[^"]*img\/cross\.gif[^"]*"|'[^']*img\/cross\.gif[^']*'|[^)]*img\/cross\.gif[^)]*)\s*\)/gi,m=>`var(--tg-cross95, ${m})`);
+     if(replaced!==bg)rule.style.setProperty(prop,replaced,rule.style.getPropertyPriority(prop));
+    }
+   }
    const v=rule.style.getPropertyValue('cursor');
    if(v&&!v.includes('--tg-native-pointer91')&&(tgPointerNative.test(v)||tgPointerFile.test(v))){
     rule.style.setProperty('cursor',`var(--tg-native-pointer91, ${v})`,rule.style.getPropertyPriority('cursor'));
