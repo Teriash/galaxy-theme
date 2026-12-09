@@ -318,7 +318,7 @@ html.tg-v2 :is(.border-window input:not([type=checkbox]):not([type=radio]):not([
 }
 
 html.tg-v2.tg-cursor :is(.default-cursor) {
-  cursor: var(--tg-cursor) 2 2, default !important;
+  cursor: var(--tg-cursor-default) 2 2, default !important;
 }
 html.tg-v2 body .MBEditor .buttons-wrapper .checkbox-wrapper .mb-label{color:var(--tg-accent)!important;}
 html.tg-v2 body .MBEditor .buttons-wrapper .clear-btn .mb-label{color:var(--tg-accent)!important;}
@@ -1945,3 +1945,8 @@ html.tg-v2.tg-hud.tg-tray82-expanded body .layer.interface-layer .positioner.bot
 
 
 /* 1.2.83: remove stray horizontal seam on the right tray by neutralizing native borders and the base top stripe. */
+
+/* 1.2.84: four Galaxy cursors; only native cursor role classes. */
+html.tg-v2.tg-cursor :is(.pointer-cursor,.talk-cursor,.npc-cursor,.dialogue-cursor,.interact-cursor,.interaction-cursor,.cursor-pointer,.cursor-talk) {cursor:var(--tg-cursor-interact) 3 2,pointer!important;}
+html.tg-v2.tg-cursor :is(.attack-cursor,.battle-cursor,.fight-cursor,.sword-cursor,.cursor-attack) {cursor:var(--tg-cursor-attack) 2 2,crosshair!important;}
+html.tg-v2.tg-cursor :is(.grab-cursor,.hand-cursor,.take-cursor,.pick-cursor,.collect-cursor,.gather-cursor,.resource-cursor,.cursor-grab) {cursor:var(--tg-cursor-gather) 5 10,grab!important;}

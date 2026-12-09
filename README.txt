@@ -140,3 +140,5 @@ Test skladni, bez testu w grze.
 1.2.81: correct tray outline for mirrored native transforms; thinner, darker edge.
 
 1.2.83: shared texture coordinates and mirrored texture compensation; profile preview footer cleanup.
+
+1.2.84: Four Galaxy cursor PNGs. Default cursor selector confirmed in previous theme; other cursor role selectors are candidates and require in-game verification. Enable Kursor PNG in Galaxy settings if previously disabled.

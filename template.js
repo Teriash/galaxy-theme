@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.83
+// @version      1.2.84
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -18,7 +18,7 @@ function initGalaxy(){
 const ASSETS = /* ASSETS */;
 const CSS = /* CSS */;
 const root = document.documentElement;
-const defaults = {enabled:true, inventory:true, tips:true, chat:true, hud:true, map:true, cursor:false, glow:true, accent:'#9ab6ff'};
+const defaults = {enabled:true, inventory:true, tips:true, chat:true, hud:true, map:true, cursor:true, glow:true, accent:'#9ab6ff'};
 let cfg = {...defaults, ...GM_getValue('galaxy-v125', GM_getValue('galaxy-v125', GM_getValue('galaxy-v125', GM_getValue('galaxy-v04', {}))))};
 const sections = {inventory:'Ekwipunek',tips:'Podpowiedzi',chat:'Czat',hud:'Dolny HUD',map:'Minimapa',cursor:'Kursor PNG',glow:'Poswiata'};
 let active = false;
