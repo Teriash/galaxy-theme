@@ -158,3 +158,5 @@ Test skladni, bez testu w grze.
 1.2.92: Galaxy move cross and non-item tooltip frame. CSS selectors for movement marker require in-game confirmation; canvas-rendered markers need a separate native asset integration. No new timers or observers.
 
 1.2.93: Potwierdzony normal-tip (box-shadow) oraz podmiana /img/cross.gif przy ustawianiu src. Po zmianie opcji Minimapa odswiez gre, aby przeladowac zasoby Canvas.
+
+1.2.94: normal tooltip shadow; targeted Canvas 2D cross.gif replacement.

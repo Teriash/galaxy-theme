@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.93
+// @version      1.2.94
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -15,21 +15,31 @@
 (() => {
 'use strict';
 const ASSETS = /* ASSETS */;
-// 1.2.93: intercept only the confirmed movement-marker image, before game initialization.
-// This also works for Image objects subsequently drawn onto the game canvas.
-let tgCrossEnabled93=false;
+// 1.2.94: preserve native source, replace only the confirmed cross during drawing.
+let tgCrossEnabled93=true;
 try {
  const saved=GM_getValue('galaxy-v125',GM_getValue('galaxy-v04',{}))||{};
  tgCrossEnabled93=saved.enabled!==false&&saved.map!==false;
  const page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
- const proto=page.HTMLImageElement.prototype;
- const desc=Object.getOwnPropertyDescriptor(proto,'src');
- const nativeSet=page.Element.prototype.setAttribute;
- function isCross(v){return typeof v==='string'&&/(?:^|\/)img\/cross\.gif(?:[?#]|$)/i.test(v);}
- function substitute(v){return tgCrossEnabled93&&isCross(v)?ASSETS['move-cross']:v;}
- if(desc?.set&&desc.configurable){Object.defineProperty(proto,'src',{...desc,set:function(v){return desc.set.call(this,substitute(v));}});}
- const own=Object.getOwnPropertyDescriptor(proto,'setAttribute');
- if(!own||own.configurable){Object.defineProperty(proto,'setAttribute',{configurable:true,writable:true,value:function(name,value){return nativeSet.call(this,name,typeof name==='string'&&name.toLowerCase()==='src'?substitute(value):value);}});}
+ const replacement=new page.Image();
+ replacement.src=ASSETS['move-cross'];
+ const native=page.CanvasRenderingContext2D.prototype.drawImage;
+ const cache=new WeakMap();
+ const matches=v=>/(?:^|\/)img\/cross\.gif(?:[?#]|$)/i.test(v||'');
+ page.CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
+  if(tgCrossEnabled93&&replacement.complete&&replacement.naturalWidth&&image&&image.tagName==='IMG'){
+   let known=cache.get(image);
+   const src=image.currentSrc||image.src;
+   if(!known||known.src!==src){known={src,cross:matches(src)};cache.set(image,known);}
+   if(known.cross){
+    const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;
+    if(args.length===2)return native.call(this,replacement,args[0],args[1],w,h);
+    if(args.length===4)return native.call(this,replacement,...args);
+    if(args.length===8&&w&&h)return native.call(this,replacement,args[0]*replacement.naturalWidth/w,args[1]*replacement.naturalHeight/h,args[2]*replacement.naturalWidth/w,args[3]*replacement.naturalHeight/h,...args.slice(4));
+   }
+  }
+  return native.apply(this,arguments);
+ };
 }catch(_){}
 function initGalaxy(){
 const CSS = /* CSS */;

@@ -2004,3 +2004,12 @@ html.tg-v2.tg-tips body :is(.tip-layer,.sticky-tips-layer) .tip-wrapper.normal-t
 }
 /* Also support the native marker when rendered as an ordinary DOM image. */
 html.tg-v2.tg-map body img[src*="/img/cross.gif"],html.tg-v2.tg-map body img[src^="img/cross.gif"] {content:var(--tg-move-cross)!important;}
+
+/* 1.2.94: confirmed normal tooltip, no dependency on nested markup. */
+html.tg-v2.tg-tips body .tip-wrapper.normal-tip.normal-tip.normal-tip:not(.t_item):not([data-type="t_item"]):not([data-item-type]) {
+ border-image:none!important;
+ box-shadow:0 0 0 1px #121a31,0 0 0 2px #526b9a,0 0 0 3px #253657,0 0 0 4px #11192f,0 3px 9px 4px #05081799!important;
+ outline:none!important;
+ border-radius:3px!important;
+}
+html.tg-v2.tg-map body img[src*="cross.gif"] {content:var(--tg-move-cross)!important;}
