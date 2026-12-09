@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.90
+// @version      1.2.91
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -275,7 +275,12 @@ root.addEventListener('click',ev=>{
  requestAnimationFrame(()=>{if(active&&cfg.enabled)syncLootFilter();});
  setTimeout(()=>{if(active&&cfg.enabled&&card.isConnected)syncLootFilter();},850);
 },true);
-const lootStateObserver=new MutationObserver(()=>{if(active&&cfg.enabled)syncLootFilter();});
+let tgLoot91Frame=0;
+const lootStateObserver=new MutationObserver(records=>{
+ if(!active||!cfg.enabled||tgLoot91Frame)return;
+ if(!records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.loot-window')||[...r.addedNodes].some(n=>n instanceof Element&&(n.matches('.loot-window')||n.querySelector('.loot-window')));}))return;
+ tgLoot91Frame=requestAnimationFrame(()=>{tgLoot91Frame=0;if(active&&cfg.enabled)syncLootFilter();});
+});
 lootStateObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed','aria-checked','data-selected','checked']});
 function styleMessageInset(win){
  const wr=win.getBoundingClientRect();
@@ -392,7 +397,7 @@ const tgTipObserver=new MutationObserver(records=>{
  if(records.some(r=>{const el=r.target.nodeType===1?r.target:r.target.parentElement;return el?.closest(tgTipRoot)||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(tgTipRoot)||n.querySelector(tgTipRoot)));}))queueTgTipPalette();
 });
 tgTipObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','data-type','data-item-type','color']});
-document.addEventListener('pointerover',e=>{if(active&&cfg.enabled&&cfg.tips)queueTgTipPalette();},{passive:true});
+// Tooltip observer handles actual tooltip changes; no full tooltip scan on pointerover.
 queueTgTipPalette();
 
 
@@ -686,40 +691,45 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-// 1.2.89: identify the native pointing-hand image from known interaction targets.
-let tgCursor89Node=null, tgCursor89Saved=null, tgCursor89XY=null, tgCursor89Frame=0;
-const tgCursor89Known=new Set();
-const tgCursor89Selector='.pointer-cursor,.talk-cursor,.npc-cursor,.dialogue-cursor,.interact-cursor,.interaction-cursor,.cursor-pointer,.cursor-talk,.point-cursor,.finger-cursor,.pointing-cursor,.click-cursor,.cursor-click,.cursor-finger,.cursor-point,.dialog-cursor,.speech-cursor,.chat-cursor,.conversation-cursor,.talking-cursor,.npc-talk-cursor,.cursor-dialog,.cursor-npc,.speak-cursor,.question-cursor,.talk-to-cursor,.conversation-pointer,.cursor-conversation,.cursor-interaction,.cursor-speech,.cursor-chat';
-function tgCursor89URLs(value){return [...value.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>{try{return new URL(m[1],location.href).pathname.toLowerCase();}catch(_){return '';}}).filter(Boolean);}
-function tgCursor89Restore(){if(!tgCursor89Node)return;const st=tgCursor89Node.style;if(st.getPropertyValue('cursor')===tgCursor89Saved.applied){if(tgCursor89Saved.value)st.setProperty('cursor',tgCursor89Saved.value,tgCursor89Saved.priority);else st.removeProperty('cursor');}tgCursor89Node=null;tgCursor89Saved=null;}
-function tgCursor89Refresh(){
- tgCursor89Frame=0;
- if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2')||!tgCursor89XY){tgCursor89Restore();return;}
- const target=document.elementFromPoint(...tgCursor89XY);if(!(target instanceof HTMLElement||target instanceof SVGElement)){tgCursor89Restore();return;}
- tgCursor89Restore();
- // Read native cascade without our cursor rules; restore before the next paint.
- let native, knownNative;const known=target.closest(tgCursor89Selector);
- root.classList.remove('tg-cursor');
- try{native=getComputedStyle(target).cursor;if(known)knownNative=getComputedStyle(known).cursor;}finally{root.classList.add('tg-cursor');}
- if(knownNative&&!/data:image/i.test(knownNative))for(const url of tgCursor89URLs(knownNative))tgCursor89Known.add(url);
- const urls=tgCursor89URLs(native);const names=urls.join(' ');
- const themed=getComputedStyle(target).cursor;
- if(themed.includes(ASSETS['cursor-attack'])||themed.includes(ASSETS['cursor-gather']))return;
- if(/attack|battle|fight|sword|grab|gather|collect|harvest|pickup|pick-up|resource|take|catch|open.?hand|closed.?hand/.test(names))return;
- const isPoint= urls.some(u=>/\/img\/gui\/cursor\/5n\.cur$/i.test(u))||native==='pointer'||urls.some(u=>tgCursor89Known.has(u))||/talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click/.test(names)||/[,]\s*pointer\s*$/i.test(native);
- if(!isPoint)return;
- const st=target.style;const val=`url("${ASSETS['cursor-interact']}") 1 1, pointer`;
- tgCursor89Saved={value:st.getPropertyValue('cursor'),priority:st.getPropertyPriority('cursor'),applied:''};
- st.setProperty('cursor',val,'important');tgCursor89Saved.applied=st.getPropertyValue('cursor');tgCursor89Node=target;
+// 1.2.91: replace the native pointing image in its original CSS declarations.
+// Keep original cascade, hover selectors, media conditions and disabled-theme fallback.
+const tgPointerSheets=new WeakMap();
+const tgPointerNative=/\/img\/gui\/cursor\/5n\.cur(?:[?#"')]|$)/i;
+const tgPointerFile=/(?:^|\/)5n\.cur(?:[?#"')]|$)/i;
+function tgPatchPointerRules(rules){
+ for(const rule of rules){
+  if(rule.style){
+   const v=rule.style.getPropertyValue('cursor');
+   if(v&&!v.includes('--tg-native-pointer91')&&(tgPointerNative.test(v)||tgPointerFile.test(v))){
+    rule.style.setProperty('cursor',`var(--tg-native-pointer91, ${v})`,rule.style.getPropertyPriority('cursor'));
+   }
+  }
+  try{if(rule.cssRules)tgPatchPointerRules(rule.cssRules);else if(rule.styleSheet)tgPatchPointerRules(rule.styleSheet.cssRules);}catch(_){}
+ }
 }
-function tgCursor89Queue(){if(!tgCursor89Frame)tgCursor89Frame=requestAnimationFrame(tgCursor89Refresh);}
-function tgCursor89Hover(ev){tgCursor89XY=[ev.clientX,ev.clientY];tgCursor89Queue();}
-document.addEventListener('pointerover',tgCursor89Hover,true);
-document.addEventListener('pointermove',tgCursor89Hover,true);
-document.addEventListener('pointerout',ev=>{if(!ev.relatedTarget){tgCursor89XY=null;tgCursor89Queue();}},true);
-setInterval(()=>{if(tgCursor89XY||tgCursor89Node)tgCursor89Queue();},200);
+function tgPatchPointerSheet(sheet,force=false){
+ if(!sheet||sheet.ownerNode===style)return;
+ try{const rules=sheet.cssRules;if(!force&&tgPointerSheets.get(sheet)===rules.length)return;tgPatchPointerRules(rules);tgPointerSheets.set(sheet,rules.length);}catch(_){}
+}
+function tgPatchPointerAll(){for(const sheet of document.styleSheets)tgPatchPointerSheet(sheet,true);}
+// Only stylesheet loading/updates trigger a scan, never pointer movement.
+document.addEventListener('load',ev=>{if(ev.target instanceof HTMLLinkElement&&ev.target.relList.contains('stylesheet'))tgPatchPointerSheet(ev.target.sheet,true);},true);
+const tgPointerObserver=new MutationObserver(records=>{
+ for(const r of records){
+  const t=r.target.nodeType===1?r.target:r.target.parentElement;
+  if(t?.matches('style')&&t!==style)tgPatchPointerSheet(t.sheet,true);
+  for(const n of r.addedNodes)if(n instanceof Element){
+   if(n.matches('style,link[rel~=stylesheet]'))tgPatchPointerSheet(n.sheet,true);
+   for(const e of n.querySelectorAll('style,link[rel~=stylesheet]'))tgPatchPointerSheet(e.sheet,true);
+  }
+ }
+});
+if(document.head)tgPointerObserver.observe(document.head,{subtree:true,childList:true,characterData:true});
+tgPatchPointerAll();
+// Catch late-loaded CSS once, without recurring scans.
+window.addEventListener('load',tgPatchPointerAll,{once:true});
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
-(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
+(document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;setTimeout(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();}},160);}});observer.observe(root,{childList:true,subtree:true});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGalaxy,{once:true});else initGalaxy();

@@ -1967,3 +1967,7 @@ html.tg-v2.tg-cursor body [data-tg-cursor85="interact"][data-tg-cursor85="intera
 
 /* 1.2.90: confirmed native action and context menu pointer. */
 html.tg-v2.tg-cursor body :is(.do-action-cursor,.popup-menu .menu-item) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
+
+/* 1.2.91: native cursor substitution without per-frame global style invalidation. */
+html.tg-v2.tg-cursor {--tg-native-pointer91:var(--tg-cursor-interact) 1 1,pointer;}
+html.tg-v2.tg-cursor body :is(.do-action-cursor,.popup-menu .menu-item,.menu-item,.button,.widget-button,.card-button-test,button,[role="button"]):not(:disabled):not(.disabled):not(.disable):not(.attack-cursor):not(.gather-cursor) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
