@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.96
+// @version      1.2.97
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -15,27 +15,53 @@
 (() => {
 'use strict';
 const ASSETS = /* ASSETS */;
-// 1.2.96: cover both native image assignment paths, including relative URLs.
+// 1.2.97: identify the confirmed 32x32 Blob marker by its pixels, once per image.
 let tgCrossEnabled93=true;
 try {
  const saved=GM_getValue('galaxy-v125',GM_getValue('galaxy-v04',{}))||{};
  tgCrossEnabled93=saved.enabled!==false&&saved.map!==false;
  const page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
- const isCross=v=>typeof v==='string'&&/(?:^|\/)cross\.gif(?:[?#]|$)/i.test(v);
- const replace=v=>tgCrossEnabled93&&isCross(v)?ASSETS['move-cross']:v;
- const expose=fn=>typeof exportFunction==='function'?exportFunction(fn,page):fn;
- const proto=page.HTMLImageElement.prototype;
- const desc=Object.getOwnPropertyDescriptor(proto,'src');
- if(desc?.set&&desc.configurable){
-  Object.defineProperty(proto,'src',{...desc,set:expose(function(v){return desc.set.call(this,replace(v));})});
+ const proto=page.CanvasRenderingContext2D.prototype;
+ const nativeDraw=proto.drawImage;
+ const cache=new WeakMap();
+ const scratch=document.createElement('canvas');scratch.width=scratch.height=32;
+ const ctx=scratch.getContext('2d',{willReadFrequently:true});
+ const replacement=document.createElement('canvas');replacement.width=replacement.height=32;
+ const replacementCtx=replacement.getContext('2d');
+ let ready=false;
+ const art=new page.Image();
+ art.onload=()=>{nativeDraw.call(replacementCtx,art,0,0,32,32);ready=true;};
+ art.src=ASSETS['move-cross'];
+ function isRedCross(img){
+  ctx.clearRect(0,0,32,32);nativeDraw.call(ctx,img,0,0,32,32);
+  const pixels=ctx.getImageData(0,0,32,32).data;
+  let red=0,diagonal=0,other=0;const arms=[0,0,0,0];
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+   const i=(y*32+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
+   if(a<90)continue;
+   if(r>75&&r>g*1.35&&r>b*1.3){
+    red++;if(Math.min(Math.abs(x-y),Math.abs(x+y-31))<=6)diagonal++;
+    if(Math.abs(x-15.5)>5&&Math.abs(y-15.5)>5)arms[(y>15?2:0)+(x>15?1:0)]++;
+   }else other++;
+  }
+  return red>=100&&red<=600&&diagonal/red>.86&&other<red*.65&&arms.every(n=>n>=12);
  }
- const ep=page.Element.prototype;
- const nativeSet=ep.setAttribute;
- ep.setAttribute=expose(function(name,value){
-  if(this instanceof page.HTMLImageElement&&typeof name==='string'&&name.toLowerCase()==='src')value=replace(value);
-  return nativeSet.call(this,name,value);
- });
-}catch(_){ /* DOM/CSS fallback below. */ }
+ const hook=function(img,...args){
+  if(tgCrossEnabled93&&ready&&args.length===2&&img&&img.naturalWidth===32&&img.naturalHeight===32){
+   let known=cache.get(img);
+   if(known===undefined){
+    known=false;
+    if((img.currentSrc||img.src||'').startsWith('blob:')){
+     try{known=isRedCross(img);}catch(_){ /* preserve original */ }
+    }
+    cache.set(img,known);
+   }
+   if(known)return nativeDraw.call(this,replacement,...args);
+  }
+  return nativeDraw.call(this,img,...args);
+ };
+ proto.drawImage=typeof exportFunction==='function'?exportFunction(hook,page):hook;
+}catch(_){ /* preserve original rendering if unavailable */ }
 function initGalaxy(){
 const CSS = /* CSS */;
 const root = document.documentElement;
