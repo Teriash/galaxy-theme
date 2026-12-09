@@ -1361,11 +1361,7 @@ html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-loot-choi
  box-shadow:inset 0 0 0 2px var(--tg-choice),inset 0 0 9px #0008!important;
  border-color:var(--tg-choice)!important;
 }
-html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:is(.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed="true"],[aria-checked="true"],[data-selected="true"],:has(input:checked)){
- background:var(--tg-choice-bg)!important;
- box-shadow:inset 0 0 0 3px var(--tg-choice),0 0 7px var(--tg-choice)!important;
- outline:1px solid var(--tg-choice)!important;outline-offset:1px;
-}
+
 html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:hover:not(.disabled):not(.disable):not(:disabled){filter:brightness(1.25)!important;}
 /* New small windows share the single translucent surface used by the accepted widgets. */
 html.tg-v2 body .tg-special-window.tg-new-small-window .tg-search-strip:not(.tg-search-field),
@@ -1411,10 +1407,7 @@ html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:hover:not(.disabl
   opacity:.62!important;
   filter:saturate(.9) brightness(.98)!important;
 }
-html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice]:is(.active,.selected,.checked,.pressed,.chosen,.is-active,.is-selected,[aria-pressed="true"],[aria-checked="true"],[data-selected="true"],:has(input:checked)){
-  opacity:1!important;
-  filter:none!important;
-}
+
 
 /* 1.2.0: native filter decision is the only highlighted choice. */
 html.tg-v2 body .loot-window.loot-window [data-tg-loot-choice][data-tg-filter-state="off"][data-tg-filter-state="off"] {opacity:.30!important;filter:grayscale(.8) brightness(.8)!important;outline:none!important;box-shadow:inset 0 0 0 1px #52617a!important;}
@@ -2024,3 +2017,8 @@ html.tg-v2.tg-map img[src*="cross.gif"] {content:var(--tg-move-cross)!important;
 /* 1.2.96: relative URLs and inline background declarations. */
 html.tg-v2.tg-map img[src*="cross.gif" i] {content:var(--tg-move-cross)!important;}
 html.tg-v2.tg-map [style*="cross.gif" i]:not(img) {background-image:var(--tg-move-cross)!important;}
+
+/* 1.3.3: one visual state per visible loot choice; never mask unknown choices. */
+html.tg-v2 body .loot-window.loot-window .loot-item-wrapper [data-tg-loot-choice][data-tg-filter-state="unknown"][data-tg-filter-state="unknown"]{opacity:1!important;filter:none!important;outline:none!important;box-shadow:inset 0 0 0 1px #52617a!important;}
+html.tg-v2 body .loot-window.loot-window .loot-item-wrapper [data-tg-loot-choice][data-tg-filter-state="on"][data-tg-filter-state="on"]{opacity:1!important;filter:none!important;border-color:var(--tg-choice)!important;outline:none!important;box-shadow:inset 0 0 0 2px var(--tg-choice),0 0 6px var(--tg-choice)!important;transition:none!important;}
+html.tg-v2 body .loot-window.loot-window .loot-item-wrapper [data-tg-loot-choice][data-tg-filter-state="off"][data-tg-filter-state="off"]{opacity:.35!important;filter:grayscale(.8) brightness(.8)!important;outline:none!important;border-color:#52617a!important;box-shadow:inset 0 0 0 1px #52617a!important;transition:none!important;}

@@ -177,3 +177,5 @@ Test skladni, bez testu w grze.
 1.3.1: tlo loadera cover/no-repeat, galaktyczne wypelnienie natywnego logo M; pasek i podpis bez zmian.
 
 1.3.2: tlo ekranu ladowania przyciemnione o 17%; logo, pasek i podpis bez zmian.
+
+1.3.3: poprawka podswietlenia lupow grupowych, klasyfikacja widocznych przyciskow i stan natywny bez opoznionego nadpisywania.
