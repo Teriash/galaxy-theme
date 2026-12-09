@@ -1917,12 +1917,14 @@ html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :
 html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :is(.left-decor,.right-decor,.left-border,.right-border,.border-left,.border-right,.left-cap,.right-cap):not(.header-label *):not(.header-label-positioner *):not(.button *):not(.widget-button *):not(.scrollbar-wrapper *) {background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
 html.tg-v2 body .tg-console76.tg-console76 > .content {border-left-color:transparent!important;border-right-color:transparent!important;border-image:none!important;box-shadow:none!important;}
 
-/* 1.2.79: reuse the existing bottom bar texture without changing widget positions. */
+/* 1.2.80: shared texture coordinates and mirrored tray silhouettes. */
 html.tg-v2.tg-hud body .tg-tray79.tg-tray79 {
- background:linear-gradient(180deg,#8299d2 0 1px,#263655 1px 3px,transparent 3px),var(--tg-galaxy-bottom) center/cover no-repeat!important;
- box-shadow:inset 0 4px 6px #050913aa!important;
- filter:none!important;
+ background-color:transparent!important;
+ background-image:var(--tg-tray-edge,none),var(--tg-galaxy-bottom)!important;
+ background-size:100% 100%,var(--tg-tray-texture-size,cover)!important;
+ background-position:0 0,var(--tg-tray-texture-position,center)!important;
+ background-repeat:no-repeat,repeat!important;
+ clip-path:var(--tg-tray-clip,none)!important;
+ box-shadow:none!important;filter:none!important;
 }
-html.tg-v2.tg-hud body .tg-tray79-left {clip-path:polygon(0 0,68% 0,74% 3%,79% 12%,85% 30%,90% 44%,95% 48%,100% 48%,100% 100%,0 100%);}
-html.tg-v2.tg-hud body .tg-tray79-right {clip-path:polygon(0 48%,5% 48%,10% 44%,15% 30%,21% 12%,26% 3%,32% 0,100% 0,100% 100%,0 100%);}
 html.tg-v2.tg-hud body .tg-tray-slot79.tg-tray-slot79 {background:var(--tg-slot) center/100% 100% no-repeat!important;filter:none!important;}

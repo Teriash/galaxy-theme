@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.79
+// @version      1.2.80
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -615,10 +615,40 @@ function fixWidgetEditorBar(){
   if(!decor&&r.width<100)continue;
   if(r.width<70){if(/slot|background|graphic/i.test(cls))e.classList.add('tg-tray-slot79');continue;}
   if(r.width>innerWidth*.7)continue;
-  const side=(r.left+r.right)/2<innerWidth/2?'left':'right';
   e.classList.add('tg-tray79');
   // Clip only wide curved side surfaces, not small sprite pieces.
-  if(r.width>=200&&r.height>=65)e.classList.add('tg-tray79-'+side);
+
+ }
+
+ // All fragments on either side share one screen-space outline, not independent local polygons.
+ const surfaces=[...document.querySelectorAll('.tg-tray79')].map(e=>({e,r:e.getBoundingClientRect()})).filter(o=>o.r.width>=70&&o.r.height>=15);
+ const wide=surfaces.filter(o=>o.r.width>=200&&o.r.height>=65);
+ const bg=document.querySelector('.layer.interface-layer .positioner.bottom .bg');
+ const br=bg?.getBoundingClientRect();
+ const baseY=br&&br.height>10&&br.height<100?br.top:innerHeight-65;
+ const texW=Math.max(br?.width||innerWidth,(br?.height||65)*2048/112),texH=texW*112/2048;
+ const texX=(br?.left||0)+((br?.width||innerWidth)-texW)/2;
+ const texY=(br?.top||baseY)+((br?.height||65)-texH)/2;
+ const extent=Math.max(200,...wide.map(({r})=>r.left+r.width/2<innerWidth/2?r.right:innerWidth-r.left));
+ const width=Math.min(innerWidth*.45,extent);
+ const topY=wide.length?Math.min(...wide.map(o=>o.r.top)):baseY-55;
+ const rise=Math.max(0,baseY-topY);
+ const start=width*.68,end=width*.89;
+ for(const {e,r} of surfaces){
+  const set=(k,v)=>{if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v);};
+  set('--tg-tray-texture-size',`${texW}px ${texH}px`);
+  set('--tg-tray-texture-position',`${texX-r.left}px ${texY-r.top}px`);
+  if(!wide.length||rise<12)continue;
+  const left=r.left+r.width/2<innerWidth/2;
+  const x=v=>(left?v:innerWidth-v)-r.left,y=v=>v-r.top;
+  const pts=[[0,topY],[start,topY]];
+  for(let i=1;i<=16;i++){const t=i/16;pts.push([start+(end-start)*t,topY+rise*t*t*(3-2*t)]);}
+  pts.push([width+2,baseY]);
+  const outline=pts.map(([xx,yy])=>`${x(xx).toFixed(2)},${y(yy).toFixed(2)}`).join(' ');
+  const poly=[...pts,[width+2,innerHeight+20],[0,innerHeight+20]].map(([xx,yy])=>`${x(xx).toFixed(2)}px ${y(yy).toFixed(2)}px`).join(',');
+  set('--tg-tray-clip',`polygon(${poly})`);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${r.width}" height="${r.height}" viewBox="0 0 ${r.width} ${r.height}"><polyline points="${outline}" fill="none" stroke="#263655" stroke-width="6"/><polyline points="${outline}" fill="none" stroke="#8299d2" stroke-width="2"/></svg>`;
+  set('--tg-tray-edge',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
  }
 }
 function fixHudBackdrop(){
