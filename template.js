@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.3.1
+// @version      1.3.2
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -71,16 +71,17 @@ try {
   skin.textContent=`.tg-loader99-screen {
    background-color:#040711!important;
    background-image:
+    linear-gradient(rgba(0,0,0,.17),rgba(0,0,0,.17)),
     radial-gradient(ellipse at 50% 48%,rgba(4,8,22,.86) 0%,rgba(4,8,22,.3) 26%,transparent 48%),
     radial-gradient(ellipse at 18% 24%,rgba(47,77,164,.48),transparent 48%),
     radial-gradient(ellipse at 78% 72%,rgba(92,43,157,.48),transparent 47%),
     radial-gradient(ellipse at 70% 15%,rgba(32,94,153,.30),transparent 45%),
     url("${ASSETS['nebula']}"),
     linear-gradient(135deg,#050815,#0b1230 52%,#10091e)!important;
-   background-size:cover,cover,cover,cover,cover,cover!important;
+   background-size:cover,cover,cover,cover,cover,cover,cover!important;
    background-position:center!important;
    background-repeat:no-repeat!important;
-   background-blend-mode:normal,screen,screen,screen,screen,normal!important;
+   background-blend-mode:normal,normal,screen,screen,screen,screen,normal!important;
   }
   .tg-loader99-screen > * {
    filter:hue-rotate(190deg) saturate(.85)!important;
