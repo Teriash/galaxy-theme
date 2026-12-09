@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.95
+// @version      1.2.96
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -15,18 +15,26 @@
 (() => {
 'use strict';
 const ASSETS = /* ASSETS */;
-// 1.2.95: replace only the confirmed source at image assignment, not every canvas draw.
+// 1.2.96: cover both native image assignment paths, including relative URLs.
 let tgCrossEnabled93=true;
 try {
  const saved=GM_getValue('galaxy-v125',GM_getValue('galaxy-v04',{}))||{};
  tgCrossEnabled93=saved.enabled!==false&&saved.map!==false;
  const page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
+ const isCross=v=>typeof v==='string'&&/(?:^|\/)cross\.gif(?:[?#]|$)/i.test(v);
+ const replace=v=>tgCrossEnabled93&&isCross(v)?ASSETS['move-cross']:v;
+ const expose=fn=>typeof exportFunction==='function'?exportFunction(fn,page):fn;
  const proto=page.HTMLImageElement.prototype;
  const desc=Object.getOwnPropertyDescriptor(proto,'src');
- const isCross=v=>typeof v==='string'&&/(?:^|\/)img\/cross\.gif(?:[?#]|$)/i.test(v);
  if(desc?.set&&desc.configurable){
-  Object.defineProperty(proto,'src',{...desc,set:function(v){return desc.set.call(this,tgCrossEnabled93&&isCross(v)?ASSETS['move-cross']:v);}});
+  Object.defineProperty(proto,'src',{...desc,set:expose(function(v){return desc.set.call(this,replace(v));})});
  }
+ const ep=page.Element.prototype;
+ const nativeSet=ep.setAttribute;
+ ep.setAttribute=expose(function(name,value){
+  if(this instanceof page.HTMLImageElement&&typeof name==='string'&&name.toLowerCase()==='src')value=replace(value);
+  return nativeSet.call(this,name,value);
+ });
 }catch(_){ /* DOM/CSS fallback below. */ }
 function initGalaxy(){
 const CSS = /* CSS */;
@@ -723,8 +731,8 @@ function tgPatchPointerRules(rules){
   if(rule.style){
    for(const prop of ['background-image','background']){
     const bg=rule.style.getPropertyValue(prop);
-    if(bg&&!bg.includes('--tg-cross95')&&/img\/cross\.gif(?:[?#"')]|$)/i.test(bg)){
-     const replaced=bg.replace(/url\(\s*(?:"[^"]*img\/cross\.gif[^"]*"|'[^']*img\/cross\.gif[^']*'|[^)]*img\/cross\.gif[^)]*)\s*\)/gi,m=>`var(--tg-cross95, ${m})`);
+    if(bg&&!bg.includes('--tg-cross95')&&/cross\.gif(?:[?#"')]|$)/i.test(bg)){
+     const replaced=bg.replace(/url\(\s*(?:"[^"]*cross\.gif[^"]*"|'[^']*cross\.gif[^']*'|[^)]*cross\.gif[^)]*)\s*\)/gi,m=>`var(--tg-cross95, ${m})`);
      if(replaced!==bg)rule.style.setProperty(prop,replaced,rule.style.getPropertyPriority(prop));
     }
    }

@@ -2020,3 +2020,7 @@ html.tg-v2.tg-tips .tip-wrapper.normal-tip:not(.t_item):not([data-type="t_item"]
 html.tg-v2.tg-map {--tg-cross95:var(--tg-move-cross);}
 html.tg-v2.tg-map [style*="cross.gif"]:not(img) {background-image:var(--tg-move-cross)!important;}
 html.tg-v2.tg-map img[src*="cross.gif"] {content:var(--tg-move-cross)!important;}
+
+/* 1.2.96: relative URLs and inline background declarations. */
+html.tg-v2.tg-map img[src*="cross.gif" i] {content:var(--tg-move-cross)!important;}
+html.tg-v2.tg-map [style*="cross.gif" i]:not(img) {background-image:var(--tg-move-cross)!important;}
