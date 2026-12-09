@@ -148,3 +148,5 @@ Test skladni, bez testu w grze.
 1.2.86: New transparent cursor artwork, 28x28 canvas, additional interaction detection. NPC cursor aliases still require live verification.
 
 1.2.87: pointing cursor on native pointer targets throughout game UI; same four 28px assets.
+
+1.2.89: native interaction cursor URL matching and inline cascade override.

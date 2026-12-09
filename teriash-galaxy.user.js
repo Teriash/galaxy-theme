@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.88
+// @version      1.2.89
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -686,35 +686,38 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-// 1.2.88: read the actual cursor under the pointer, without changing game actions.
-let tgCursor85Node=null;
-let tgCursor88XY=null;
-let tgCursor88Frame=0;
-function tgCursor88Role(native){
- if(native.includes('data:image'))return '';
- if(native==='pointer')return 'interact';
- const names=[...native.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1].split('?')[0].split('/').pop()).join(' ').toLowerCase();
- if(/attack|battle|fight|sword/.test(names))return '';
- if(/grab|gather|collect|harvest|pickup|pick-up|resource|take|catch|open.?hand|closed.?hand/.test(names))return 'gather';
- if(/talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click/.test(names)||/,\s*pointer\s*$/i.test(native))return 'interact';
- return '';
+// 1.2.89: identify the native pointing-hand image from known interaction targets.
+let tgCursor89Node=null, tgCursor89Saved=null, tgCursor89XY=null, tgCursor89Frame=0;
+const tgCursor89Known=new Set();
+const tgCursor89Selector='.pointer-cursor,.talk-cursor,.npc-cursor,.dialogue-cursor,.interact-cursor,.interaction-cursor,.cursor-pointer,.cursor-talk,.point-cursor,.finger-cursor,.pointing-cursor,.click-cursor,.cursor-click,.cursor-finger,.cursor-point,.dialog-cursor,.speech-cursor,.chat-cursor,.conversation-cursor,.talking-cursor,.npc-talk-cursor,.cursor-dialog,.cursor-npc,.speak-cursor,.question-cursor,.talk-to-cursor,.conversation-pointer,.cursor-conversation,.cursor-interaction,.cursor-speech,.cursor-chat';
+function tgCursor89URLs(value){return [...value.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>{try{return new URL(m[1],location.href).pathname.toLowerCase();}catch(_){return '';}}).filter(Boolean);}
+function tgCursor89Restore(){if(!tgCursor89Node)return;const st=tgCursor89Node.style;if(st.getPropertyValue('cursor')===tgCursor89Saved.applied){if(tgCursor89Saved.value)st.setProperty('cursor',tgCursor89Saved.value,tgCursor89Saved.priority);else st.removeProperty('cursor');}tgCursor89Node=null;tgCursor89Saved=null;}
+function tgCursor89Refresh(){
+ tgCursor89Frame=0;
+ if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2')||!tgCursor89XY){tgCursor89Restore();return;}
+ const target=document.elementFromPoint(...tgCursor89XY);if(!(target instanceof HTMLElement||target instanceof SVGElement)){tgCursor89Restore();return;}
+ tgCursor89Restore();
+ // Read native cascade without our cursor rules; restore before the next paint.
+ let native, knownNative;const known=target.closest(tgCursor89Selector);
+ root.classList.remove('tg-cursor');
+ try{native=getComputedStyle(target).cursor;if(known)knownNative=getComputedStyle(known).cursor;}finally{root.classList.add('tg-cursor');}
+ if(knownNative&&!/data:image/i.test(knownNative))for(const url of tgCursor89URLs(knownNative))tgCursor89Known.add(url);
+ const urls=tgCursor89URLs(native);const names=urls.join(' ');
+ const themed=getComputedStyle(target).cursor;
+ if(themed.includes(ASSETS['cursor-attack'])||themed.includes(ASSETS['cursor-gather']))return;
+ if(/attack|battle|fight|sword|grab|gather|collect|harvest|pickup|pick-up|resource|take|catch|open.?hand|closed.?hand/.test(names))return;
+ const isPoint= native==='pointer'||urls.some(u=>tgCursor89Known.has(u))||/talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click/.test(names)||/[,]\s*pointer\s*$/i.test(native);
+ if(!isPoint)return;
+ const st=target.style;const val=`url("${ASSETS['cursor-interact']}") 1 1, pointer`;
+ tgCursor89Saved={value:st.getPropertyValue('cursor'),priority:st.getPropertyPriority('cursor'),applied:''};
+ st.setProperty('cursor',val,'important');tgCursor89Saved.applied=st.getPropertyValue('cursor');tgCursor89Node=target;
 }
-function tgCursor88Refresh(){
- tgCursor88Frame=0;
- if(tgCursor85Node){tgCursor85Node.removeAttribute('data-tg-cursor85');tgCursor85Node=null;}
- if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2')||!tgCursor88XY)return;
- const target=document.elementFromPoint(...tgCursor88XY);if(!target)return;
- const native=getComputedStyle(target).cursor;
- const role=tgCursor88Role(native);
- if(role){target.setAttribute('data-tg-cursor85',role);tgCursor85Node=target;}
-}
-function tgCursor88Queue(){if(!tgCursor88Frame)tgCursor88Frame=requestAnimationFrame(tgCursor88Refresh);}
-function tgCursor85Hover(ev){tgCursor88XY=[ev.clientX,ev.clientY];tgCursor88Queue();}
-document.addEventListener('pointerover',tgCursor85Hover,true);
-document.addEventListener('pointermove',tgCursor85Hover,true);
-document.addEventListener('pointerout',ev=>{if(!ev.relatedTarget){tgCursor88XY=null;tgCursor88Queue();}},true);
-// Hover state can change without moving the mouse (menus, dynamic map objects).
-setInterval(()=>{if(tgCursor88XY&&root.classList.contains('tg-cursor')&&root.classList.contains('tg-v2'))tgCursor88Queue();},200);
+function tgCursor89Queue(){if(!tgCursor89Frame)tgCursor89Frame=requestAnimationFrame(tgCursor89Refresh);}
+function tgCursor89Hover(ev){tgCursor89XY=[ev.clientX,ev.clientY];tgCursor89Queue();}
+document.addEventListener('pointerover',tgCursor89Hover,true);
+document.addEventListener('pointermove',tgCursor89Hover,true);
+document.addEventListener('pointerout',ev=>{if(!ev.relatedTarget){tgCursor89XY=null;tgCursor89Queue();}},true);
+setInterval(()=>{if(tgCursor89XY||tgCursor89Node)tgCursor89Queue();},200);
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
 (document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});
