@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.99
+// @version      1.3.0
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -69,8 +69,20 @@ try {
  if(saved.enabled!==false && window.top===window.self){
   const skin=document.createElement('style');skin.id='tg-loader99-style';
   skin.textContent=`.tg-loader99-screen {
-   background-color:#080a12!important;
-   background-image:radial-gradient(ellipse at 50% 47%,#242019 0%,#101013 38%,#07080c 76%)!important;
+   background-color:#040711!important;
+   background-image:
+    radial-gradient(ellipse at 50% 48%,rgba(4,8,22,.86) 0%,rgba(4,8,22,.3) 26%,transparent 48%),
+    radial-gradient(ellipse at 18% 24%,rgba(47,77,164,.48),transparent 48%),
+    radial-gradient(ellipse at 78% 72%,rgba(92,43,157,.48),transparent 47%),
+    radial-gradient(ellipse at 70% 15%,rgba(32,94,153,.30),transparent 45%),
+    url("${ASSETS['nebula']}"),
+    linear-gradient(135deg,#050815,#0b1230 52%,#10091e)!important;
+   background-size:cover,cover,cover,cover,512px 512px,cover!important;
+   background-position:center!important;
+   background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat!important;
+   background-blend-mode:normal,screen,screen,screen,screen,normal!important;
+  }
+  .tg-loader99-screen > * {
    filter:hue-rotate(190deg) saturate(.85)!important;
   }
   .tg-loader99-screen::after {

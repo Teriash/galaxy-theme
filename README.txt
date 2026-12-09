@@ -171,3 +171,5 @@ Test skladni, bez testu w grze.
 
 
 1.2.99: minimalistyczny ekran ladowania Galaxy, natywny pasek postepu, podpis Made by Teriash. Rozpoznanie po grafice loader-image.png; wymaga testu w grze.
+
+1.3.0: ekran ladowania z gwiazdami i niebiesko-fioletowa mglawica, bez animacji tla.
