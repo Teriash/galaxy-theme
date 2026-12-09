@@ -150,3 +150,5 @@ Test skladni, bez testu w grze.
 1.2.87: pointing cursor on native pointer targets throughout game UI; same four 28px assets.
 
 1.2.89: native interaction cursor URL matching and inline cascade override.
+
+1.2.90: Confirmed 5n.cur interaction cursor, action canvas and context menu.

@@ -1964,3 +1964,6 @@ html.tg-v2.tg-cursor body [data-tg-cursor85="interact"][data-tg-cursor85="intera
 /* 1.2.88: explicit pointing cursors on native controls, including inherited cursor. */
 html.tg-v2.tg-cursor body :is(.pointer-cursor,.cursor-pointer,.point-cursor,.finger-cursor,.pointing-cursor,.click-cursor,.cursor-click,.cursor-finger,.cursor-point):not(.attack-cursor):not(.gather-cursor) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
 html.tg-v2.tg-cursor body [data-tg-cursor85="interact"][data-tg-cursor85="interact"][data-tg-cursor85="interact"] {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
+
+/* 1.2.90: confirmed native action and context menu pointer. */
+html.tg-v2.tg-cursor body :is(.do-action-cursor,.popup-menu .menu-item) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}

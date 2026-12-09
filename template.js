@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.89
+// @version      1.2.90
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -706,7 +706,7 @@ function tgCursor89Refresh(){
  const themed=getComputedStyle(target).cursor;
  if(themed.includes(ASSETS['cursor-attack'])||themed.includes(ASSETS['cursor-gather']))return;
  if(/attack|battle|fight|sword|grab|gather|collect|harvest|pickup|pick-up|resource|take|catch|open.?hand|closed.?hand/.test(names))return;
- const isPoint= native==='pointer'||urls.some(u=>tgCursor89Known.has(u))||/talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click/.test(names)||/[,]\s*pointer\s*$/i.test(native);
+ const isPoint= urls.some(u=>/\/img\/gui\/cursor\/5n\.cur$/i.test(u))||native==='pointer'||urls.some(u=>tgCursor89Known.has(u))||/talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click/.test(names)||/[,]\s*pointer\s*$/i.test(native);
  if(!isPoint)return;
  const st=target.style;const val=`url("${ASSETS['cursor-interact']}") 1 1, pointer`;
  tgCursor89Saved={value:st.getPropertyValue('cursor'),priority:st.getPropertyPriority('cursor'),applied:''};
