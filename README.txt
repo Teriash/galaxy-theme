@@ -142,3 +142,5 @@ Test skladni, bez testu w grze.
 1.2.83: shared texture coordinates and mirrored texture compensation; profile preview footer cleanup.
 
 1.2.84: Four Galaxy cursor PNGs. Default cursor selector confirmed in previous theme; other cursor role selectors are candidates and require in-game verification. Enable Kursor PNG in Galaxy settings if previously disabled.
+
+1.2.85: kursory 34 px; dodatkowe aliasy i wykrywanie nazw natywnych grafik.

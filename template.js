@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.84
+// @version      1.2.85
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -686,6 +686,26 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
+// Inspect native cursor URLs only on the current hover path; never replace normal UI pointers.
+let tgCursor85Node=null;
+function tgCursor85Hover(ev){
+ if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2'))return;
+ const target=ev.target;if(!(target instanceof Element))return;
+ if(tgCursor85Node&&tgCursor85Node!==target){tgCursor85Node.removeAttribute('data-tg-cursor85');tgCursor85Node=null;}
+ if(target.closest('.border-window,.widget-button,.button,.inventory_wrapper,.new-chat-window'))return;
+ // Read native style without our own marker, synchronously before paint.
+ target.removeAttribute('data-tg-cursor85');
+ const native=getComputedStyle(target).cursor;
+ if(!native.includes('url(')||native.includes('data:image'))return;
+ const urls=[...native.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1]);
+ const name=urls.map(u=>u.split('?')[0].split('/').pop()).join(' ').toLowerCase();
+ let role='';
+ if(/(?:talk|dialog|speech|conversation|npc|interact)/.test(name))role='interact';
+ else if(/(?:grab|hand|gather|collect|harvest|pickup|pick-up|resource|take|catch)/.test(name))role='gather';
+ if(role){target.setAttribute('data-tg-cursor85',role);tgCursor85Node=target;}
+}
+document.addEventListener('pointerover',tgCursor85Hover,true);
+document.addEventListener('pointermove',tgCursor85Hover,true);
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
 (document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});

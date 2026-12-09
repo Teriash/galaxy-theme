@@ -1949,4 +1949,8 @@ html.tg-v2.tg-hud.tg-tray82-expanded body .layer.interface-layer .positioner.bot
 /* 1.2.84: four Galaxy cursors; only native cursor role classes. */
 html.tg-v2.tg-cursor :is(.pointer-cursor,.talk-cursor,.npc-cursor,.dialogue-cursor,.interact-cursor,.interaction-cursor,.cursor-pointer,.cursor-talk) {cursor:var(--tg-cursor-interact) 3 2,pointer!important;}
 html.tg-v2.tg-cursor :is(.attack-cursor,.battle-cursor,.fight-cursor,.sword-cursor,.cursor-attack) {cursor:var(--tg-cursor-attack) 2 2,crosshair!important;}
-html.tg-v2.tg-cursor :is(.grab-cursor,.hand-cursor,.take-cursor,.pick-cursor,.collect-cursor,.gather-cursor,.resource-cursor,.cursor-grab) {cursor:var(--tg-cursor-gather) 5 10,grab!important;}
+html.tg-v2.tg-cursor :is(.grab-cursor,.hand-cursor,.take-cursor,.pick-cursor,.collect-cursor,.gather-cursor,.resource-cursor,.cursor-grab) {cursor:var(--tg-cursor-gather) 4 9,grab!important;}
+
+/* 1.2.85: additional native cursor aliases and detected native cursor URLs. */
+html.tg-v2.tg-cursor :is(.dialog-cursor,.speech-cursor,.chat-cursor,.conversation-cursor,.talking-cursor,.npc-talk-cursor,.cursor-dialog,.cursor-npc,[data-tg-cursor85="interact"]) {cursor:var(--tg-cursor-interact) 3 2,pointer!important;}
+html.tg-v2.tg-cursor :is(.pickup-cursor,.pick-up-cursor,.loot-cursor,.catch-cursor,.get-cursor,.harvest-cursor,.gathering-cursor,.open-hand-cursor,.closed-hand-cursor,.cursor-hand,.cursor-collect,[data-tg-cursor85="gather"]) {cursor:var(--tg-cursor-gather) 4 9,grab!important;}
