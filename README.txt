@@ -166,3 +166,5 @@ Test skladni, bez testu w grze.
 1.2.96: cross.gif: relative URLs and setAttribute support; normal tooltip unchanged. Refresh after changing map option.
 
 1.2.97: confirmed 32x32 Blob movement marker; cached pixel shape detection and replacement at native-size draw. Removed global src/setAttribute hooks. Tooltip unchanged. In-game verification pending.
+
+1.2.98: clearer 32x32 Galaxy movement marker, transparent background; same working detection and unchanged tooltip/UI.
