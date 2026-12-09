@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.74
+// @version      1.2.75
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -476,7 +476,7 @@ setInterval(()=>{if(active&&cfg.enabled&&cfg.chat)tgMarkLocationLabels();},1200)
 // 1.2.53: use the same palette for the native channel picker and composer.
 const tgComposerSelector='.chat-input-wrapper';
 function tgComposerKind(text){
- const clean=text.trim().replace(/^\[/,'').replace(/\]$/,'').replace(/[×✕✖]$/,'').trim();
+ const clean=text.trim().replace(/\s*\/[a-ząćęłńóśźż]+\s*$/iu,'').trim().replace(/^\[/,'').replace(/\]$/,'').replace(/[×✕✖]$/,'').trim();
  return tgChatTypes.find(([k,re])=>re.test('['+clean+']'))?.[0];
 }
 function tgComposerMark(el,kind){if(kind){if(el.dataset.tgComposerKind!==kind)el.dataset.tgComposerKind=kind;}else if(el.hasAttribute('data-tg-composer-kind'))el.removeAttribute('data-tg-composer-kind');}
@@ -495,6 +495,11 @@ function tgComposerSync(){
    if(!el.closest(menu)&&el.getClientRects().length)selected=kind;
   }
   if(!selected){const current=wrap.querySelector('.input-channel-item.active,.input-channel-item.selected,[aria-selected="true"]');if(current)selected=tgComposerKind(current.textContent);}
+  // The dropdown includes shortcut labels, sometimes in separate child spans.
+  for(const item of wrap.querySelectorAll('.card-list .input-channel-item,.card-list > *, .card-list .option')){
+   const kind=tgComposerKind(item.textContent);
+   if(kind)tgComposerMark(item,kind);
+  }
   tgComposerMark(wrap,selected);
   for(const el of wrap.querySelectorAll('[data-tg-composer-kind]'))if(!tgComposerKind(el.textContent)&&!el.matches(field))tgComposerMark(el,null);
  }
