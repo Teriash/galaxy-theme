@@ -1957,3 +1957,6 @@ html.tg-v2.tg-cursor :is(.pickup-cursor,.pick-up-cursor,.loot-cursor,.catch-curs
 
 /* 1.2.86: additional conversation cursor aliases. */
 html.tg-v2.tg-cursor :is(.speak-cursor,.question-cursor,.talk-to-cursor,.conversation-pointer,.cursor-conversation,.cursor-interaction,.cursor-speech,.cursor-chat) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
+
+/* 1.2.87: interaction cursor also on ordinary clickable UI controls, detected from native cursor. */
+html.tg-v2.tg-cursor body [data-tg-cursor85="interact"][data-tg-cursor85="interact"] {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}

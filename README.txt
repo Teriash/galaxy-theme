@@ -146,3 +146,5 @@ Test skladni, bez testu w grze.
 1.2.85: kursory 34 px; dodatkowe aliasy i wykrywanie nazw natywnych grafik.
 
 1.2.86: New transparent cursor artwork, 28x28 canvas, additional interaction detection. NPC cursor aliases still require live verification.
+
+1.2.87: pointing cursor on native pointer targets throughout game UI; same four 28px assets.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.86
+// @version      1.2.87
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -686,24 +686,25 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-// Inspect native cursor URLs only on the current hover path; never replace normal UI pointers.
+// Replace native pointing cursors throughout the active game interface.
 let tgCursor85Node=null;
 function tgCursor85Hover(ev){
  if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2'))return;
  const target=ev.target;if(!(target instanceof Element))return;
  if(tgCursor85Node&&tgCursor85Node!==target){tgCursor85Node.removeAttribute('data-tg-cursor85');tgCursor85Node=null;}
- if(target.closest('.border-window,.widget-button,.button,.inventory_wrapper,.new-chat-window'))return;
  // Read native style without our own marker, synchronously before paint.
  target.removeAttribute('data-tg-cursor85');
  const native=getComputedStyle(target).cursor;
  if(native.includes('data:image'))return;
- if(native==='pointer' && target.closest('.map-layer,.game-layer,canvas') && !target.closest('.interface-layer,.chat-layer')){target.setAttribute('data-tg-cursor85','interact');tgCursor85Node=target;return;}
+ if(native==='pointer'){target.setAttribute('data-tg-cursor85','interact');tgCursor85Node=target;return;}
  if(!native.includes('url('))return;
  const urls=[...native.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1]);
  const name=urls.map(u=>u.split('?')[0].split('/').pop()).join(' ').toLowerCase();
  let role='';
- if(/(?:talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer)/.test(name))role='interact';
- else if(/(?:grab|hand|gather|collect|harvest|pickup|pick-up|resource|take|catch)/.test(name))role='gather';
+ if(/(?:talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click)/.test(name))role='interact';
+ else if(/(?:grab|gather|collect|harvest|pickup|pick-up|resource|take|catch)/.test(name))role='gather';
+ else if(/,\s*pointer\s*$/i.test(native))role='interact';
+ else if(/(?:hand)/.test(name))role='gather';
  if(role){target.setAttribute('data-tg-cursor85',role);tgCursor85Node=target;}
 }
 document.addEventListener('pointerover',tgCursor85Hover,true);
