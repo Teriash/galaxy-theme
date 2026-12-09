@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.3.0
+// @version      1.3.1
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -77,14 +77,28 @@ try {
     radial-gradient(ellipse at 70% 15%,rgba(32,94,153,.30),transparent 45%),
     url("${ASSETS['nebula']}"),
     linear-gradient(135deg,#050815,#0b1230 52%,#10091e)!important;
-   background-size:cover,cover,cover,cover,512px 512px,cover!important;
+   background-size:cover,cover,cover,cover,cover,cover!important;
    background-position:center!important;
-   background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat!important;
+   background-repeat:no-repeat!important;
    background-blend-mode:normal,screen,screen,screen,screen,normal!important;
   }
   .tg-loader99-screen > * {
    filter:hue-rotate(190deg) saturate(.85)!important;
   }
+  .tg-loader99-screen .tg-loader101-logo,
+  .tg-loader99-screen .tg-loader101-logo-before::before,
+  .tg-loader99-screen .tg-loader101-logo-after::after {
+   background-image:radial-gradient(ellipse at 32% 28%,#e0f7ff 0%,#78c7ff 10%,transparent 42%),url("${ASSETS['nebula']}"),linear-gradient(140deg,#a4e7ff 0%,#377bea 35%,#7046ce 70%,#c1adff 100%)!important;
+   background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+   background-blend-mode:screen,screen,normal!important;
+   -webkit-mask-image:var(--tg-loader101-mask)!important;mask-image:var(--tg-loader101-mask)!important;
+   -webkit-mask-size:contain!important;mask-size:contain!important;
+   -webkit-mask-position:center!important;mask-position:center!important;
+   -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+   filter:hue-rotate(-190deg) saturate(1.18)!important;
+  }
+  .tg-loader99-screen > .tg-loader101-logo {filter:none!important;}
+  .tg-loader99-screen img.tg-loader101-logo {object-position:10000px 10000px!important;}
   .tg-loader99-screen::after {
    content:'Made by Teriash';position:fixed;right:26px;bottom:22px;
    color:#aab1c5;font:500 12px/1.4 Arial,sans-serif;letter-spacing:1.6px;
@@ -99,6 +113,21 @@ try {
     if(r.width>=innerWidth*.9&&r.height>=innerHeight*.9&&r.left<=innerWidth*.08&&r.top<=innerHeight*.08&&r.right>=innerWidth*.92&&r.bottom>=innerHeight*.92&&cs.display!=='none'&&cs.visibility!=='hidden'){
      // Never style the game itself or an ancestor containing the game canvas.
      if(p.matches('.game-window-positioner,.game-layer')||p.querySelector('#GAME_CANVAS'))return false;
+     // Use the native M silhouette as a mask; never mask the progress container.
+     if(logo!==p){
+      const src=logo instanceof HTMLImageElement&&(logo.currentSrc||logo.src);
+      if(src&&logoPattern.test(src)){
+       logo.style.setProperty('--tg-loader101-mask',`url("${src}")`);
+       logo.classList.add('tg-loader101-logo');
+      }else{
+       for(const [pseudo,cls] of [['::before','tg-loader101-logo-before'],['::after','tg-loader101-logo-after'],[null,'tg-loader101-logo']]){
+        const bg=getComputedStyle(logo,pseudo).backgroundImage;
+        if(logoPattern.test(bg)&&bg.startsWith('url(')&&(pseudo||!logo.children.length)){
+         logo.style.setProperty('--tg-loader101-mask',bg);logo.classList.add(cls);break;
+        }
+       }
+      }
+     }
      p.classList.add('tg-loader99-screen');done=true;observer?.disconnect();return true;
     }
    }
