@@ -1910,3 +1910,9 @@ html.tg-v2.tg-chat body .chat-input-wrapper .card-list [data-tg-composer-kind][d
  color:var(--tg-composer-ink)!important;
  -webkit-text-fill-color:var(--tg-composer-ink)!important;
 }
+
+/* 1.2.76: console footer and decorative side rails only. */
+html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :is(.interface-element-bottom-bar-background,.interface-element-bottom-bar-background-stretch,.bottom-bar,.bottom-bar-wrapper,.bottom-row-panel) {border-color:transparent!important;border-image:none!important;box-shadow:none!important;outline:none!important;}
+html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :is(.interface-element-middle-1-background,.interface-element-middle-1-background-stretch,.interface-element-middle-2-background,.interface-element-middle-2-background-stretch,.interface-element-middle-3-background,.interface-element-middle-3-background-stretch,.console-content,.console-output,.console-wrapper,.content-wrapper,.scroll-wrapper,.scroll-pane) {border-left-color:transparent!important;border-right-color:transparent!important;border-image:none!important;box-shadow:none!important;outline:none!important;}
+html.tg-v2 body :is(.tg-console76.tg-console76,.console-window.console-window) :is(.left-decor,.right-decor,.left-border,.right-border,.border-left,.border-right,.left-cap,.right-cap):not(.header-label *):not(.header-label-positioner *):not(.button *):not(.widget-button *):not(.scrollbar-wrapper *) {background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
+html.tg-v2 body .tg-console76.tg-console76 > .content {border-left-color:transparent!important;border-right-color:transparent!important;border-image:none!important;box-shadow:none!important;}

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.75
+// @version      1.2.76
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -300,14 +300,14 @@ function styleMessageInset(win){
  if(target)target.classList.add('tg-message-inset-surface');
 }
 function markCleanFooterWindows(){
- const names=/^(Dziennik zadań|Świat|Społeczność|Umiejętności|Konfiguracja|Rzemiosło|Premium)$/i;
+ const names=/^(Dziennik zadań|Świat|Społeczność|Umiejętności|Konfiguracja|Rzemiosło|Premium|Konsola)$/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   const dialog=/^(Wiadomość|Wylogowywanie|Przelogowywanie)$/i.test(text);
   if(!names.test(text)&&!dialog)continue;
   const win=h.closest('.border-window')||h.closest('.interface-element-border-window-frame');
   if(win&&dialog){win.classList.add('tg-clean-dialog-inset');win.classList.toggle('tg-message-dialog',/^Wiadomość$/i.test(text));if(/^Wiadomość$/i.test(text)){win.classList.remove('tg-widget-window');styleMessageInset(win);}continue;}
-  if(win)win.classList.add('tg-clean-footer-window');
+  if(win){win.classList.add('tg-clean-footer-window');if(/^Konsola$/i.test(text))win.classList.add('tg-console76');}
  }
 }
 function alignGalaxyTopHud(){

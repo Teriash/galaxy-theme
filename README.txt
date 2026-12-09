@@ -128,3 +128,5 @@ Test skladni, bez testu w grze.
 1.2.74: loot choice classification and click-state synchronization; preserve native game decisions.
 
 1.2.75: synchronize channel picker colours, including slash shortcuts.
+
+1.2.76: Konsola - usuniecie obrysu dolnej belki i bocznych dekoracji.
