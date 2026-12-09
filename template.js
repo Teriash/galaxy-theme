@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.80
+// @version      1.2.81
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -640,14 +640,31 @@ function fixWidgetEditorBar(){
   set('--tg-tray-texture-position',`${texX-r.left}px ${texY-r.top}px`);
   if(!wide.length||rise<12)continue;
   const left=r.left+r.width/2<innerWidth/2;
-  const x=v=>(left?v:innerWidth-v)-r.left,y=v=>v-r.top;
+  // Convert the desired screen-space outline into native local coordinates.
+  // The left native tray may already be mirrored by its own or an ancestor transform.
+  let matrix=new DOMMatrix();
+  for(let n=e;n instanceof HTMLElement;n=n.parentElement){
+   const cs=getComputedStyle(n);
+   try {
+    let local=cs.transform==='none'?new DOMMatrix():new DOMMatrix(cs.transform);
+    if(cs.scale&&cs.scale!=='none'){
+     const parts=cs.scale.split(/\s+/).map(v=>parseFloat(v)/(v.endsWith('%')?100:1));
+     if(Number.isFinite(parts[0]))local=new DOMMatrix().scale(parts[0],parts[1]??parts[0]).multiply(local);
+    }
+    matrix=local.multiply(matrix);
+   }catch(_){}
+  }
+  const flipX=matrix.a<0;
+  const sx=r.width/(e.offsetWidth||r.width),sy=r.height/(e.offsetHeight||r.height);
+  const x=v=>{const screenX=left?v:innerWidth-v;return (flipX?r.right-screenX:screenX-r.left)/sx;};
+  const y=v=>(v-r.top)/sy;
   const pts=[[0,topY],[start,topY]];
   for(let i=1;i<=16;i++){const t=i/16;pts.push([start+(end-start)*t,topY+rise*t*t*(3-2*t)]);}
   pts.push([width+2,baseY]);
   const outline=pts.map(([xx,yy])=>`${x(xx).toFixed(2)},${y(yy).toFixed(2)}`).join(' ');
   const poly=[...pts,[width+2,innerHeight+20],[0,innerHeight+20]].map(([xx,yy])=>`${x(xx).toFixed(2)}px ${y(yy).toFixed(2)}px`).join(',');
   set('--tg-tray-clip',`polygon(${poly})`);
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${r.width}" height="${r.height}" viewBox="0 0 ${r.width} ${r.height}"><polyline points="${outline}" fill="none" stroke="#263655" stroke-width="6"/><polyline points="${outline}" fill="none" stroke="#8299d2" stroke-width="2"/></svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${r.width/sx}" height="${r.height/sy}" viewBox="0 0 ${r.width/sx} ${r.height/sy}"><polyline points="${outline}" fill="none" stroke="#202d4b" stroke-width="3"/><polyline points="${outline}" fill="none" stroke="#51668d" stroke-width="1"/></svg>`;
   set('--tg-tray-edge',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
  }
 }
