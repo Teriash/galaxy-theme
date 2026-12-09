@@ -179,3 +179,5 @@ Test skladni, bez testu w grze.
 1.3.2: tlo ekranu ladowania przyciemnione o 17%; logo, pasek i podpis bez zmian.
 
 1.3.3: poprawka podswietlenia lupow grupowych, klasyfikacja widocznych przyciskow i stan natywny bez opoznionego nadpisywania.
+
+1.3.4: rozpoznawanie osobnych przyciskow lupow na podstawie polozenia i wymiarow, usuwanie oznaczen wspolnych kontenerow.

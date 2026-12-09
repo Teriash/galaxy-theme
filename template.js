@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.3.3
+// @version      1.3.4
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -336,31 +336,51 @@ function fixLootWindows(){
    }
   }
   for(const card of pane.querySelectorAll('.loot-item-wrapper')){
-   classifyLootControls(card);
+   syncLootCard(card);
   }
  }
 }
 
 
-// 1.3.3: visible controls only; the native decision label is authoritative.
-const tgLootControlSelector='button,.button,.widget-button,[role="button"],.btn-min';
+// 1.3.4: identify the actual button boxes, not the shared row wrapper.
+const tgLootControlSelector='button,.button,.widget-button,[role="button"],.btn-min,[class*="button"],[class*="btn"]';
 function tgLootVisible(e){
  const r=e.getBoundingClientRect();
  return r.width>0&&r.height>0&&getComputedStyle(e).visibility==='visible';
 }
 function classifyLootControls(card){
- const all=[...card.querySelectorAll(tgLootControlSelector)].filter(tgLootVisible);
- const controls=all.filter(e=>!all.some(a=>a!==e&&a.contains(e)));
- const rects=new Map(controls.map(e=>[e,e.getBoundingClientRect()]));
- const ordered=controls.slice().sort((a,b)=>{const x=rects.get(a),y=rects.get(b);return Math.abs(x.top-y.top)>8?x.top-y.top:x.left-y.left;});
- for(const e of card.querySelectorAll('[data-tg-loot-choice]'))if(!controls.includes(e)){delete e.dataset.tgLootChoice;delete e.dataset.tgFilterState;}
- for(let i=0;i<ordered.length;i++){
-  const e=ordered[i];
-  const hint=[e.getAttribute('title'),e.getAttribute('aria-label'),e.getAttribute('data-tip'),e.getAttribute('tip'),e.className,e.textContent].join(' ').toLowerCase();
-  const kind=ordered.length===2||ordered.length===3?['want','pass','need'][i]:/nie\s*chc|pass|reject|decline|disagree|negative|cross|cancel|\bred\b/.test(hint)?'pass':/koniecznie|bardzo|must|need|double.check/.test(hint)?'need':/chcę|chce|want|accept|agree|positive/.test(hint)?'want':'';
-  if(kind){if(e.dataset.tgLootChoice!==kind)e.dataset.tgLootChoice=kind;}else{delete e.dataset.tgLootChoice;delete e.dataset.tgFilterState;}
+ const cr=card.getBoundingClientRect();
+ const label=[...card.querySelectorAll('.info')].find(e=>lootDecision(e.textContent)&&tgLootVisible(e));
+ const top=label?label.getBoundingClientRect().bottom:cr.top+cr.height*.48;
+ const candidates=[];
+ for(const e of card.querySelectorAll('div,span,button,a,[role="button"]')){
+  const r=e.getBoundingClientRect();
+  if(r.top<top-3||r.bottom>cr.bottom+3||r.left<cr.left-3||r.right>cr.right+3||r.height<10||r.height>cr.width*.75||r.width<cr.width*.25||r.width>cr.width*1.03||!tgLootVisible(e))continue;
+  if(lootDecision(e.textContent))continue;
+  candidates.push({e,r,score:e.matches(tgLootControlSelector)?2:0});
  }
- return controls.filter(e=>e.dataset.tgLootChoice);
+ // Two square controls sharing one row, left and right of the card center.
+ let pair=null,best=-Infinity;
+ const square=candidates.filter(({r})=>r.width<cr.width*.60&&r.width/r.height>.72&&r.width/r.height<1.38);
+ for(const l of square)for(const r of square){
+  if(l.e===r.e||l.e.contains(r.e)||r.e.contains(l.e))continue;
+  const x=l.r,y=r.r;
+  if(Math.abs(x.top-y.top)>Math.max(3,x.height*.25)||x.right>y.left+3||Math.abs(x.width-y.width)>x.width*.25||x.left+x.width/2>=cr.left+cr.width/2||y.left+y.width/2<=cr.left+cr.width/2)continue;
+  const score=(l.score+r.score)*4+(x.width+y.width)/cr.width*20-Math.abs(x.top-top)/cr.width*10;
+  if(score>best){best=score;pair=[l,r];}
+ }
+ const chosen=new Map();
+ if(pair){
+  chosen.set(pair[0].e,'want');chosen.set(pair[1].e,'pass');
+  const bottom=Math.max(pair[0].r.bottom,pair[1].r.bottom);
+  const wide=candidates.filter(({r,e})=>r.top>=bottom-3&&r.width>=cr.width*.65&&r.height>=pair[0].r.height*.65&&r.height<=pair[0].r.height*1.35&&!pair.some(p=>e.contains(p.e)||p.e.contains(e)));
+  wide.sort((a,b)=>(b.score-a.score)||Math.abs(a.r.top-bottom)-Math.abs(b.r.top-bottom)||b.r.width-a.r.width);
+  if(wide.length)chosen.set(wide[0].e,'need');
+ }
+ // Clear obsolete marks, including marks previously placed on shared ancestors.
+ for(const e of card.querySelectorAll('[data-tg-loot-choice]'))if(!chosen.has(e)){delete e.dataset.tgLootChoice;delete e.dataset.tgFilterState;}
+ for(const [e,kind] of chosen)if(e.dataset.tgLootChoice!==kind)e.dataset.tgLootChoice=kind;
+ return [...chosen.keys()];
 }
 function lootDecision(text){
  const t=text.trim().toLowerCase().replace(/\s+/g,' ');
@@ -372,7 +392,7 @@ function lootDecision(text){
 function syncLootCard(card){
  const controls=classifyLootControls(card);
  if(!controls.length)return;
- const labels=[...card.querySelectorAll('div,span,label,p,.info')].filter(e=>lootDecision(e.textContent)&&!e.closest('[data-tg-loot-choice]')&&!e.querySelector('[data-tg-loot-choice]')&&tgLootVisible(e));
+ const labels=[...card.querySelectorAll('.info,div,span,label,p')].filter(e=>lootDecision(e.textContent)&&!e.closest('[data-tg-loot-choice]')&&tgLootVisible(e));
  const info=labels.filter(e=>e.matches('.info')||e.closest('.info'));
  const decisions=[...new Set((info.length?info:labels).map(e=>lootDecision(e.textContent)))];
  let choice=decisions.length===1?decisions[0]:'';
