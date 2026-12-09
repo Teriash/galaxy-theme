@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.98
+// @version      1.2.99
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -62,6 +62,58 @@ try {
  };
  proto.drawImage=typeof exportFunction==='function'?exportFunction(hook,page):hook;
 }catch(_){ /* preserve original rendering if unavailable */ }
+// 1.2.99: skin the native loading screen before NI initialization.
+// Keep the native logo, progress, visibility and loading logic untouched.
+try {
+ const saved=GM_getValue('galaxy-v125',GM_getValue('galaxy-v04',{}))||{};
+ if(saved.enabled!==false && window.top===window.self){
+  const skin=document.createElement('style');skin.id='tg-loader99-style';
+  skin.textContent=`.tg-loader99-screen {
+   background-color:#080a12!important;
+   background-image:radial-gradient(ellipse at 50% 47%,#242019 0%,#101013 38%,#07080c 76%)!important;
+   filter:hue-rotate(190deg) saturate(.85)!important;
+  }
+  .tg-loader99-screen::after {
+   content:'Made by Teriash';position:fixed;right:26px;bottom:22px;
+   color:#aab1c5;font:500 12px/1.4 Arial,sans-serif;letter-spacing:1.6px;
+   pointer-events:none;z-index:10;opacity:.85;
+  }`;
+  const logoPattern=/\/img\/gui\/loader\/loader-image\.png(?:[?#"')]|$)/i;
+  let done=false,queued=false,observer;
+  function mark(logo){
+   if(!logo||!logo.isConnected)return false;
+   for(let p=logo;p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){
+    const r=p.getBoundingClientRect();const cs=getComputedStyle(p);
+    if(r.width>=innerWidth*.9&&r.height>=innerHeight*.9&&r.left<=innerWidth*.08&&r.top<=innerHeight*.08&&r.right>=innerWidth*.92&&r.bottom>=innerHeight*.92&&cs.display!=='none'&&cs.visibility!=='hidden'){
+     // Never style the game itself or an ancestor containing the game canvas.
+     if(p.matches('.game-window-positioner,.game-layer')||p.querySelector('#GAME_CANVAS'))return false;
+     p.classList.add('tg-loader99-screen');done=true;observer?.disconnect();return true;
+    }
+   }
+   return false;
+  }
+  function scan(){
+   queued=false;if(done)return;
+   for(const e of document.querySelectorAll('img[src*="loader-image"], [style*="loader-image"]'))if(mark(e))return;
+   // Some versions use the logo as a CSS background rather than an IMG.
+   for(const e of document.querySelectorAll('[class*="loader" i],[id*="loader" i],[class*="loading" i],[id*="loading" i]')){
+    const s=getComputedStyle(e);
+    if(logoPattern.test(s.backgroundImage)||logoPattern.test(getComputedStyle(e,'::before').backgroundImage)||logoPattern.test(getComputedStyle(e,'::after').backgroundImage))if(mark(e))return;
+   }
+   if(document.querySelector('#GAME_CANVAS'))observer?.disconnect();
+  }
+  function queue(){if(!done&&!queued){queued=true;requestAnimationFrame(scan);}}
+  function start(){
+   (document.head||document.documentElement).append(skin);
+   observer=new MutationObserver(queue);observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','src']});
+   document.addEventListener('load',queue,true);document.addEventListener('DOMContentLoaded',queue,{once:true});
+   setTimeout(()=>{observer.disconnect();document.removeEventListener('load',queue,true);},15000);
+   queue();
+  }
+  if(document.documentElement)start();else document.addEventListener('readystatechange',start,{once:true});
+ }
+}catch(_){/* loading screen is optional; never interrupt game startup */}
+
 function initGalaxy(){
 const CSS = /* CSS */;
 const root = document.documentElement;
