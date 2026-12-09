@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.81
+// @version      1.2.82
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -300,7 +300,7 @@ function styleMessageInset(win){
  if(target)target.classList.add('tg-message-inset-surface');
 }
 function markCleanFooterWindows(){
- const names=/^(Dziennik zadań|Świat|Społeczność|Umiejętności|Konfiguracja|Rzemiosło|Premium|Konsola)$/i;
+ const names=/^(Dziennik zadań|Świat|Społeczność|Umiejętności|Konfiguracja|Rzemiosło|Premium|Konsola|Podgląd)$/i;
  for(const h of document.querySelectorAll('.header-label-positioner,.header-label')){
   const text=(h.querySelector('.text')?.textContent||h.textContent).trim();
   const dialog=/^(Wiadomość|Wylogowywanie|Przelogowywanie)$/i.test(text);
@@ -626,9 +626,16 @@ function fixWidgetEditorBar(){
  const bg=document.querySelector('.layer.interface-layer .positioner.bottom .bg');
  const br=bg?.getBoundingClientRect();
  const baseY=br&&br.height>10&&br.height<100?br.top:innerHeight-65;
- const texW=Math.max(br?.width||innerWidth,(br?.height||65)*2048/112),texH=texW*112/2048;
- const texX=(br?.left||0)+((br?.width||innerWidth)-texW)/2;
- const texY=(br?.top||baseY)+((br?.height||65)-texH)/2;
+ const visibleWide=wide.some(o=>o.r.bottom>baseY && o.r.top<baseY-12);
+ root.classList.toggle('tg-tray82-expanded',visibleWide);
+ const texW=Math.max(innerWidth,(br?.height||65)*2048/112),texH=texW*112/2048;
+ const texX=(innerWidth-texW)/2;
+ const texY=baseY+((br?.height||65)-texH)/2;
+ for(const b of document.querySelectorAll('.layer.interface-layer .positioner.bottom .bg')){
+  const q=b.getBoundingClientRect();
+  b.style.setProperty('--tg-tray82-base-size',`${texW}px ${texH}px`);
+  b.style.setProperty('--tg-tray82-base-pos',`${texX-q.left}px ${texY-q.top}px`);
+ }
  const extent=Math.max(200,...wide.map(({r})=>r.left+r.width/2<innerWidth/2?r.right:innerWidth-r.left));
  const width=Math.min(innerWidth*.45,extent);
  const topY=wide.length?Math.min(...wide.map(o=>o.r.top)):baseY-55;
@@ -636,9 +643,8 @@ function fixWidgetEditorBar(){
  const start=width*.68,end=width*.89;
  for(const {e,r} of surfaces){
   const set=(k,v)=>{if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v);};
-  set('--tg-tray-texture-size',`${texW}px ${texH}px`);
-  set('--tg-tray-texture-position',`${texX-r.left}px ${texY-r.top}px`);
-  if(!wide.length||rise<12)continue;
+  if(!wide.length||rise<12){e.style.removeProperty('--tg-tray-clip');e.style.removeProperty('--tg-tray-edge');}
+
   const left=r.left+r.width/2<innerWidth/2;
   // Convert the desired screen-space outline into native local coordinates.
   // The left native tray may already be mirrored by its own or an ancestor transform.
@@ -656,6 +662,10 @@ function fixWidgetEditorBar(){
   }
   const flipX=matrix.a<0;
   const sx=r.width/(e.offsetWidth||r.width),sy=r.height/(e.offsetHeight||r.height);
+  set('--tg-tray-texture-size',`${texW/sx}px ${texH/sy}px`);
+  set('--tg-tray-texture-position',`${(flipX?r.right-texX-texW:texX-r.left)/sx}px ${(texY-r.top)/sy}px`);
+  set('--tg-tray82-image',flipX?'var(--tg-galaxy-bottom-mirror)':'var(--tg-galaxy-bottom)');
+  if(!wide.length||rise<12)continue;
   const x=v=>{const screenX=left?v:innerWidth-v;return (flipX?r.right-screenX:screenX-r.left)/sx;};
   const y=v=>(v-r.top)/sy;
   const pts=[[0,topY],[start,topY]];

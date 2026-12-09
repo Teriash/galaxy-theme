@@ -1920,7 +1920,7 @@ html.tg-v2 body .tg-console76.tg-console76 > .content {border-left-color:transpa
 /* 1.2.81: native transform-aware mirrored tray silhouettes and thin dark edges. */
 html.tg-v2.tg-hud body .tg-tray79.tg-tray79 {
  background-color:transparent!important;
- background-image:var(--tg-tray-edge,none),var(--tg-galaxy-bottom)!important;
+ background-image:var(--tg-tray-edge,none),var(--tg-tray82-image,var(--tg-galaxy-bottom))!important;
  background-size:100% 100%,var(--tg-tray-texture-size,cover)!important;
  background-position:0 0,var(--tg-tray-texture-position,center)!important;
  background-repeat:no-repeat,repeat!important;
@@ -1928,3 +1928,12 @@ html.tg-v2.tg-hud body .tg-tray79.tg-tray79 {
  box-shadow:none!important;filter:none!important;
 }
 html.tg-v2.tg-hud body .tg-tray-slot79.tg-tray-slot79 {background:var(--tg-slot) center/100% 100% no-repeat!important;filter:none!important;}
+
+/* 1.2.82: common screen-space texture for the base and extended trays. */
+html.tg-v2.tg-hud.tg-tray82-expanded body .layer.interface-layer .positioner.bottom .bg {
+ background-image:linear-gradient(180deg,#51668d 0 1px,#202d4b 1px 2px,transparent 2px),var(--tg-galaxy-bottom)!important;
+ background-size:100% 100%,var(--tg-tray82-base-size,cover)!important;
+ background-position:0 0,var(--tg-tray82-base-pos,center)!important;
+ background-repeat:no-repeat,repeat!important;
+ box-shadow:none!important;
+}
