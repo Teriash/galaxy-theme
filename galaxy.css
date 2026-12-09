@@ -318,7 +318,7 @@ html.tg-v2 :is(.border-window input:not([type=checkbox]):not([type=radio]):not([
 }
 
 html.tg-v2.tg-cursor :is(.default-cursor) {
-  cursor: var(--tg-cursor-default) 2 2, default !important;
+  cursor: var(--tg-cursor-default) 1 1, default !important;
 }
 html.tg-v2 body .MBEditor .buttons-wrapper .checkbox-wrapper .mb-label{color:var(--tg-accent)!important;}
 html.tg-v2 body .MBEditor .buttons-wrapper .clear-btn .mb-label{color:var(--tg-accent)!important;}
@@ -1947,10 +1947,13 @@ html.tg-v2.tg-hud.tg-tray82-expanded body .layer.interface-layer .positioner.bot
 /* 1.2.83: remove stray horizontal seam on the right tray by neutralizing native borders and the base top stripe. */
 
 /* 1.2.84: four Galaxy cursors; only native cursor role classes. */
-html.tg-v2.tg-cursor :is(.pointer-cursor,.talk-cursor,.npc-cursor,.dialogue-cursor,.interact-cursor,.interaction-cursor,.cursor-pointer,.cursor-talk) {cursor:var(--tg-cursor-interact) 3 2,pointer!important;}
-html.tg-v2.tg-cursor :is(.attack-cursor,.battle-cursor,.fight-cursor,.sword-cursor,.cursor-attack) {cursor:var(--tg-cursor-attack) 2 2,crosshair!important;}
-html.tg-v2.tg-cursor :is(.grab-cursor,.hand-cursor,.take-cursor,.pick-cursor,.collect-cursor,.gather-cursor,.resource-cursor,.cursor-grab) {cursor:var(--tg-cursor-gather) 4 9,grab!important;}
+html.tg-v2.tg-cursor :is(.pointer-cursor,.talk-cursor,.npc-cursor,.dialogue-cursor,.interact-cursor,.interaction-cursor,.cursor-pointer,.cursor-talk) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
+html.tg-v2.tg-cursor :is(.attack-cursor,.battle-cursor,.fight-cursor,.sword-cursor,.cursor-attack) {cursor:var(--tg-cursor-attack) 1 1,crosshair!important;}
+html.tg-v2.tg-cursor :is(.grab-cursor,.hand-cursor,.take-cursor,.pick-cursor,.collect-cursor,.gather-cursor,.resource-cursor,.cursor-grab) {cursor:var(--tg-cursor-gather) 3 8,grab!important;}
 
 /* 1.2.85: additional native cursor aliases and detected native cursor URLs. */
-html.tg-v2.tg-cursor :is(.dialog-cursor,.speech-cursor,.chat-cursor,.conversation-cursor,.talking-cursor,.npc-talk-cursor,.cursor-dialog,.cursor-npc,[data-tg-cursor85="interact"]) {cursor:var(--tg-cursor-interact) 3 2,pointer!important;}
-html.tg-v2.tg-cursor :is(.pickup-cursor,.pick-up-cursor,.loot-cursor,.catch-cursor,.get-cursor,.harvest-cursor,.gathering-cursor,.open-hand-cursor,.closed-hand-cursor,.cursor-hand,.cursor-collect,[data-tg-cursor85="gather"]) {cursor:var(--tg-cursor-gather) 4 9,grab!important;}
+html.tg-v2.tg-cursor :is(.dialog-cursor,.speech-cursor,.chat-cursor,.conversation-cursor,.talking-cursor,.npc-talk-cursor,.cursor-dialog,.cursor-npc,[data-tg-cursor85="interact"]) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}
+html.tg-v2.tg-cursor :is(.pickup-cursor,.pick-up-cursor,.loot-cursor,.catch-cursor,.get-cursor,.harvest-cursor,.gathering-cursor,.open-hand-cursor,.closed-hand-cursor,.cursor-hand,.cursor-collect,[data-tg-cursor85="gather"]) {cursor:var(--tg-cursor-gather) 3 8,grab!important;}
+
+/* 1.2.86: additional conversation cursor aliases. */
+html.tg-v2.tg-cursor :is(.speak-cursor,.question-cursor,.talk-to-cursor,.conversation-pointer,.cursor-conversation,.cursor-interaction,.cursor-speech,.cursor-chat) {cursor:var(--tg-cursor-interact) 1 1,pointer!important;}

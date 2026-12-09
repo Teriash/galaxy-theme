@@ -144,3 +144,5 @@ Test skladni, bez testu w grze.
 1.2.84: Four Galaxy cursor PNGs. Default cursor selector confirmed in previous theme; other cursor role selectors are candidates and require in-game verification. Enable Kursor PNG in Galaxy settings if previously disabled.
 
 1.2.85: kursory 34 px; dodatkowe aliasy i wykrywanie nazw natywnych grafik.
+
+1.2.86: New transparent cursor artwork, 28x28 canvas, additional interaction detection. NPC cursor aliases still require live verification.

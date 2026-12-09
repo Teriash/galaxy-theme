@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.85
+// @version      1.2.86
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -696,11 +696,13 @@ function tgCursor85Hover(ev){
  // Read native style without our own marker, synchronously before paint.
  target.removeAttribute('data-tg-cursor85');
  const native=getComputedStyle(target).cursor;
- if(!native.includes('url(')||native.includes('data:image'))return;
+ if(native.includes('data:image'))return;
+ if(native==='pointer' && target.closest('.map-layer,.game-layer,canvas') && !target.closest('.interface-layer,.chat-layer')){target.setAttribute('data-tg-cursor85','interact');tgCursor85Node=target;return;}
+ if(!native.includes('url('))return;
  const urls=[...native.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1]);
  const name=urls.map(u=>u.split('?')[0].split('/').pop()).join(' ').toLowerCase();
  let role='';
- if(/(?:talk|dialog|speech|conversation|npc|interact)/.test(name))role='interact';
+ if(/(?:talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer)/.test(name))role='interact';
  else if(/(?:grab|hand|gather|collect|harvest|pickup|pick-up|resource|take|catch)/.test(name))role='gather';
  if(role){target.setAttribute('data-tg-cursor85',role);tgCursor85Node=target;}
 }
