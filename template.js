@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.87
+// @version      1.2.88
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -686,29 +686,35 @@ function fixHudBackdrop(){
   if(getComputedStyle(el).position==='static')el.classList.add('tg-hud-relative');
  }
 }
-// Replace native pointing cursors throughout the active game interface.
+// 1.2.88: read the actual cursor under the pointer, without changing game actions.
 let tgCursor85Node=null;
-function tgCursor85Hover(ev){
- if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2'))return;
- const target=ev.target;if(!(target instanceof Element))return;
- if(tgCursor85Node&&tgCursor85Node!==target){tgCursor85Node.removeAttribute('data-tg-cursor85');tgCursor85Node=null;}
- // Read native style without our own marker, synchronously before paint.
- target.removeAttribute('data-tg-cursor85');
+let tgCursor88XY=null;
+let tgCursor88Frame=0;
+function tgCursor88Role(native){
+ if(native.includes('data:image'))return '';
+ if(native==='pointer')return 'interact';
+ const names=[...native.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1].split('?')[0].split('/').pop()).join(' ').toLowerCase();
+ if(/attack|battle|fight|sword/.test(names))return '';
+ if(/grab|gather|collect|harvest|pickup|pick-up|resource|take|catch|open.?hand|closed.?hand/.test(names))return 'gather';
+ if(/talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click/.test(names)||/,\s*pointer\s*$/i.test(native))return 'interact';
+ return '';
+}
+function tgCursor88Refresh(){
+ tgCursor88Frame=0;
+ if(tgCursor85Node){tgCursor85Node.removeAttribute('data-tg-cursor85');tgCursor85Node=null;}
+ if(!root.classList.contains('tg-cursor')||!root.classList.contains('tg-v2')||!tgCursor88XY)return;
+ const target=document.elementFromPoint(...tgCursor88XY);if(!target)return;
  const native=getComputedStyle(target).cursor;
- if(native.includes('data:image'))return;
- if(native==='pointer'){target.setAttribute('data-tg-cursor85','interact');tgCursor85Node=target;return;}
- if(!native.includes('url('))return;
- const urls=[...native.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1]);
- const name=urls.map(u=>u.split('?')[0].split('/').pop()).join(' ').toLowerCase();
- let role='';
- if(/(?:talk|dialog|speech|conversation|npc|interact|chat|speak|question|pointer|finger|pointing|click)/.test(name))role='interact';
- else if(/(?:grab|gather|collect|harvest|pickup|pick-up|resource|take|catch)/.test(name))role='gather';
- else if(/,\s*pointer\s*$/i.test(native))role='interact';
- else if(/(?:hand)/.test(name))role='gather';
+ const role=tgCursor88Role(native);
  if(role){target.setAttribute('data-tg-cursor85',role);tgCursor85Node=target;}
 }
+function tgCursor88Queue(){if(!tgCursor88Frame)tgCursor88Frame=requestAnimationFrame(tgCursor88Refresh);}
+function tgCursor85Hover(ev){tgCursor88XY=[ev.clientX,ev.clientY];tgCursor88Queue();}
 document.addEventListener('pointerover',tgCursor85Hover,true);
 document.addEventListener('pointermove',tgCursor85Hover,true);
+document.addEventListener('pointerout',ev=>{if(!ev.relatedTarget){tgCursor88XY=null;tgCursor88Queue();}},true);
+// Hover state can change without moving the mouse (menus, dynamic map objects).
+setInterval(()=>{if(tgCursor88XY&&root.classList.contains('tg-cursor')&&root.classList.contains('tg-v2'))tgCursor88Queue();},200);
 function detect(){const found=!!document.querySelector('.bottom-panel-of-bottom-positioner, .game-window-positioner .inventory_wrapper, .interface-element-equipment');if(found!==active){active=found;apply();if(!active)document.getElementById('tg-v125-panel')?.remove();}}
 (document.head||root).append(style);detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}let queued=false;const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;detect();if(active && cfg.enabled){fixClanStage();fixClanHeaders();fixTreasuryLabels();fixSettingsMenu();fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});}});observer.observe(root,{childList:true,subtree:true});
 window.addEventListener("resize",()=>{if(active&&cfg.enabled){fixSearchFields();fixWidgetWindows();fixSpecialWidgets();fixLootWindows();fixHudBackdrop();markCleanFooterWindows();syncLootFilter();}});
