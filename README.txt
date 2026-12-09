@@ -156,3 +156,5 @@ Test skladni, bez testu w grze.
 1.2.91: native 5n.cur CSS substitution; removed pointer polling and whole-page cursor toggles; scoped loot observer; throttled layout refresh.
 
 1.2.92: Galaxy move cross and non-item tooltip frame. CSS selectors for movement marker require in-game confirmation; canvas-rendered markers need a separate native asset integration. No new timers or observers.
+
+1.2.93: Potwierdzony normal-tip (box-shadow) oraz podmiana /img/cross.gif przy ustawianiu src. Po zmianie opcji Minimapa odswiez gre, aby przeladowac zasoby Canvas.

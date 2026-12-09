@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teriash Themes
 // @namespace    teriash.themes
-// @version      1.2.92
+// @version      1.2.93
 // @description  Motyw w stylu Galaxy
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -14,8 +14,24 @@
 // ==/UserScript==
 (() => {
 'use strict';
-function initGalaxy(){
 const ASSETS = /* ASSETS */;
+// 1.2.93: intercept only the confirmed movement-marker image, before game initialization.
+// This also works for Image objects subsequently drawn onto the game canvas.
+let tgCrossEnabled93=false;
+try {
+ const saved=GM_getValue('galaxy-v125',GM_getValue('galaxy-v04',{}))||{};
+ tgCrossEnabled93=saved.enabled!==false&&saved.map!==false;
+ const page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
+ const proto=page.HTMLImageElement.prototype;
+ const desc=Object.getOwnPropertyDescriptor(proto,'src');
+ const nativeSet=page.Element.prototype.setAttribute;
+ function isCross(v){return typeof v==='string'&&/(?:^|\/)img\/cross\.gif(?:[?#]|$)/i.test(v);}
+ function substitute(v){return tgCrossEnabled93&&isCross(v)?ASSETS['move-cross']:v;}
+ if(desc?.set&&desc.configurable){Object.defineProperty(proto,'src',{...desc,set:function(v){return desc.set.call(this,substitute(v));}});}
+ const own=Object.getOwnPropertyDescriptor(proto,'setAttribute');
+ if(!own||own.configurable){Object.defineProperty(proto,'setAttribute',{configurable:true,writable:true,value:function(name,value){return nativeSet.call(this,name,typeof name==='string'&&name.toLowerCase()==='src'?substitute(value):value);}});}
+}catch(_){}
+function initGalaxy(){
 const CSS = /* CSS */;
 const root = document.documentElement;
 const defaults = {enabled:true, inventory:true, tips:true, chat:true, hud:true, map:true, cursor:true, glow:true, accent:'#9ab6ff'};
@@ -24,7 +40,7 @@ const sections = {inventory:'Ekwipunek',tips:'Podpowiedzi',chat:'Czat',hud:'Doln
 let active = false;
 const style = document.createElement('style'); style.id='tg-v125-style';
 style.textContent=CSS+'\nhtml.tg-v2{'+Object.entries(ASSETS).map(([k,v])=>`--tg-${k}:url("${v}");`).join('')+'}';
-function apply(){root.classList.toggle('tg-v2',active && cfg.enabled); for(const k of Object.keys(sections))root.classList.toggle('tg-'+k,active && cfg.enabled && !!cfg[k]);root.classList.toggle('tg-no-glow',!cfg.glow); root.style.setProperty('--tg-accent',/^#[0-9a-f]{6}$/i.test(cfg.accent)?cfg.accent:defaults.accent);}
+function apply(){tgCrossEnabled93=!!(cfg.enabled&&cfg.map);root.classList.toggle('tg-v2',active && cfg.enabled); for(const k of Object.keys(sections))root.classList.toggle('tg-'+k,active && cfg.enabled && !!cfg[k]);root.classList.toggle('tg-no-glow',!cfg.glow); root.style.setProperty('--tg-accent',/^#[0-9a-f]{6}$/i.test(cfg.accent)?cfg.accent:defaults.accent);}
 function save(){GM_setValue('galaxy-v125',cfg);apply();}
 function panel(){if(!active)return;const old=document.getElementById('tg-v125-panel');if(old){old.remove();return;}const p=document.createElement('section');p.id='tg-v125-panel';p.style.cssText='position:fixed;top:80px;left:25px;z-index:2147483640;width:260px;max-width:90vw;max-height:80vh;overflow:auto;box-sizing:border-box;padding:16px;background:#111a2e;color:#e2eaff;border:1px solid #7187bc;border-radius:8px;font:13px Arial,sans-serif;box-shadow:0 10px 35px #0009';
 const title=document.createElement('strong');title.textContent='TA | Galaxy 2.0';p.append(title);

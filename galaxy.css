@@ -1993,3 +1993,14 @@ html.tg-v2.tg-tips body :is(.tip-wrapper,.tooltip-wrapper,.tip-window):not(.t_it
  border-image:var(--tg-tooltip-galaxy-frame) 12 / 5px / 0 stretch!important;
  background-image:none!important;box-shadow:none!important;
 }
+
+/* 1.2.93: confirmed native normal tooltip shadow; preserve item rarity frames. */
+html.tg-v2.tg-tips body :is(.tip-layer,.sticky-tips-layer) .tip-wrapper.normal-tip.normal-tip:not(.t_item):not([data-item-type]):not([data-type="t_item"]):not(:has(.t_item,.item-head,[data-item-type],[data-type="t_item"])) {
+ border-image:none!important;
+ border-color:#41577f!important;
+ box-shadow:0 0 0 1px #192642,0 0 0 2px #526b9a,0 0 0 3px #253657,0 0 0 4px #11192f,0 3px 9px 4px #05081799!important;
+ outline:none!important;
+ border-radius:3px!important;
+}
+/* Also support the native marker when rendered as an ordinary DOM image. */
+html.tg-v2.tg-map body img[src*="/img/cross.gif"],html.tg-v2.tg-map body img[src^="img/cross.gif"] {content:var(--tg-move-cross)!important;}
